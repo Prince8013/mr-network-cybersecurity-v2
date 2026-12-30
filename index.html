@@ -24,6 +24,16 @@
 <meta name="theme-color" content="#020810">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/cyber.css">
+<style>
+.tname-txt{font-weight:600;color:#7fe3ff}
+.cp{background:transparent;border:1px solid rgba(0,229,255,.3);color:#00e5ff;font-size:.68rem;padding:2px 8px;
+  margin-right:6px;cursor:pointer;font-family:'Cairo',sans-serif;clip-path:none}
+.cp:hover{background:rgba(0,229,255,.12);box-shadow:none;transform:none}
+.cp.done{color:#00ff88;border-color:rgba(0,255,136,.5)}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#04101c;border:1px solid #00ff88;
+  color:#00ff88;padding:10px 18px;font-size:.82rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+#toast.on{opacity:1}
+</style>
 </head>
 <body>
 <div class="grid-bg"></div>
@@ -263,13 +273,13 @@
     <table class="lic">
       <thead><tr><th>الأداة</th><th>الرخصة</th><th>المؤلف</th><th>طريقة الدخول</th><th>المصدر</th></tr></thead>
       <tbody>
-        <tr><td>Sherlock</td><td>MIT</td><td>Sherlock Project</td><td>خارجي (pip)</td><td><a href="https://github.com/sherlock-project/sherlock" target="_blank" rel="noreferrer">github.com/sherlock-project/sherlock</a></td></tr>
-        <tr><td>Maigret</td><td>MIT</td><td>Soxoj</td><td>خارجي (pip)</td><td><a href="https://github.com/soxoj/maigret" target="_blank" rel="noreferrer">github.com/soxoj/maigret</a></td></tr>
-        <tr><td>Holehe</td><td>GPL-3.0</td><td>megadose</td><td>خارجي (pip)</td><td><a href="https://github.com/megadose/holehe" target="_blank" rel="noreferrer">github.com/megadose/holehe</a></td></tr>
-        <tr><td>PhoneInfoga</td><td>GPL-3.0</td><td>sundowndev</td><td>باينري خارجي</td><td><a href="https://github.com/sundowndev/phoneinfoga" target="_blank" rel="noreferrer">github.com/sundowndev/phoneinfoga</a></td></tr>
-        <tr><td>user-scanner</td><td>MIT</td><td>Kaif (kaifcodec)</td><td>خارجي (pip)</td><td><a href="https://github.com/kaifcodec/user-scanner" target="_blank" rel="noreferrer">github.com/kaifcodec/user-scanner</a></td></tr>
-        <tr><td>OTInstaller</td><td>Apache-2.0</td><td>OTInstaller</td><td>باينري خارجي</td><td><a href="https://github.com/otinstaller/otinstaller" target="_blank" rel="noreferrer">github.com/otinstaller/otinstaller</a></td></tr>
-        <tr><td>قايمة WhatsMyName</td><td>CC BY-SA 4.0</td><td>Micah Hoffman ومساهمون</td><td>ملف بيانات لوحده</td><td><a href="https://github.com/WebBreacher/WhatsMyName" target="_blank" rel="noreferrer">github.com/WebBreacher/WhatsMyName</a></td></tr>
+        <tr><td>Sherlock</td><td>MIT</td><td>Sherlock Project</td><td>خارجي (pip)</td><td><span class="tname-txt">github.com/sherlock-project/sherlock</span><button class="cp" data-url="https://github.com/sherlock-project/sherlock" title="نسخ الرابط">نسخ</button></td></tr>
+        <tr><td>Maigret</td><td>MIT</td><td>Soxoj</td><td>خارجي (pip)</td><td><span class="tname-txt">github.com/soxoj/maigret</span><button class="cp" data-url="https://github.com/soxoj/maigret" title="نسخ الرابط">نسخ</button></td></tr>
+        <tr><td>Holehe</td><td>GPL-3.0</td><td>megadose</td><td>خارجي (pip)</td><td><span class="tname-txt">github.com/megadose/holehe</span><button class="cp" data-url="https://github.com/megadose/holehe" title="نسخ الرابط">نسخ</button></td></tr>
+        <tr><td>PhoneInfoga</td><td>GPL-3.0</td><td>sundowndev</td><td>باينري خارجي</td><td><span class="tname-txt">github.com/sundowndev/phoneinfoga</span><button class="cp" data-url="https://github.com/sundowndev/phoneinfoga" title="نسخ الرابط">نسخ</button></td></tr>
+        <tr><td>user-scanner</td><td>MIT</td><td>Kaif (kaifcodec)</td><td>خارجي (pip)</td><td><span class="tname-txt">github.com/kaifcodec/user-scanner</span><button class="cp" data-url="https://github.com/kaifcodec/user-scanner" title="نسخ الرابط">نسخ</button></td></tr>
+        <tr><td>OTInstaller</td><td>Apache-2.0</td><td>OTInstaller</td><td>باينري خارجي</td><td><span class="tname-txt">github.com/otinstaller/otinstaller</span><button class="cp" data-url="https://github.com/otinstaller/otinstaller" title="نسخ الرابط">نسخ</button></td></tr>
+        <tr><td>قايمة WhatsMyName</td><td>CC BY-SA 4.0</td><td>Micah Hoffman ومساهمون</td><td>ملف بيانات لوحده</td><td><span class="tname-txt">github.com/WebBreacher/WhatsMyName</span><button class="cp" data-url="https://github.com/WebBreacher/WhatsMyName" title="نسخ الرابط">نسخ</button></td></tr>
       </tbody>
     </table>
   </div>
@@ -354,7 +364,7 @@
     <div class="card reveal" style="--glow:#00e5ff">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/></svg></div>
       <h3>GitHub</h3>
-      <p><a href="https://github.com/Prince8013" target="_blank" rel="noreferrer">github.com/Prince8013</a></p>
+      <p><span class="tname-txt">github.com/Prince8013</span><button class="cp" data-url="https://github.com/Prince8013" title="نسخ الرابط">نسخ</button></p>
       <div class="tag-list"><span class="tag">الكود والمشاريع</span></div>
     </div>
   </div>
@@ -381,7 +391,7 @@
     <a href="#contact">تواصل</a>
   </div>
   <div class="footer-copy">
-    © 2026 Mr Network — إشراف وتطوير: <a href="https://github.com/Prince8013" target="_blank" rel="noreferrer">المهندس أحمد حمدي · Ahmed8013</a><br>
+    © 2026 Mr Network — إشراف وتطوير: <span class="tname-txt">المهندس أحمد حمدي · Ahmed8013</span><button class="cp" data-url="https://github.com/Prince8013" title="نسخ الرابط">نسخ</button><br>
     واتساب: <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">01008013940</a> ·
     <a href="https://wa.me/201274011228" target="_blank" rel="noreferrer">01274011228</a> ·
     بريد: <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a><br>
@@ -390,5 +400,17 @@
 </footer>
 
 <script src="assets/cyber.js"></script>
+<script>
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('.cp'); if (!b) return;
+  e.preventDefault(); const url = b.dataset.url;
+  try { await navigator.clipboard.writeText(url); }
+  catch (err) { const ta=document.createElement('textarea'); ta.value=url; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  const old=b.textContent; b.textContent='اتنسخ ✓'; b.classList.add('done');
+  const t=document.getElementById('toast'); t.textContent='تم نسخ الرابط: '+url; t.classList.add('on');
+  setTimeout(()=>{b.textContent=old;b.classList.remove('done');t.classList.remove('on');},1800);
+});
+</script>
+<div id="toast"></div>
 </body>
 </html>

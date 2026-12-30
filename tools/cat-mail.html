@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتنفيذ المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>البريد الإلكتروني — أدوات Mr Network Cybersecurity</title>
+<meta name="description" content="SPF وDMARC وDKIM وتحليل الرسائل وجاهزية بريد نطاقك. كلها تعمل بالكامل في المتصفح.">
+<meta property="og:title" content="البريد الإلكتروني — أدوات Mr Network Cybersecurity">
+<meta property="og:description" content="SPF وDMARC وDKIM وتحليل الرسائل وجاهزية بريد نطاقك. كلها تعمل بالكامل في المتصفح.">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/cyber.css">
+<style>
+.tchip{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:rgba(200,223,240,.75);
+  border:1px solid rgba(0,229,255,.18);padding:5px 12px;text-decoration:none;background:rgba(0,229,255,.03)}
+.tchip:hover{color:var(--cyan);border-color:var(--cyan)}
+.tchip b{color:var(--cyan);font-weight:700}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.lite{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:14px;align-items:start}
+.tcard{border:1px solid var(--border);background:rgba(0,229,255,.03);padding:14px 16px;transition:border-color .25s,background .25s}
+.tcard:hover{border-color:rgba(0,229,255,.5)}
+.t-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.tcard h3{font-size:.95rem;color:var(--white);margin:0 0 4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tcard h3 span{font-size:.64rem;color:rgba(0,229,255,.7);border:1px solid rgba(0,229,255,.2);padding:1px 7px;white-space:nowrap}
+.tcard.own h3 span{color:var(--green);border-color:rgba(0,255,136,.35)}
+.t-one{font-size:.8rem;color:rgba(200,223,240,.6);margin:0;line-height:1.75}
+.det{background:transparent;border:1px solid rgba(0,229,255,.3);color:var(--cyan);font-size:.7rem;
+  padding:3px 10px;font-family:'Cairo',sans-serif;font-weight:600;white-space:nowrap;cursor:pointer}
+.det:hover{background:rgba(0,229,255,.12);box-shadow:none;transform:none}
+.t-body{margin-top:10px;border-top:1px solid rgba(0,229,255,.12);padding-top:10px}
+.t-body p{font-size:.79rem;color:rgba(200,223,240,.72);margin:0 0 7px;line-height:1.85}
+.t-body b{color:var(--cyan);font-weight:600}
+.t-open{display:inline-block;margin-top:6px;font-size:.78rem;color:var(--green);text-decoration:none;border-bottom:1px dotted rgba(0,255,136,.5)}
+#search{width:100%;background:#04101c;border:1px solid var(--border);color:var(--white);padding:13px 16px;
+  font-family:'Cairo',sans-serif;font-size:.92rem;outline:none}
+#search:focus{border-color:var(--cyan)}
+.count{color:var(--cyan);font-size:.84rem;margin-top:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.chip{background:transparent;border:1px solid rgba(0,229,255,.25);color:var(--text);font-size:.8rem;
+  padding:7px 14px;cursor:pointer;font-family:'Cairo',sans-serif;font-weight:600}
+.empty{border:1px dashed rgba(0,229,255,.25);padding:24px;text-align:center;color:rgba(200,223,240,.6);margin-top:14px}
+@media(max-width:640px){.lite{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">كل الأدوات</a></li>
+    <li><a href="../index.html#own">أدواتنا</a></li>
+    <li><a href="../tools.html">الدليل</a></li>
+    <li><a href="../index.html#contact">تواصل</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../index.html">الرئيسية</a>
+</header>
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">تصنيف · 9 أداة</div>
+    <h1>البريد الإلكتروني</h1>
+    <p>SPF وDMARC وDKIM وتحليل الرسائل وجاهزية بريد نطاقك.</p>
+  </div>
+  <div class="cats"><a class="tchip" href="cat-dns.html">DNS والنطاقات <b>6</b></a><a class="tchip" href="cat-mail.html">البريد الإلكتروني <b>9</b></a><a class="tchip" href="cat-web.html">الويب <b>9</b></a><a class="tchip" href="cat-crypto.html">التشفير والهوية <b>15</b></a><a class="tchip" href="cat-network.html">الشبكات <b>5</b></a><a class="tchip" href="cat-governance.html">الحوكمة والتحقيقات <b>7</b></a></div>
+  <div class="lite" style="margin-top:22px">
+      <article class="tcard own" data-cat="mail" data-key="فحص spf يفك السجل ويتبع include ويعدّ الاستعلامات مقابل حد الـ10. تدقيق سجل spf وحد الاستعلامات. يفك السجل ويتبع كل include ويعدّ استعلامات dns مقابل حد الـ10 ويكشف +all و?all والسجلات المكررة. قبل إطلاق حملة بريد، أو لما رسايلك تبدأ تروح للسبام عند بعض المستقبلين. العدد محسوب على السجل الحالي؛ لو مزوّدك غيّر نطاقاته ممكن يتغير. الأداة مش بتعدّل سجلك.">
+        <div class="t-head">
+          <h3>فحص SPF<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">يفك السجل ويتبع include ويعدّ الاستعلامات مقابل حد الـ10.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> تدقيق سجل SPF وحد الاستعلامات.</p>
+          <p><b>بتعمل إيه:</b> يفك السجل ويتبع كل include ويعدّ استعلامات DNS مقابل حد الـ10 ويكشف +all و?all والسجلات المكررة.</p>
+          <p><b>إمتى تستخدمها:</b> قبل إطلاق حملة بريد، أو لما رسايلك تبدأ تروح للسبام عند بعض المستقبلين.</p>
+          <p><b>حدودها:</b> العدد محسوب على السجل الحالي؛ لو مزوّدك غيّر نطاقاته ممكن يتغير. الأداة مش بتعدّل سجلك.</p>
+          <a class="t-open" href="mr-network/spf-audit.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="mail" data-key="فحص dmarc كل وسوم السياسة مع درجة وحرف وتفسير كل ملاحظة. تقييم سياسة dmarc للنطاق. يقرأ سجل _dmarc ويفك كل الوسوم (p وsp وpct وrua وadkim وaspf) ويعطي درجة وحرف مع تفسير كل ملاحظة. قبل تشديد السياسة من none لـ quarantine أو reject، أو عند مراجعة وضع بريد الشركة. الدرجة تقييم هندسي للسجل مش حكم قانوني، ومفيش تقارير بتوصل من غير rua متظبط.">
+        <div class="t-head">
+          <h3>فحص DMARC<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">كل وسوم السياسة مع درجة وحرف وتفسير كل ملاحظة.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> تقييم سياسة DMARC للنطاق.</p>
+          <p><b>بتعمل إيه:</b> يقرأ سجل _dmarc ويفك كل الوسوم (p وsp وpct وrua وadkim وaspf) ويعطي درجة وحرف مع تفسير كل ملاحظة.</p>
+          <p><b>إمتى تستخدمها:</b> قبل تشديد السياسة من none لـ quarantine أو reject، أو عند مراجعة وضع بريد الشركة.</p>
+          <p><b>حدودها:</b> الدرجة تقييم هندسي للسجل مش حكم قانوني، ومفيش تقارير بتوصل من غير rua متظبط.</p>
+          <a class="t-open" href="mr-network/dmarc-audit.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="mail" data-key="فحص مفتاح dkim يقرا المفتاح ويحسب حجمه الحقيقي ويكشف المفتاح الملغي. فحص مفتاح dkim لمُحدِّد معيّن. يقرأ selector._domainkey.النطاق ويفك وسومه ويحسب حجم المفتاح من بنيته ويكشف المفتاح الملغي ووضع الاختبار. عند فشل توقيع dkim في رسائل صادرة، أو عند إعداد مزوّد بريد جديد. لازم تعرف المُحدِّد من هيدر الرسالة (s=)؛ جرّب default أو google أو selector1 لو مش عارفه.">
+        <div class="t-head">
+          <h3>فحص مفتاح DKIM<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">يقرا المفتاح ويحسب حجمه الحقيقي ويكشف المفتاح الملغي.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> فحص مفتاح DKIM لمُحدِّد معيّن.</p>
+          <p><b>بتعمل إيه:</b> يقرأ selector._domainkey.النطاق ويفك وسومه ويحسب حجم المفتاح من بنيته ويكشف المفتاح الملغي ووضع الاختبار.</p>
+          <p><b>إمتى تستخدمها:</b> عند فشل توقيع DKIM في رسائل صادرة، أو عند إعداد مزوّد بريد جديد.</p>
+          <p><b>حدودها:</b> لازم تعرف المُحدِّد من هيدر الرسالة (s=)؛ جرّب default أو google أو selector1 لو مش عارفه.</p>
+          <a class="t-open" href="mr-network/dkim-audit.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="mail" data-key="تحليل إيميل مشبوه spf وdkim وdmarc ومقارنة from وreturn-path وreply-to. تحليل إيميل مشبوه قبل ما تفتحه. يقرا رأس الرسالة: نتائج spf وdkim وdmarc، ويقارن دومين from مع return-path وreply-to، ويرتّب سلسلة الاستلام بالـ ip. لما توصلك رسالة بتحس إنها مش طبيعية، أو عند التحقق من مطالبة دفع أو تغيير بيانات. نجاح spf/dkim/dmarc مش معناه إن الرسالة صادقة — ممكن تكون من دومين حقيقي اتسرق أو إعادة توجيه. الحكم النهائي بشر.">
+        <div class="t-head">
+          <h3>تحليل إيميل مشبوه<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">SPF وDKIM وDMARC ومقارنة From وReturn-Path وReply-To.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> تحليل إيميل مشبوه قبل ما تفتحه.</p>
+          <p><b>بتعمل إيه:</b> يقرا رأس الرسالة: نتائج SPF وDKIM وDMARC، ويقارن دومين From مع Return-Path وReply-To، ويرتّب سلسلة الاستلام بالـ IP.</p>
+          <p><b>إمتى تستخدمها:</b> لما توصلك رسالة بتحس إنها مش طبيعية، أو عند التحقق من مطالبة دفع أو تغيير بيانات.</p>
+          <p><b>حدودها:</b> نجاح SPF/DKIM/DMARC مش معناه إن الرسالة صادقة — ممكن تكون من دومين حقيقي اتسرق أو إعادة توجيه. الحكم النهائي بشر.</p>
+          <a class="t-open" href="mr-network/email-auth.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="mail" data-key="محلل مسار الإيميل قفزات التسليم بالوقت وتأخير كل قفزة وزمن العبور الكلي. محلل مسار تسليم الرسالة. يرتّب قفزات received بالوقت ويحسب تأخير كل قفزة وزمن العبور الكلي ويقرا x-originating-ip وx-mailer وx-spam-status. للتحقيق في رسالة اتأخرت، أو لمعرفة من فين جت فعلًا ومن سيرفر مين. التوقيتات بتيجي من السيرفرات نفسها؛ لو ساعة سيرفر غلط الترتيب ممكن يبان مش منطقي.">
+        <div class="t-head">
+          <h3>محلل مسار الإيميل<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">قفزات التسليم بالوقت وتأخير كل قفزة وزمن العبور الكلي.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> محلل مسار تسليم الرسالة.</p>
+          <p><b>بتعمل إيه:</b> يرتّب قفزات Received بالوقت ويحسب تأخير كل قفزة وزمن العبور الكلي ويقرا X-Originating-IP وX-Mailer وX-Spam-Status.</p>
+          <p><b>إمتى تستخدمها:</b> للتحقيق في رسالة اتأخرت، أو لمعرفة من فين جت فعلًا ومن سيرفر مين.</p>
+          <p><b>حدودها:</b> التوقيتات بتيجي من السيرفرات نفسها؛ لو ساعة سيرفر غلط الترتيب ممكن يبان مش منطقي.</p>
+          <a class="t-open" href="mr-network/email-headers-deep.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="mail" data-key="تسطيح سجل spf يجمع الـ include في سجل واحد مسطّح بدل مشكلة «too many lookups». تسطيح سجل spf لتقليل الاستعلامات. يتبع كل include ويجمع عناوين ip4/ip6 في سجل واحد مسطّح ويبيّن عدد الاستعلامات قبل وبعد. لما عدد استعلامات spf يعدّي ١٠ ويبقى permerror عند المستقبلين. السجل المسطّح ثابت ومش بيتحدّث لوحده — لازم تعيده كل ما مزوّد بريد يغيّر نطاقاته.">
+        <div class="t-head">
+          <h3>تسطيح سجل SPF<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">يجمع الـ include في سجل واحد مسطّح بدل مشكلة «too many lookups».</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> تسطيح سجل SPF لتقليل الاستعلامات.</p>
+          <p><b>بتعمل إيه:</b> يتبع كل include ويجمع عناوين ip4/ip6 في سجل واحد مسطّح ويبيّن عدد الاستعلامات قبل وبعد.</p>
+          <p><b>إمتى تستخدمها:</b> لما عدد استعلامات SPF يعدّي ١٠ ويبقى permerror عند المستقبلين.</p>
+          <p><b>حدودها:</b> السجل المسطّح ثابت ومش بيتحدّث لوحده — لازم تعيده كل ما مزوّد بريد يغيّر نطاقاته.</p>
+          <a class="t-open" href="mr-network/spf-flattener.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="mail" data-key="لوحة جاهزية البريد درجة من 100 لـ mx وspf وdmarc وdkim مع أولويات الإصلاح. لوحة جاهزية بريد النطاق. يفحص mx وspf وdmarc وdkim على المُحدِّدات الشائعة ويعطي درجة من ١٠٠ وقائمة أولويات إصلاح. مراجعة ربع سنوية لوضع البريد، أو قبل تفعيل سياسة صارمة. dkim ممكن يكون شغال على مُحدِّد غير شائع فمتظهرش؛ لو الرسائل بتتوقّع فعلاً يبقى تمام.">
+        <div class="t-head">
+          <h3>لوحة جاهزية البريد<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">درجة من 100 لـ MX وSPF وDMARC وDKIM مع أولويات الإصلاح.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> لوحة جاهزية بريد النطاق.</p>
+          <p><b>بتعمل إيه:</b> يفحص MX وSPF وDMARC وDKIM على المُحدِّدات الشائعة ويعطي درجة من ١٠٠ وقائمة أولويات إصلاح.</p>
+          <p><b>إمتى تستخدمها:</b> مراجعة ربع سنوية لوضع البريد، أو قبل تفعيل سياسة صارمة.</p>
+          <p><b>حدودها:</b> DKIM ممكن يكون شغال على مُحدِّد غير شائع فمتظهرش؛ لو الرسائل بتتوقّع فعلاً يبقى تمام.</p>
+          <a class="t-open" href="mr-network/mail-posture.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard" data-cat="mail" data-key="محلّل هيدرز الإيميل تحليل هيدرات الرسالة ورحلة التسليم بالعربي. تحليل هيدرات الإيميل بالعربي. يفك الهيدرات ويعرض رحلة الرسالة ونتائج المصادقة بشرح مبسط. فهم سريع لرأس رسالة من غير خبرة تقنية. بيشتغل على اللي بتلصقه بس، ومش بيجيب حاجة من السيرفر.">
+        <div class="t-head">
+          <h3>محلّل هيدرز الإيميل<span>مفتوح</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">تحليل هيدرات الرسالة ورحلة التسليم بالعربي.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> تحليل هيدرات الإيميل بالعربي.</p>
+          <p><b>بتعمل إيه:</b> يفك الهيدرات ويعرض رحلة الرسالة ونتائج المصادقة بشرح مبسط.</p>
+          <p><b>إمتى تستخدمها:</b> فهم سريع لرأس رسالة من غير خبرة تقنية.</p>
+          <p><b>حدودها:</b> بيشتغل على اللي بتلصقه بس، ومش بيجيب حاجة من السيرفر.</p>
+          <a class="t-open" href="email-headers.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard" data-cat="mail" data-key="مولّد سجلات spf وdmarc وdkim سجلات جاهزة للنسخ من إعدادات بسيطة. مولّد سجلات بريد جاهزة. يبني سجلات spf وdmarc وdkim من إعدادات تختارها، جاهزة للنسخ لـ dns. عند إعداد بريد نطاق جديد أو إضافة مزوّد إرسال. السجلات مولّدة كنقطة بداية؛ لازم تطابق مزوّدك وتتأكد منها قبل النشر.">
+        <div class="t-head">
+          <h3>مولّد سجلات SPF وDMARC وDKIM<span>مفتوح</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">سجلات جاهزة للنسخ من إعدادات بسيطة.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> مولّد سجلات بريد جاهزة.</p>
+          <p><b>بتعمل إيه:</b> يبني سجلات SPF وDMARC وDKIM من إعدادات تختارها، جاهزة للنسخ لـ DNS.</p>
+          <p><b>إمتى تستخدمها:</b> عند إعداد بريد نطاق جديد أو إضافة مزوّد إرسال.</p>
+          <p><b>حدودها:</b> السجلات مولّدة كنقطة بداية؛ لازم تطابق مزوّدك وتتأكد منها قبل النشر.</p>
+          <a class="t-open" href="email-dns-records.html">افتح الأداة ←</a>
+        </div>
+      </article>
+  </div>
+  <p style="margin-top:26px"><a class="btn-outline" href="index.html" style="padding:10px 22px">كل الأدوات</a></p>
+</main>
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="../index.html">الرئيسية</a>
+    <a href="index.html">كل الأدوات</a>
+    <a href="../tools.html">الدليل</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+  </div>
+  <div class="footer-copy">© 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013</div>
+</footer>
+<script src="../assets/cyber.js"></script>
+<script>
+document.querySelectorAll('.det').forEach(b=>b.addEventListener('click',()=>{
+  const body=b.closest('.tcard').querySelector('.t-body');
+  const open=body.hidden;
+  body.hidden=!open;
+  b.textContent=open?'إخفاء':'التفاصيل';
+  b.setAttribute('aria-expanded',open?'true':'false');
+}));
+</script>
+</body>
+</html>

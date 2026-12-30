@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتنفيذ المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الويب — أدوات Mr Network Cybersecurity</title>
+<meta name="description" content="هيدرات وسياسات وكوكيز وتحويلات وكشف تقنيات على أي موقع. كلها تعمل بالكامل في المتصفح.">
+<meta property="og:title" content="الويب — أدوات Mr Network Cybersecurity">
+<meta property="og:description" content="هيدرات وسياسات وكوكيز وتحويلات وكشف تقنيات على أي موقع. كلها تعمل بالكامل في المتصفح.">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/cyber.css">
+<style>
+.tchip{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:rgba(200,223,240,.75);
+  border:1px solid rgba(0,229,255,.18);padding:5px 12px;text-decoration:none;background:rgba(0,229,255,.03)}
+.tchip:hover{color:var(--cyan);border-color:var(--cyan)}
+.tchip b{color:var(--cyan);font-weight:700}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.lite{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:14px;align-items:start}
+.tcard{border:1px solid var(--border);background:rgba(0,229,255,.03);padding:14px 16px;transition:border-color .25s,background .25s}
+.tcard:hover{border-color:rgba(0,229,255,.5)}
+.t-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.tcard h3{font-size:.95rem;color:var(--white);margin:0 0 4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tcard h3 span{font-size:.64rem;color:rgba(0,229,255,.7);border:1px solid rgba(0,229,255,.2);padding:1px 7px;white-space:nowrap}
+.tcard.own h3 span{color:var(--green);border-color:rgba(0,255,136,.35)}
+.t-one{font-size:.8rem;color:rgba(200,223,240,.6);margin:0;line-height:1.75}
+.det{background:transparent;border:1px solid rgba(0,229,255,.3);color:var(--cyan);font-size:.7rem;
+  padding:3px 10px;font-family:'Cairo',sans-serif;font-weight:600;white-space:nowrap;cursor:pointer}
+.det:hover{background:rgba(0,229,255,.12);box-shadow:none;transform:none}
+.t-body{margin-top:10px;border-top:1px solid rgba(0,229,255,.12);padding-top:10px}
+.t-body p{font-size:.79rem;color:rgba(200,223,240,.72);margin:0 0 7px;line-height:1.85}
+.t-body b{color:var(--cyan);font-weight:600}
+.t-open{display:inline-block;margin-top:6px;font-size:.78rem;color:var(--green);text-decoration:none;border-bottom:1px dotted rgba(0,255,136,.5)}
+#search{width:100%;background:#04101c;border:1px solid var(--border);color:var(--white);padding:13px 16px;
+  font-family:'Cairo',sans-serif;font-size:.92rem;outline:none}
+#search:focus{border-color:var(--cyan)}
+.count{color:var(--cyan);font-size:.84rem;margin-top:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.chip{background:transparent;border:1px solid rgba(0,229,255,.25);color:var(--text);font-size:.8rem;
+  padding:7px 14px;cursor:pointer;font-family:'Cairo',sans-serif;font-weight:600}
+.empty{border:1px dashed rgba(0,229,255,.25);padding:24px;text-align:center;color:rgba(200,223,240,.6);margin-top:14px}
+@media(max-width:640px){.lite{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">كل الأدوات</a></li>
+    <li><a href="../index.html#own">أدواتنا</a></li>
+    <li><a href="../tools.html">الدليل</a></li>
+    <li><a href="../index.html#contact">تواصل</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../index.html">الرئيسية</a>
+</header>
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">تصنيف · 9 أداة</div>
+    <h1>الويب</h1>
+    <p>هيدرات وسياسات وكوكيز وتحويلات وكشف تقنيات على أي موقع.</p>
+  </div>
+  <div class="cats"><a class="tchip" href="cat-dns.html">DNS والنطاقات <b>6</b></a><a class="tchip" href="cat-mail.html">البريد الإلكتروني <b>9</b></a><a class="tchip" href="cat-web.html">الويب <b>9</b></a><a class="tchip" href="cat-crypto.html">التشفير والهوية <b>15</b></a><a class="tchip" href="cat-network.html">الشبكات <b>5</b></a><a class="tchip" href="cat-governance.html">الحوكمة والتحقيقات <b>7</b></a></div>
+  <div class="lite" style="margin-top:22px">
+      <article class="tcard own" data-cat="web" data-key="تدقيق هيدرات الأمان 9 هيدرات أمان بدرجة من 100 وسبب كل واحد. تدقيق هيدرات الأمان لموقع. يفحص ٩ هيدرات (hsts وcsp وxfo وxcto وreferrer-policy وpermissions-policy وcoop وcorp) ويعطي درجة من ١٠٠ وسبب كل واحد. مراجعة أمنية سريعة لموقعك، أو تقرير تحسين لعميل. المتصفح مش بيسمح لأي صفحة تقرا هيدرات دومين تاني، فالأداة بتشتغل على الهيدرات اللي بتلصقها (curl -si أو devtools).">
+        <div class="t-head">
+          <h3>تدقيق هيدرات الأمان<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">9 هيدرات أمان بدرجة من 100 وسبب كل واحد.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> تدقيق هيدرات الأمان لموقع.</p>
+          <p><b>بتعمل إيه:</b> يفحص ٩ هيدرات (HSTS وCSP وXFO وXCTO وReferrer-Policy وPermissions-Policy وCOOP وCORP) ويعطي درجة من ١٠٠ وسبب كل واحد.</p>
+          <p><b>إمتى تستخدمها:</b> مراجعة أمنية سريعة لموقعك، أو تقرير تحسين لعميل.</p>
+          <p><b>حدودها:</b> المتصفح مش بيسمح لأي صفحة تقرا هيدرات دومين تاني، فالأداة بتشتغل على الهيدرات اللي بتلصقها (curl -sI أو DevTools).</p>
+          <a class="t-open" href="mr-network/headers-audit.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="web" data-key="تحليل سياسة csp يفك التوجيهات ويقيّم unsafe-inline والناقص بالخطورة. تحليل سياسة csp. يفك كل توجيه ويقيّم unsafe-inline وunsafe-eval والنجمة وغياب object-src وbase-uri وframe-ancestors. قبل نشر سياسة csp، أو لتقييم سياسة موقع شغال. التقييم ساكن؛ سياسة ضعيفة على الورق ممكن تكون مغطّية بحماية تانية، وسياسة قوية ممكن تكسر الموقع لو مطبقة غلط.">
+        <div class="t-head">
+          <h3>تحليل سياسة CSP<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">يفك التوجيهات ويقيّم unsafe-inline والناقص بالخطورة.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> تحليل سياسة CSP.</p>
+          <p><b>بتعمل إيه:</b> يفك كل توجيه ويقيّم unsafe-inline وunsafe-eval والنجمة وغياب object-src وbase-uri وframe-ancestors.</p>
+          <p><b>إمتى تستخدمها:</b> قبل نشر سياسة CSP، أو لتقييم سياسة موقع شغال.</p>
+          <p><b>حدودها:</b> التقييم ساكن؛ سياسة ضعيفة على الورق ممكن تكون مغطّية بحماية تانية، وسياسة قوية ممكن تكسر الموقع لو مطبقة غلط.</p>
+          <a class="t-open" href="mr-network/csp-audit.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="web" data-key="مولّد سياسة csp سياسة جاهزة بالشكل الصح مع تقييم فوري وتحذيرات. بناء سياسة csp جاهزة. يولّد الهيدر كامل من اختياراتك ويقيّمه بنفس محرك التحليل ويحذّر من unsafe-inline. عند إضافة csp لأول مرة لموقع، أو تشديد سياسة قديمة. ابدأ بـ report-only لو خايف تكسر حاجة؛ السياسة لازم تتظبط على مصادر موقعك الحقيقية.">
+        <div class="t-head">
+          <h3>مولّد سياسة CSP<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">سياسة جاهزة بالشكل الصح مع تقييم فوري وتحذيرات.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> بناء سياسة CSP جاهزة.</p>
+          <p><b>بتعمل إيه:</b> يولّد الهيدر كامل من اختياراتك ويقيّمه بنفس محرك التحليل ويحذّر من unsafe-inline.</p>
+          <p><b>إمتى تستخدمها:</b> عند إضافة CSP لأول مرة لموقع، أو تشديد سياسة قديمة.</p>
+          <p><b>حدودها:</b> ابدأ بـ Report-Only لو خايف تكسر حاجة؛ السياسة لازم تتظبط على مصادر موقعك الحقيقية.</p>
+          <a class="t-open" href="mr-network/csp-builder.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="web" data-key="تدقيق الكوكيز secure وhttponly وsamesite وقواعد __host- لكل كوكي. تدقيق كوكيز الجلسة. يفحص كل كوكي: secure وhttponly وsamesite والنطاق والعمر وقواعد __host- و__secure-. مراجعة أمنية لتطبيق ويب، أو بعد شكوى من تسريب جلسة. بيشتغل على سطور set-cookie اللي بتلصقها؛ القيم بتتقصّر في العرض ومش بتتبعت لأي مكان.">
+        <div class="t-head">
+          <h3>تدقيق الكوكيز<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">Secure وHttpOnly وSameSite وقواعد __Host- لكل كوكي.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> تدقيق كوكيز الجلسة.</p>
+          <p><b>بتعمل إيه:</b> يفحص كل كوكي: Secure وHttpOnly وSameSite والنطاق والعمر وقواعد __Host- و__Secure-.</p>
+          <p><b>إمتى تستخدمها:</b> مراجعة أمنية لتطبيق ويب، أو بعد شكوى من تسريب جلسة.</p>
+          <p><b>حدودها:</b> بيشتغل على سطور Set-Cookie اللي بتلصقها؛ القيم بتتقصّر في العرض ومش بتتبعت لأي مكان.</p>
+          <a class="t-open" href="mr-network/cookie-audit.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="web" data-key="تدقيق cors اختبار مباشر من المتصفح + تحليل هيدرات الوصول. تدقيق إعدادات cors لـ api. يختبر cors فعليًا من متصفحك على رابط، ويحلل هيدرات الوصول لو لصقتها، ويكشف * مع credentials. قبل نشر api عام، أو عند التحقق من إن بياناتك مش مفتوحة لمواقع تانية. الاختبار المباشر بيوريك مسموح/مرفوض بس؛ السبب التفصيلي محتاج الهيدرات من السيرفر.">
+        <div class="t-head">
+          <h3>تدقيق CORS<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">اختبار مباشر من المتصفح + تحليل هيدرات الوصول.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> تدقيق إعدادات CORS لـ API.</p>
+          <p><b>بتعمل إيه:</b> يختبر CORS فعليًا من متصفحك على رابط، ويحلل هيدرات الوصول لو لصقتها، ويكشف * مع credentials.</p>
+          <p><b>إمتى تستخدمها:</b> قبل نشر API عام، أو عند التحقق من إن بياناتك مش مفتوحة لمواقع تانية.</p>
+          <p><b>حدودها:</b> الاختبار المباشر بيوريك مسموح/مرفوض بس؛ السبب التفصيلي محتاج الهيدرات من السيرفر.</p>
+          <a class="t-open" href="mr-network/cors-audit.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="web" data-key="تحليل سلسلة التحويل الخطوات بأكوادها ويكشف الهبوط لـ http والحلقات. تحليل سلسلة إعادة التوجيه. يفك ناتج curl -sil ويكشف الهبوط لـ http والحلقات والتحويلات المؤقتة، ويختبر الرابط مباشرة. عند التحقق من إعداد https لموقع، أو تشخيص تحويل مش متوقع. المتصفح بيمنع قراءة الرد عبر الدومينات، فالتحليل الكامل جاي من ناتج curl اللي بتلصقه.">
+        <div class="t-head">
+          <h3>تحليل سلسلة التحويل<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">الخطوات بأكوادها ويكشف الهبوط لـ HTTP والحلقات.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> تحليل سلسلة إعادة التوجيه.</p>
+          <p><b>بتعمل إيه:</b> يفك ناتج curl -sIL ويكشف الهبوط لـ HTTP والحلقات والتحويلات المؤقتة، ويختبر الرابط مباشرة.</p>
+          <p><b>إمتى تستخدمها:</b> عند التحقق من إعداد HTTPS لموقع، أو تشخيص تحويل مش متوقع.</p>
+          <p><b>حدودها:</b> المتصفح بيمنع قراءة الرد عبر الدومينات، فالتحليل الكامل جاي من ناتج curl اللي بتلصقه.</p>
+          <a class="t-open" href="mr-network/redirect-chain.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="web" data-key="كشف التقنيات السيرفر وcms والأطر من الهيدرات وكود الصفحة. كشف التقنيات المستخدمة في موقع. يقرا هيدرات الرد وكود الصفحة ويطلّع السيرفر وcms والأطر ومزوّد الاستضافة مع الدليل. مرحلة الاستطلاع المشروعة على أصولك، أو تحضير تقرير مخاطر. الاستطلاع على أنظمة مش بتاعتك من غير إذن ممنوع؛ والكشف تخميني وممكن يكون مضلَّل بهيدرات مزوّرة.">
+        <div class="t-head">
+          <h3>كشف التقنيات<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">السيرفر وCMS والأطر من الهيدرات وكود الصفحة.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> كشف التقنيات المستخدمة في موقع.</p>
+          <p><b>بتعمل إيه:</b> يقرا هيدرات الرد وكود الصفحة ويطلّع السيرفر وCMS والأطر ومزوّد الاستضافة مع الدليل.</p>
+          <p><b>إمتى تستخدمها:</b> مرحلة الاستطلاع المشروعة على أصولك، أو تحضير تقرير مخاطر.</p>
+          <p><b>حدودها:</b> الاستطلاع على أنظمة مش بتاعتك من غير إذن ممنوع؛ والكشف تخميني وممكن يكون مضلَّل بهيدرات مزوّرة.</p>
+          <a class="t-open" href="mr-network/tech-detect.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard" data-cat="web" data-key="كاشف الروابط المشبوهة علامات التصيّد: punycode وhomoglyph وخدع النطاق. كشف علامات التصيّد في رابط. يفك الرابط ويكشف punycode والحروف المتشابهة وخدع النطاق الفرعي والـ userinfo. قبل ما تدوس على رابط في رسالة أو منشور. مؤشرات مش حكم؛ رابط نضيف الشكل ممكن يكون خبيث، والفحص الحقيقي محتاج فتحه في بيئة معزولة.">
+        <div class="t-head">
+          <h3>كاشف الروابط المشبوهة<span>مفتوح</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">علامات التصيّد: punycode وhomoglyph وخدع النطاق.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> كشف علامات التصيّد في رابط.</p>
+          <p><b>بتعمل إيه:</b> يفك الرابط ويكشف punycode والحروف المتشابهة وخدع النطاق الفرعي والـ userinfo.</p>
+          <p><b>إمتى تستخدمها:</b> قبل ما تدوس على رابط في رسالة أو منشور.</p>
+          <p><b>حدودها:</b> مؤشرات مش حكم؛ رابط نضيف الشكل ممكن يكون خبيث، والفحص الحقيقي محتاج فتحه في بيئة معزولة.</p>
+          <a class="t-open" href="link-checker.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard" data-cat="web" data-key="كاشف أسرار مسربة مفاتيح وتوكنات وأرقام بطاقات مخبّاة في نص. كشف أسرار مسربة في نص. يبحث عن مفاتيح وتوكنات وأرقام بطاقات في نص ملصوق ويعرض مكانها. قبل مشاركة لوج أو كود في تذكرة أو شات. التعرف نمطي؛ ممكن يفوّت أسرار بصيغة غير معتادة أو ينبّه على نص مش سر.">
+        <div class="t-head">
+          <h3>كاشف أسرار مسربة<span>مفتوح</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">مفاتيح وتوكنات وأرقام بطاقات مخبّاة في نص.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> كشف أسرار مسربة في نص.</p>
+          <p><b>بتعمل إيه:</b> يبحث عن مفاتيح وتوكنات وأرقام بطاقات في نص ملصوق ويعرض مكانها.</p>
+          <p><b>إمتى تستخدمها:</b> قبل مشاركة لوج أو كود في تذكرة أو شات.</p>
+          <p><b>حدودها:</b> التعرف نمطي؛ ممكن يفوّت أسرار بصيغة غير معتادة أو ينبّه على نص مش سر.</p>
+          <a class="t-open" href="secrets-scanner.html">افتح الأداة ←</a>
+        </div>
+      </article>
+  </div>
+  <p style="margin-top:26px"><a class="btn-outline" href="index.html" style="padding:10px 22px">كل الأدوات</a></p>
+</main>
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="../index.html">الرئيسية</a>
+    <a href="index.html">كل الأدوات</a>
+    <a href="../tools.html">الدليل</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+  </div>
+  <div class="footer-copy">© 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013</div>
+</footer>
+<script src="../assets/cyber.js"></script>
+<script>
+document.querySelectorAll('.det').forEach(b=>b.addEventListener('click',()=>{
+  const body=b.closest('.tcard').querySelector('.t-body');
+  const open=body.hidden;
+  body.hidden=!open;
+  b.textContent=open?'إخفاء':'التفاصيل';
+  b.setAttribute('aria-expanded',open?'true':'false');
+}));
+</script>
+</body>
+</html>

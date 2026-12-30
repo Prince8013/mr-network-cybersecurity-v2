@@ -10,31 +10,43 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>معمل الأدوات — Mr Network Cybersecurity</title>
-<meta name="description" content="51 أداة أمن سيبراني تعمل بالكامل في المتصفح: أدوات Mr Network (DNS، شهادات، بريد، ويب، تشفير) + تشفير، تحليل، شبكات، وحوكمة — بدون سيرفر وبدون بيانات وهمية.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity/tools/index.html">
-<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity/tools/index.html">
-<meta property="og:title" content="معمل الأدوات — 51 أداة أمن سيبراني">
-<meta property="og:description" content="51 أداة تعمل في المتصفح بالكامل، بلا سيرفر ولا API key.">
-<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta name="description" content="51 أداة أمن سيبراني تعمل بالكامل في المتصفح: أدوات Mr Network بكود أصلي + أدوات مفتوحة. بدون سيرفر وبدون مفتاح.">
+<meta property="og:title" content="معمل الأدوات — Mr Network Cybersecurity">
+<meta property="og:description" content="51 أداة أمن سيبراني تعمل بالكامل في المتصفح: أدوات Mr Network بكود أصلي + أدوات مفتوحة. بدون سيرفر وبدون مفتاح.">
 <meta name="theme-color" content="#020810">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../assets/cyber.css">
 <style>
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
-.chip{background:transparent;border:1px solid rgba(0,229,255,.25);color:var(--text);font-size:.82rem;
-  padding:7px 14px;cursor:pointer;clip-path:none;font-family:'Cairo',sans-serif;font-weight:600}
-.chip.active{background:rgba(0,229,255,.12);border-color:var(--cyan);color:var(--cyan)}
-.chip:hover{background:rgba(0,229,255,.08);box-shadow:none;transform:none}
-#search{width:100%;background:#04101c;border:1px solid var(--border);color:var(--white);padding:14px 16px;
-  font-family:'Cairo',sans-serif;font-size:.95rem;outline:none}
+.tchip{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:rgba(200,223,240,.75);
+  border:1px solid rgba(0,229,255,.18);padding:5px 12px;text-decoration:none;background:rgba(0,229,255,.03)}
+.tchip:hover{color:var(--cyan);border-color:var(--cyan)}
+.tchip b{color:var(--cyan);font-weight:700}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.lite{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:14px;align-items:start}
+.tcard{border:1px solid var(--border);background:rgba(0,229,255,.03);padding:14px 16px;transition:border-color .25s,background .25s}
+.tcard:hover{border-color:rgba(0,229,255,.5)}
+.t-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.tcard h3{font-size:.95rem;color:var(--white);margin:0 0 4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tcard h3 span{font-size:.64rem;color:rgba(0,229,255,.7);border:1px solid rgba(0,229,255,.2);padding:1px 7px;white-space:nowrap}
+.tcard.own h3 span{color:var(--green);border-color:rgba(0,255,136,.35)}
+.t-one{font-size:.8rem;color:rgba(200,223,240,.6);margin:0;line-height:1.75}
+.det{background:transparent;border:1px solid rgba(0,229,255,.3);color:var(--cyan);font-size:.7rem;
+  padding:3px 10px;font-family:'Cairo',sans-serif;font-weight:600;white-space:nowrap;cursor:pointer}
+.det:hover{background:rgba(0,229,255,.12);box-shadow:none;transform:none}
+.t-body{margin-top:10px;border-top:1px solid rgba(0,229,255,.12);padding-top:10px}
+.t-body p{font-size:.79rem;color:rgba(200,223,240,.72);margin:0 0 7px;line-height:1.85}
+.t-body b{color:var(--cyan);font-weight:600}
+.t-open{display:inline-block;margin-top:6px;font-size:.78rem;color:var(--green);text-decoration:none;border-bottom:1px dotted rgba(0,255,136,.5)}
+#search{width:100%;background:#04101c;border:1px solid var(--border);color:var(--white);padding:13px 16px;
+  font-family:'Cairo',sans-serif;font-size:.92rem;outline:none}
 #search:focus{border-color:var(--cyan)}
-.toolcard h3{font-size:1rem}
-.count{color:var(--cyan);font-size:.85rem}
-.empty{border:1px dashed rgba(0,229,255,.25);padding:26px;text-align:center;color:rgba(200,223,240,.6)}
+.count{color:var(--cyan);font-size:.84rem;margin-top:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.chip{background:transparent;border:1px solid rgba(0,229,255,.25);color:var(--text);font-size:.8rem;
+  padding:7px 14px;cursor:pointer;font-family:'Cairo',sans-serif;font-weight:600}
+.empty{border:1px dashed rgba(0,229,255,.25);padding:24px;text-align:center;color:rgba(200,223,240,.6);margin-top:14px}
+@media(max-width:640px){.lite{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="inner">
@@ -50,377 +62,782 @@
     <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
   </a>
   <nav><ul>
+    <li><a href="index.html">كل الأدوات</a></li>
     <li><a href="../index.html#own">أدواتنا</a></li>
-    <li><a href="../index.html#tools">بترخيصها</a></li>
     <li><a href="../tools.html">الدليل</a></li>
     <li><a href="../index.html#contact">تواصل</a></li>
-    <li><a href="../lab.html">المعمل</a></li>
   </ul></nav>
   <a class="nav-cta" href="../index.html">الرئيسية</a>
 </header>
-
 <main class="tool-shell">
   <div class="tool-head">
-    <div class="section-tag">معمل الأدوات · 51 أداة · كلها محلية</div>
+    <div class="section-tag">معمل الأدوات · 51 أداة · كلها في المتصفح</div>
     <h1>كل <span style="color:var(--cyan)">الأدوات</span> في مكان واحد</h1>
-    <p>كل أداة بتشتغل جوه متصفحك: مفيش سيرفر، مفيش حساب، ومفيش بيانات بتتبعت لأي مكان. أي أداة محتاجة إنترنت مكتوب عليها.</p>
+    <p>اختار التصنيف أو ابحث بالاسم. كل أداة بتفتح صفحتها وتشتغل جوه المتصفح — مفيش سيرفر ومفيش بيانات بتتبعت.</p>
   </div>
-
-  <input id="search" type="search" placeholder="ابحث باسم الأداة أو الكلمة المفتاحية… (مثال: تشفير، DNS، مخاطر)" autocomplete="off">
-  <div class="chips"><button class="chip active" data-cat="أدوات Mr Network">أدوات Mr Network (32)</button><button class="chip" data-cat="all">الكل (51)</button><button class="chip" data-cat="الحماية والتشفير">الحماية والتشفير (5)</button><button class="chip" data-cat="تحليل وفحص">تحليل وفحص (4)</button><button class="chip" data-cat="الشبكات">الشبكات (4)</button><button class="chip" data-cat="الحوكمة والمخاطر">الحوكمة والمخاطر (6)</button></div>
-  <p class="count" id="count">32 أداة في أدوات Mr Network</p>
-
-  <div class="grid" id="grid" style="margin-top:14px">
-    <a class="card toolcard reveal" href="mr-network/dns-browser.html" data-cat="أدوات Mr Network" data-key="مستعرض سجلات dns مستعرض سجلات dns بكل الأنواع a وaaaa وmx وtxt وns وcaa وsoa مع ttl وتصدير json — استعلام مباشر من متصفحك عبر cloudflare أو google، بدون مفتاح وبدون سيرفر. dns-browser" style="--glow:#00e5ff;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.4 2.5 13.6 0 16M12 4c-2.5 2.4-2.5 13.6 0 16"/></svg></div>
-      <h3>مستعرض سجلات DNS <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>مستعرض سجلات DNS بكل الأنواع A وAAAA وMX وTXT وNS وCAA وSOA مع TTL وتصدير JSON — استعلام مباشر من متصفحك عبر Cloudflare أو Google، بدون مفتاح وبدون سيرفر.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/spf-audit.html" data-cat="أدوات Mr Network" data-key="فحص spf وحد الاستعلامات يفك سجل spf ويتبع كل include، ويعدّ استعلامات dns مقابل حد الـ10 في rfc 7208، ويكشف +all و?all والسجلات المكررة. spf-audit" style="--glow:#00ff88;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M3 7.5l9 6 9-6"/></svg></div>
-      <h3>فحص SPF وحد الاستعلامات <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>يفك سجل SPF ويتبع كل include، ويعدّ استعلامات DNS مقابل حد الـ10 في RFC 7208، ويكشف +all و?all والسجلات المكررة.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/dmarc-audit.html" data-cat="أدوات Mr Network" data-key="فحص dmarc وتقييم السياسة يقرأ _dmarc.النطاق ويفك كل الوسوم: p وsp وpct وrua وadkim وaspf — ويقيّم قوة السياسة بدرجة وحرف. dmarc-audit" style="--glow:#00e5ff;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M3 7.5l9 6 9-6"/></svg></div>
-      <h3>فحص DMARC وتقييم السياسة <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>يقرأ _dmarc.النطاق ويفك كل الوسوم: p وsp وpct وrua وadkim وaspf — ويقيّم قوة السياسة بدرجة وحرف.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/dkim-audit.html" data-cat="أدوات Mr Network" data-key="فحص مفتاح dkim يقرأ مفتاح dkim من selector._domainkey.النطاق، ويحدد نوع المفتاح وحجمه، ويكشف المفتاح الملغي ووضع الاختبار. dkim-audit" style="--glow:#00ff88;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="3"/><path d="M11 12h9M17 12v3M20 12v2"/></svg></div>
-      <h3>فحص مفتاح DKIM <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>يقرأ مفتاح DKIM من selector._domainkey.النطاق، ويحدد نوع المفتاح وحجمه، ويكشف المفتاح الملغي ووضع الاختبار.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/dnssec-audit.html" data-cat="أدوات Mr Network" data-key="فحص dnssec يتأكد من وجود ds وdnskey، ويقرأ ad flag من المُحلِّل ليعرف هل السلسلة متحققة فعلًا ولا مكسورة. dnssec-audit" style="--glow:#00e5ff;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v6c0 4.4-3.4 7.5-8 8-4.6-.5-8-3.6-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
-      <h3>فحص DNSSEC <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>يتأكد من وجود DS وDNSKEY، ويقرأ AD flag من المُحلِّل ليعرف هل السلسلة متحققة فعلًا ولا مكسورة.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/typosquat-hunter.html" data-cat="أدوات Mr Network" data-key="صائد النطاقات المشابهة يولّد بدائل نطاقك (حروف متشابهة، حذف، تبديل، امتدادات تانية) ويسأل dns عن كل واحد ليكشف المسجّل منها. typosquat-hunter" style="--glow:#00ff88;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3"/></svg></div>
-      <h3>صائد النطاقات المشابهة <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>يولّد بدائل نطاقك (حروف متشابهة، حذف، تبديل، امتدادات تانية) ويسأل DNS عن كل واحد ليكشف المسجّل منها.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/subdomain-takeover.html" data-cat="أدوات Mr Network" data-key="كشف الاستيلاء على النطاقات الفرعية يفحص 48 اسم فرعي شائع، ويكشف الـ cname اللي بيشاور على خدمات استضافة (s3، heroku، github pages، netlify…) وهل هدفه لسه موجود. subdomain-takeover" style="--glow:#00e5ff;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1"/><rect x="14" y="4" width="7" height="6" rx="1"/><rect x="3" y="14" width="7" height="6" rx="1"/><rect x="14" y="14" width="7" height="6" rx="1"/><path d="M10 7h4M10 17h4"/></svg></div>
-      <h3>كشف الاستيلاء على النطاقات الفرعية <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>يفحص 48 اسم فرعي شائع، ويكشف الـ CNAME اللي بيشاور على خدمات استضافة (S3، Heroku، GitHub Pages، Netlify…) وهل هدفه لسه موجود.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/cert-inspector.html" data-cat="أدوات Mr Network" data-key="فاحص شهادة tls يفك شهادة x.509 من pem أو der: المُصدر والأسماء والصلاحية والمفتاح والبصمات — بفك asn.1 مكتوب من الصفر. cert-inspector" style="--glow:#00ff88;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M8 9h8M8 13h5"/><circle cx="15" cy="15" r="2"/></svg></div>
-      <h3>فاحص شهادة TLS <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>يفك شهادة X.509 من PEM أو DER: المُصدر والأسماء والصلاحية والمفتاح والبصمات — بفك ASN.1 مكتوب من الصفر.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/cert-compare.html" data-cat="أدوات Mr Network" data-key="مقارنة شهادتين يقارن شهادتين ويقول: نفس الشهادة؟ تجديد؟ أسماء اتضافت أو اتشالت؟ — مع البصمات جنب بعض. cert-compare" style="--glow:#00e5ff;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M8 9h8M8 13h5"/><circle cx="15" cy="15" r="2"/></svg></div>
-      <h3>مقارنة شهادتين <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>يقارن شهادتين ويقول: نفس الشهادة؟ تجديد؟ أسماء اتضافت أو اتشالت؟ — مع البصمات جنب بعض.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/jwt-verify.html" data-cat="أدوات Mr Network" data-key="فاحص وموثّق jwt يفك التوكن ويشرح كل ادعاء، ويحذر من alg=none والمفاتيح الخارجية، ويتحقق من توقيع hs256/384/512 بمفتاحك. jwt-verify" style="--glow:#00ff88;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-4 6 4 6M16 6l4 6-4 6"/></svg></div>
-      <h3>فاحص وموثّق JWT <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>يفك التوكن ويشرح كل ادعاء، ويحذر من alg=none والمفاتيح الخارجية، ويتحقق من توقيع HS256/384/512 بمفتاحك.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/hash-toolkit.html" data-cat="أدوات Mr Network" data-key="حاسبة ومُعرّف الهاشات md5 وsha-1 وsha-256 وsha-384 وsha-512 وhmac للنص أو الملف، وتعريف نوع أي بصمة ملصوقة من طولها وصيغتها. hash-toolkit" style="--glow:#00e5ff;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3l-2 18M16 3l-2 18"/></svg></div>
-      <h3>حاسبة ومُعرّف الهاشات <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>MD5 وSHA-1 وSHA-256 وSHA-384 وSHA-512 وHMAC للنص أو الملف، وتعريف نوع أي بصمة ملصوقة من طولها وصيغتها.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/password-analyzer.html" data-cat="أدوات Mr Network" data-key="تحليل قوة كلمة المرور إنتروبيا حقيقية بالبت، كشف أنماط (سنة، تتابع، اسم، تكرار)، وزمن كسر على 5 سرعات تخمين مختلفة. password-analyzer" style="--glow:#00ff88;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/><path d="M12 15v2"/></svg></div>
-      <h3>تحليل قوة كلمة المرور <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>إنتروبيا حقيقية بالبت، كشف أنماط (سنة، تتابع، اسم، تكرار)، وزمن كسر على 5 سرعات تخمين مختلفة.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/ioc-extractor.html" data-cat="أدوات Mr Network" data-key="مستخرج مؤشرات الاختراق يستخرج ipv4 وipv6 وurl ودومين وإيميل وهاش وcve من أي لوج أو نص، بلا تكرار، مع تنقية defang وتصدير csv. ioc-extractor" style="--glow:#00e5ff;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13"/></svg></div>
-      <h3>مستخرج مؤشرات الاختراق <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>يستخرج IPv4 وIPv6 وURL ودومين وإيميل وهاش وCVE من أي لوج أو نص، بلا تكرار، مع تنقية defang وتصدير CSV.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/csp-audit.html" data-cat="أدوات Mr Network" data-key="تحليل سياسة csp يفك content-security-policy ويقيّم الخطورة: unsafe-inline، unsafe-eval، النجمة، غياب object-src وbase-uri وframe-ancestors. csp-audit" style="--glow:#00ff88;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v6c0 4.4-3.4 7.5-8 8-4.6-.5-8-3.6-8-8V7z"/><path d="M9 9l6 6M15 9l-6 6"/></svg></div>
-      <h3>تحليل سياسة CSP <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>يفك Content-Security-Policy ويقيّم الخطورة: unsafe-inline، unsafe-eval، النجمة، غياب object-src وbase-uri وframe-ancestors.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/headers-audit.html" data-cat="أدوات Mr Network" data-key="تدقيق هيدرات الأمان يفحص 9 هيدرات أمان (hsts، csp، xfo، xcto، referrer-policy، permissions-policy، coop، corp) ويدّي درجة من 100. headers-audit" style="--glow:#00e5ff;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13"/></svg></div>
-      <h3>تدقيق هيدرات الأمان <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>يفحص 9 هيدرات أمان (HSTS، CSP، XFO، XCTO، Referrer-Policy، Permissions-Policy، COOP، CORP) ويدّي درجة من 100.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/cookie-audit.html" data-cat="أدوات Mr Network" data-key="تدقيق الكوكيز يفحص كل كوكي: secure، httponly، samesite، النطاق، العمر، وقواعد بادئات __host- و__secure-. cookie-audit" style="--glow:#00ff88;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="9" cy="10" r="1"/><circle cx="14" cy="9" r="1"/><circle cx="13" cy="15" r="1"/></svg></div>
-      <h3>تدقيق الكوكيز <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>يفحص كل كوكي: Secure، HttpOnly، SameSite، النطاق، العمر، وقواعد بادئات __Host- و__Secure-.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/cors-audit.html" data-cat="أدوات Mr Network" data-key="تدقيق cors يختبر cors فعليًا من متصفحك على رابط api، ويحلل هيدرات الوصول لو لصقتها — ويكشف * مع credentials. cors-audit" style="--glow:#00e5ff;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h11l-3-3M20 15H9l3 3"/></svg></div>
-      <h3>تدقيق CORS <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>يختبر CORS فعليًا من متصفحك على رابط API، ويحلل هيدرات الوصول لو لصقتها — ويكشف * مع credentials.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/redirect-chain.html" data-cat="أدوات Mr Network" data-key="تحليل سلسلة إعادة التوجيه يفك سلسلة التحويل من ناتج curl -sil، ويكشف الهبوط لـ http والحلقات والتحويلات المؤقتة، ويختبر الرابط مباشرة. redirect-chain" style="--glow:#00ff88;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h11l-3-3M20 15H9l3 3"/></svg></div>
-      <h3>تحليل سلسلة إعادة التوجيه <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>يفك سلسلة التحويل من ناتج curl -sIL، ويكشف الهبوط لـ HTTP والحلقات والتحويلات المؤقتة، ويختبر الرابط مباشرة.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/tech-detect.html" data-cat="أدوات Mr Network" data-key="كشف التقنيات يكشف السيرفر وcms والأطر من هيدرات الرد وكود الصفحة: nginx، php، wordpress، next.js، cloudflare، vercel وغيرها. tech-detect" style="--glow:#00e5ff;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></div>
-      <h3>كشف التقنيات <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>يكشف السيرفر وCMS والأطر من هيدرات الرد وكود الصفحة: Nginx، PHP، WordPress، Next.js، Cloudflare، Vercel وغيرها.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/email-auth.html" data-cat="أدوات Mr Network" data-key="تحليل إيميل مشبوه يقرأ رأس الرسالة كامل: spf وdkim وdmarc، ويقارن from مع return-path وreply-to، ويرتّب سلسلة الاستلام بالـ ip. email-auth" style="--glow:#00ff88;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8 15H4z"/><path d="M12 10v4M12 16.5v.5"/></svg></div>
-      <h3>تحليل إيميل مشبوه <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>يقرأ رأس الرسالة كامل: SPF وDKIM وDMARC، ويقارن From مع Return-Path وReply-To، ويرتّب سلسلة الاستلام بالـ IP.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/ipv6-toolkit.html" data-cat="أدوات Mr Network" data-key="حاسبة ipv6 فك العنوان ipv6 للصيغة الكاملة والمختصرة، وحدد النوع والشبكة وعدد العناوين وdns العكسي وipv4 المكافئ. ipv6-toolkit" style="--glow:#00e5ff;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1"/><rect x="14" y="4" width="7" height="6" rx="1"/><rect x="3" y="14" width="7" height="6" rx="1"/><rect x="14" y="14" width="7" height="6" rx="1"/><path d="M10 7h4M10 17h4"/></svg></div>
-      <h3>حاسبة IPv6 <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>فك العنوان IPv6 للصيغة الكاملة والمختصرة، وحدد النوع والشبكة وعدد العناوين وDNS العكسي وIPv4 المكافئ.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/totp-tool.html" data-cat="أدوات Mr Network" data-key="مولّد أكواد totp يحسب كود المصادقة الثنائية من مواصفة rfc 6238 (totp/hotp) بمفتاحك base32، مع عدّاد تنازلي والأكواد الجاية. totp-tool" style="--glow:#00ff88;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
-      <h3>مولّد أكواد TOTP <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>يحسب كود المصادقة الثنائية من مواصفة RFC 6238 (TOTP/HOTP) بمفتاحك Base32، مع عدّاد تنازلي والأكواد الجاية.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/email-headers-deep.html" data-cat="أدوات Mr Network" data-key="محلل مسار الإيميل يرتّب قفزات تسليم الرسالة زمنيًا ويحسب تأخير كل قفزة وزمن العبور الكلي، ويقرا x-originating-ip وx-mailer وx-spam-status، ويقارن دومين message-id بدومين المرسل. email-headers-deep" style="--glow:#00e5ff;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M3 7.5l9 6 9-6"/></svg></div>
-      <h3>محلل مسار الإيميل <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>يرتّب قفزات تسليم الرسالة زمنيًا ويحسب تأخير كل قفزة وزمن العبور الكلي، ويقرا X-Originating-IP وX-Mailer وX-Spam-Status، ويقارن دومين Message-ID بدومين المرسل.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/ratelimit-inspector.html" data-cat="أدوات Mr Network" data-key="فاحص حدود المعدل يقرا ratelimit-* وx-ratelimit-* وretry-after، ويحسب نسبة استهلاك الحصة ووقت التجديد، ويحذّرك لو الحصة خلصت أو فيه حجب مؤقت. ratelimit-inspector" style="--glow:#00ff88;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8 8 0 1116 0"/><path d="M12 18l4-6"/></svg></div>
-      <h3>فاحص حدود المعدل <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>يقرا RateLimit-* وX-RateLimit-* وRetry-After، ويحسب نسبة استهلاك الحصة ووقت التجديد، ويحذّرك لو الحصة خلصت أو فيه حجب مؤقت.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/sha-compare.html" data-cat="أدوات Mr Network" data-key="مقارن بصمات الملفات يتحقق من ملف أو نص مقابل بصمة منشورة: يتعرف على الخوارزمية من طول البصمة ويحسب md5 وsha-1 وsha-256 وsha-384 وsha-512 ويقارن. sha-compare" style="--glow:#00e5ff;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h7l3 3v13H7z"/><path d="M10 12h4M10 16h4"/></svg></div>
-      <h3>مقارن بصمات الملفات <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>يتحقق من ملف أو نص مقابل بصمة منشورة: يتعرف على الخوارزمية من طول البصمة ويحسب MD5 وSHA-1 وSHA-256 وSHA-384 وSHA-512 ويقارن.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/passphrase-generator.html" data-cat="أدوات Mr Network" data-key="مولّد عبارات المرور عبارة مرور من 4–8 كلمات بعشوائية تشفيرية (crypto.getrandomvalues) مع إنتروبيا محسوبة وزمن كسر تقديري — أسهل في الحفظ وأقوى من كلمة قصيرة معقدة. passphrase-generator" style="--glow:#00ff88;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="3"/><path d="M11 12h9M17 12v3"/></svg></div>
-      <h3>مولّد عبارات المرور <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>عبارة مرور من 4–8 كلمات بعشوائية تشفيرية (crypto.getRandomValues) مع إنتروبيا محسوبة وزمن كسر تقديري — أسهل في الحفظ وأقوى من كلمة قصيرة معقدة.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/vlsm-planner.html" data-cat="أدوات Mr Network" data-key="مخطّط الشبكات الفرعية vlsm من شبكة أساسية وقايمة احتياجات (اسم = عدد أجهزة) يطلّع تقسيم vlsm صحيح: الشبكة والقناع وأول وآخر عنوان والبث والأجهزة المتاحة. vlsm-planner" style="--glow:#00e5ff;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1"/><rect x="14" y="4" width="7" height="6" rx="1"/><path d="M6.5 10v8M17.5 10v8M6.5 14h11"/></svg></div>
-      <h3>مخطّط الشبكات الفرعية VLSM <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>من شبكة أساسية وقايمة احتياجات (اسم = عدد أجهزة) يطلّع تقسيم VLSM صحيح: الشبكة والقناع وأول وآخر عنوان والبث والأجهزة المتاحة.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/encoding-lab.html" data-cat="أدوات Mr Network" data-key="فك الترميزات المتسلسل يكتشف نوع الترميز تلقائيًا (base64/base64url/hex/url/html entities/unicode escapes) ويفكّه طبقة ورا طبقة، وبيحوّل للنص الأصلي بكل الأنواع. encoding-lab" style="--glow:#00ff88;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-4 6 4 6M16 6l4 6-4 6"/></svg></div>
-      <h3>فك الترميزات المتسلسل <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>يكتشف نوع الترميز تلقائيًا (Base64/Base64URL/Hex/URL/HTML entities/Unicode escapes) ويفكّه طبقة ورا طبقة، وبيحوّل للنص الأصلي بكل الأنواع.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/spf-flattener.html" data-cat="أدوات Mr Network" data-key="تسطيح سجل spf يجمع كل الـ include في سجل spf واحد مسطّح (ip4/ip6)، ويوريك عدد الاستعلامات قبل وبعد — حل مشكلة «too many dns lookups». spf-flattener" style="--glow:#00e5ff;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4"/></svg></div>
-      <h3>تسطيح سجل SPF <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>يجمع كل الـ include في سجل SPF واحد مسطّح (ip4/ip6)، ويوريك عدد الاستعلامات قبل وبعد — حل مشكلة «too many DNS lookups».</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/mail-posture.html" data-cat="أدوات Mr Network" data-key="لوحة جاهزية البريد يفحص mx وspf وdmarc وdkim على المُحدِّدات الشائعة، ويدّي درجة من 100 وأولويات الإصلاح مرتبة. mail-posture" style="--glow:#00ff88;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v6c0 4.4-3.4 7.5-8 8-4.6-.5-8-3.6-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
-      <h3>لوحة جاهزية البريد <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>يفحص MX وSPF وDMARC وDKIM على المُحدِّدات الشائعة، ويدّي درجة من 100 وأولويات الإصلاح مرتبة.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/csp-builder.html" data-cat="أدوات Mr Network" data-key="مولّد سياسة csp يبني سياسة csp جاهزة من اختياراتك (سكربتات، ستايل، صور، إطارات) بالشكل الصح، ويقيّمها بنفس محرك التحليل، ويحذّرك من unsafe-inline. csp-builder" style="--glow:#00e5ff;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v6c0 4.4-3.4 7.5-8 8-4.6-.5-8-3.6-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
-      <h3>مولّد سياسة CSP <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>يبني سياسة CSP جاهزة من اختياراتك (سكربتات، ستايل، صور، إطارات) بالشكل الصح، ويقيّمها بنفس محرك التحليل، ويحذّرك من unsafe-inline.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="mr-network/dns-propagation.html" data-cat="أدوات Mr Network" data-key="فحص انتشار dns يسأل نفس السجل من أكتر من مُحلِّل عام (cloudflare وgoogle) ويقارن الردود وttl وزمن الاستجابة ليكشف فروق الانتشار. dns-propagation" style="--glow:#00ff88;text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.4 2.5 13.6 0 16M12 4c-2.5 2.4-2.5 13.6 0 16"/></svg></div>
-      <h3>فحص انتشار DNS <span class="pill ok">مبني ومتجرَّب</span></h3>
-      <p>يسأل نفس السجل من أكتر من مُحلِّل عام (Cloudflare وGoogle) ويقارن الردود وTTL وزمن الاستجابة ليكشف فروق الانتشار.</p>
-      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="password-generator.html" data-cat="الحماية والتشفير" data-key="مولّد كلمات مرور وقوة الكسر مولّد كلمات مرور آمن مع قياس القوة وزمن الكسر المفترض. password-generator" style="text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0110 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M12 15v2"/></svg></div>
-      <h3>مولّد كلمات مرور وقوة الكسر</h3>
-      <p>مولّد كلمات مرور آمن مع قياس القوة وزمن الكسر المفترض.</p>
-      <div class="tag-list"><span class="tag">الحماية والتشفير</span></div>
-    </a>
-    <a class="card toolcard reveal" href="aes-encrypt.html" data-cat="الحماية والتشفير" data-key="تشفير نص aes-256-gcm تشفير وفك تشفير aes-256-gcm بكلمة سر عبر webcrypto. aes-encrypt" style="text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12h8M12 8v8"/></svg></div>
-      <h3>تشفير نص AES-256-GCM</h3>
-      <p>تشفير وفك تشفير AES-256-GCM بكلمة سر عبر WebCrypto.</p>
-      <div class="tag-list"><span class="tag">الحماية والتشفير</span></div>
-    </a>
-    <a class="card toolcard reveal" href="jwt-inspector.html" data-cat="الحماية والتشفير" data-key="فك jwt وفحص الانتهاء فك توكن jwt وفحص تاريخ الانتهاء والصلاحيات محليًا. jwt-inspector" style="text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v6M12 15v6M6 12H3M21 12h-3"/><circle cx="12" cy="12" r="3"/></svg></div>
-      <h3>فك JWT وفحص الانتهاء</h3>
-      <p>فك توكن JWT وفحص تاريخ الانتهاء والصلاحيات محليًا.</p>
-      <div class="tag-list"><span class="tag">الحماية والتشفير</span></div>
-    </a>
-    <a class="card toolcard reveal" href="encoding.html" data-cat="الحماية والتشفير" data-key="base64 وurl وhex تحويل base64 وurl-encode وhex مع دعم العربية. encoding" style="text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-4 6 4 6M16 6l4 6-4 6"/></svg></div>
-      <h3>Base64 وURL وHex</h3>
-      <p>تحويل Base64 وURL-encode وHex مع دعم العربية.</p>
-      <div class="tag-list"><span class="tag">الحماية والتشفير</span></div>
-    </a>
-    <a class="card toolcard reveal" href="hashing.html" data-cat="الحماية والتشفير" data-key="هاش sha-256 / sha-512 حساب ومقارنة بصمات sha-256 وsha-512. hashing" style="text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3l-2 18M16 3l-2 18"/></svg></div>
-      <h3>هاش SHA-256 / SHA-512</h3>
-      <p>حساب ومقارنة بصمات SHA-256 وSHA-512.</p>
-      <div class="tag-list"><span class="tag">الحماية والتشفير</span></div>
-    </a>
-    <a class="card toolcard reveal" href="secrets-scanner.html" data-cat="تحليل وفحص" data-key="كاشف أسرار مسربة في نص كشف مفاتيح وتوكنات وأرقام بطاقات في نص ملصوق. secrets-scanner" style="text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3"/><path d="M8.5 11h5"/></svg></div>
-      <h3>كاشف أسرار مسربة في نص</h3>
-      <p>كشف مفاتيح وتوكنات وأرقام بطاقات في نص ملصوق.</p>
-      <div class="tag-list"><span class="tag">تحليل وفحص</span></div>
-    </a>
-    <a class="card toolcard reveal" href="email-headers.html" data-cat="تحليل وفحص" data-key="محلّل هيدرز الإيميل تحليل هيدرز الإيميل: spf وdkim وdmarc ورحلة الرسالة. email-headers" style="text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M3 7.5l9 6 9-6"/></svg></div>
-      <h3>محلّل هيدرز الإيميل</h3>
-      <p>تحليل هيدرز الإيميل: SPF وDKIM وDMARC ورحلة الرسالة.</p>
-      <div class="tag-list"><span class="tag">تحليل وفحص</span></div>
-    </a>
-    <a class="card toolcard reveal" href="link-checker.html" data-cat="تحليل وفحص" data-key="كاشف الروابط المشبوهة تحليل رابط لكشف علامات التصيّد: punycode وhomoglyph وخدع النطاق. link-checker" style="text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 10-5.7-5.7L11 7"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 105.7 5.7L13 17"/></svg></div>
-      <h3>كاشف الروابط المشبوهة</h3>
-      <p>تحليل رابط لكشف علامات التصيّد: punycode وhomoglyph وخدع النطاق.</p>
-      <div class="tag-list"><span class="tag">تحليل وفحص</span></div>
-    </a>
-    <a class="card toolcard reveal" href="cidr-calculator.html" data-cat="الشبكات" data-key="حاسبة الشبكات الفرعية cidr حساب شبكة ipv4 من cidr: النطاق والبث والقناع وعدد الهوستات. cidr-calculator" style="text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1"/><rect x="14" y="4" width="7" height="6" rx="1"/><rect x="3" y="14" width="7" height="6" rx="1"/><rect x="14" y="14" width="7" height="6" rx="1"/><path d="M10 7h4M10 17h4"/></svg></div>
-      <h3>حاسبة الشبكات الفرعية CIDR</h3>
-      <p>حساب شبكة IPv4 من CIDR: النطاق والبث والقناع وعدد الهوستات.</p>
-      <div class="tag-list"><span class="tag">الشبكات</span></div>
-    </a>
-    <a class="card toolcard reveal" href="email-dns-records.html" data-cat="الشبكات" data-key="مولّد سجلات spf وdmarc وdkim توليد سجلات spf وdmarc وdkim جاهزة للنسخ. email-dns-records" style="text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v10H4z"/><path d="M4 7l8 6 8-6"/></svg></div>
-      <h3>مولّد سجلات SPF وDMARC وDKIM</h3>
-      <p>توليد سجلات SPF وDMARC وDKIM جاهزة للنسخ.</p>
-      <div class="tag-list"><span class="tag">الشبكات</span></div>
-    </a>
-    <a class="card toolcard reveal" href="firewall-rules.html" data-cat="الشبكات" data-key="مولّد قواعد جدار الحماية توليد قواعد ufw وiptables حسب الخدمات المفتوحة. firewall-rules" style="text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v6c0 4.4-3.4 7.5-8 8-4.6-.5-8-3.6-8-8V7z"/></svg></div>
-      <h3>مولّد قواعد جدار الحماية</h3>
-      <p>توليد قواعد ufw وiptables حسب الخدمات المفتوحة.</p>
-      <div class="tag-list"><span class="tag">الشبكات</span></div>
-    </a>
-    <a class="card toolcard reveal" href="wireguard-config.html" data-cat="الشبكات" data-key="مولّد إعداد wireguard مع qr توليد إعداد wireguard ومفاتيح حقيقية مع كارت qr محلي. wireguard-config" style="text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg></div>
-      <h3>مولّد إعداد WireGuard مع QR</h3>
-      <p>توليد إعداد WireGuard ومفاتيح حقيقية مع كارت QR محلي.</p>
-      <div class="tag-list"><span class="tag">الشبكات</span></div>
-    </a>
-    <a class="card toolcard reveal" href="risk-matrix.html" data-cat="الحوكمة والمخاطر" data-key="حاسبة مصفوفة المخاطر 5×5 تقييم مخاطر 5×5 مع تقرير قابل للتنزيل. risk-matrix" style="text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></div>
-      <h3>حاسبة مصفوفة المخاطر 5×5</h3>
-      <p>تقييم مخاطر 5×5 مع تقرير قابل للتنزيل.</p>
-      <div class="tag-list"><span class="tag">الحوكمة والمخاطر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="cvss-calculator.html" data-cat="الحوكمة والمخاطر" data-key="حاسبة cvss 3.1 حساب درجة cvss 3.1 بالمعادلة الرسمية. cvss-calculator" style="text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8 8 0 1116 0"/><path d="M12 18l4-6"/></svg></div>
-      <h3>حاسبة CVSS 3.1</h3>
-      <p>حساب درجة CVSS 3.1 بالمعادلة الرسمية.</p>
-      <div class="tag-list"><span class="tag">الحوكمة والمخاطر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="privacy-policy.html" data-cat="الحوكمة والمخاطر" data-key="مولّد سياسة خصوصية gdpr توليد سياسة خصوصية عربية بهيكل gdpr قابل للتعديل. privacy-policy" style="text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div>
-      <h3>مولّد سياسة خصوصية GDPR</h3>
-      <p>توليد سياسة خصوصية عربية بهيكل GDPR قابل للتعديل.</p>
-      <div class="tag-list"><span class="tag">الحوكمة والمخاطر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="iso27001-readiness.html" data-cat="الحوكمة والمخاطر" data-key="فحص جاهزية iso 27001 استبيان جاهزية iso 27001:2022 مع نسبة وتقرير pdf. iso27001-readiness" style="text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div>
-      <h3>فحص جاهزية ISO 27001</h3>
-      <p>استبيان جاهزية ISO 27001:2022 مع نسبة وتقرير PDF.</p>
-      <div class="tag-list"><span class="tag">الحوكمة والمخاطر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="../self-assessment.html" data-cat="الحوكمة والمخاطر" data-key="تقييم جاهزية شركتك 20 سؤال في 5 محاور مع درجة وتوصيات وتقرير pdf. self-assessment" style="text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4"/><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 16h8"/></svg></div>
-      <h3>تقييم جاهزية شركتك</h3>
-      <p>20 سؤال في 5 محاور مع درجة وتوصيات وتقرير PDF.</p>
-      <div class="tag-list"><span class="tag">الحوكمة والمخاطر</span></div>
-    </a>
-    <a class="card toolcard reveal" href="../domain-check.html" data-cat="تحليل وفحص" data-key="افحص دومينك دلوقتي فحص dns وspf وdmarc وdkim عبر dns-over-https. domain-check" style="text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.4 2.5 13.6 0 16M12 4c-2.5 2.4-2.5 13.6 0 16"/></svg></div>
-      <h3>افحص دومينك دلوقتي</h3>
-      <p>فحص DNS وSPF وDMARC وDKIM عبر DNS-over-HTTPS.</p>
-      <div class="tag-list"><span class="tag">تحليل وفحص</span></div>
-    </a>
-    <a class="card toolcard reveal" href="../policy.html" data-cat="الحوكمة والمخاطر" data-key="مولّد سياسة أمن المعلومات سياسة أمن معلومات عربية كاملة قابلة للتعديل وpdf. policy" style="text-decoration:none">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16H7z"/><path d="M9.5 8h5M9.5 12h5M9.5 16h3"/></svg></div>
-      <h3>مولّد سياسة أمن المعلومات</h3>
-      <p>سياسة أمن معلومات عربية كاملة قابلة للتعديل وPDF.</p>
-      <div class="tag-list"><span class="tag">الحوكمة والمخاطر</span></div>
-    </a>
+  <div class="cats"><a class="tchip" href="cat-dns.html">DNS والنطاقات <b>6</b></a><a class="tchip" href="cat-mail.html">البريد الإلكتروني <b>9</b></a><a class="tchip" href="cat-web.html">الويب <b>9</b></a><a class="tchip" href="cat-crypto.html">التشفير والهوية <b>15</b></a><a class="tchip" href="cat-network.html">الشبكات <b>5</b></a><a class="tchip" href="cat-governance.html">الحوكمة والتحقيقات <b>7</b></a></div>
+  <input id="search" type="search" placeholder="ابحث باسم الأداة أو الكلمة المفتاحية… (مثال: DNS، شهادة، بريد)" autocomplete="off">
+  <div class="chips"><button class="chip active" data-cat="all">الكل (51)</button><button class="chip" data-cat="dns">DNS والنطاقات (6)</button><button class="chip" data-cat="mail">البريد الإلكتروني (9)</button><button class="chip" data-cat="web">الويب (9)</button><button class="chip" data-cat="crypto">التشفير والهوية (15)</button><button class="chip" data-cat="network">الشبكات (5)</button><button class="chip" data-cat="governance">الحوكمة والتحقيقات (7)</button></div>
+  <p class="count" id="count">51 أداة</p>
+  <div class="lite" id="grid">
+      <article class="tcard own" data-cat="dns" data-key="مستعرض سجلات dns كل أنواع السجلات (a/aaaa/mx/txt/ns/caa/soa) باستعلام مباشر عبر dns-over-https. مستعرض سجلات dns مباشر من المتصفح. يستعلم عن كل أنواع السجلات (a وaaaa وmx وtxt وns وcaa وsoa) عبر dns-over-https ويعرض القيمة والـ ttl ويصدّر json. عند التحقق من إعدادات نطاق، أو مقارنة رد dns قبل وبعد تغيير، أو تجهيز بيانات لمشكلة بريد أو موقع. لا يغيّر أي سجل ولا يحتاج صلاحية على النطاق؛ الاستعلام بيروح لمُحلِّل عام مجاني (cloudflare أو google) ومحتواه اسم النطاق اللي بتكتبه بس.">
+        <div class="t-head">
+          <h3>مستعرض سجلات DNS<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">كل أنواع السجلات (A/AAAA/MX/TXT/NS/CAA/SOA) باستعلام مباشر عبر DNS-over-HTTPS.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> مستعرض سجلات DNS مباشر من المتصفح.</p>
+          <p><b>بتعمل إيه:</b> يستعلم عن كل أنواع السجلات (A وAAAA وMX وTXT وNS وCAA وSOA) عبر DNS-over-HTTPS ويعرض القيمة والـ TTL ويصدّر JSON.</p>
+          <p><b>إمتى تستخدمها:</b> عند التحقق من إعدادات نطاق، أو مقارنة رد DNS قبل وبعد تغيير، أو تجهيز بيانات لمشكلة بريد أو موقع.</p>
+          <p><b>حدودها:</b> لا يغيّر أي سجل ولا يحتاج صلاحية على النطاق؛ الاستعلام بيروح لمُحلِّل عام مجاني (Cloudflare أو Google) ومحتواه اسم النطاق اللي بتكتبه بس.</p>
+          <a class="t-open" href="mr-network/dns-browser.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="dns" data-key="فحص dnssec هل النطاق موقّع فعلًا؟ ds وdnskey وad flag من المُحلِّل. فحص توقيع dnssec للنطاق. يقرأ سجلات ds وdnskey ويقرأ ad flag من المُحلِّل ليعرف هل السلسلة متحققة فعلًا أم لا. قبل الاعتماد على dns كطبقة حماية، أو عند تشخيص تحذير توقيع في المتصفح. غياب dnssec ما بيمنعش الموقع من الشغل، بس بيسيب الباب مفتوح لتزوير ردود dns على مسار الشبكة.">
+        <div class="t-head">
+          <h3>فحص DNSSEC<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">هل النطاق موقّع فعلًا؟ DS وDNSKEY وAD flag من المُحلِّل.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> فحص توقيع DNSSEC للنطاق.</p>
+          <p><b>بتعمل إيه:</b> يقرأ سجلات DS وDNSKEY ويقرأ AD flag من المُحلِّل ليعرف هل السلسلة متحققة فعلًا أم لا.</p>
+          <p><b>إمتى تستخدمها:</b> قبل الاعتماد على DNS كطبقة حماية، أو عند تشخيص تحذير توقيع في المتصفح.</p>
+          <p><b>حدودها:</b> غياب DNSSEC ما بيمنعش الموقع من الشغل، بس بيسيب الباب مفتوح لتزوير ردود DNS على مسار الشبكة.</p>
+          <a class="t-open" href="mr-network/dnssec-audit.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="dns" data-key="فحص انتشار dns نفس السجل من cloudflare وgoogle مع مقارنة القيم والـ ttl. مقارنة نفس السجل بين مُحلِّلات dns مختلفة. يسأل cloudflare وgoogle عن نفس النوع ويقارن القيم والـ ttl وزمن الاستجابة ويبيّن الفروق. بعد تغيير سجل dns للتحقق من الانتشار، أو عند شكوى إن الموقع مش بيفتح عند ناس معينة. مُحلِّلين اتنين مش كل الإنترنت؛ الفرق معناه كاش قديم محتمل، ومش معناه بالضرورة إن السجل غلط.">
+        <div class="t-head">
+          <h3>فحص انتشار DNS<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">نفس السجل من Cloudflare وGoogle مع مقارنة القيم والـ TTL.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> مقارنة نفس السجل بين مُحلِّلات DNS مختلفة.</p>
+          <p><b>بتعمل إيه:</b> يسأل Cloudflare وGoogle عن نفس النوع ويقارن القيم والـ TTL وزمن الاستجابة ويبيّن الفروق.</p>
+          <p><b>إمتى تستخدمها:</b> بعد تغيير سجل DNS للتحقق من الانتشار، أو عند شكوى إن الموقع مش بيفتح عند ناس معينة.</p>
+          <p><b>حدودها:</b> مُحلِّلين اتنين مش كل الإنترنت؛ الفرق معناه كاش قديم محتمل، ومش معناه بالضرورة إن السجل غلط.</p>
+          <a class="t-open" href="mr-network/dns-propagation.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="dns" data-key="صائد النطاقات المشابهة يولّد بدائل نطاقك ويفحصها ليكشف المسجّل منها. كشف النطاقات المشابهة لنطاقك. يولّد بدائل بأسلوب typosquatting (حروف متشابهة، حذف، تبديل، امتداد مختلف) ويفحص كل واحد عبر dns ليكشف المسجّل. لمراقبة العلامة التجارية، أو قبل حملة تسويقية عشان تعرف مين بيقلّدك. المسجّل مش دليل انتحال بحد ذاته؛ ممكن يكون صاحب حق مشروع. الأداة بتفحص ٦٤ بديل كحد أقصى.">
+        <div class="t-head">
+          <h3>صائد النطاقات المشابهة<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">يولّد بدائل نطاقك ويفحصها ليكشف المسجّل منها.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> كشف النطاقات المشابهة لنطاقك.</p>
+          <p><b>بتعمل إيه:</b> يولّد بدائل بأسلوب Typosquatting (حروف متشابهة، حذف، تبديل، امتداد مختلف) ويفحص كل واحد عبر DNS ليكشف المسجّل.</p>
+          <p><b>إمتى تستخدمها:</b> لمراقبة العلامة التجارية، أو قبل حملة تسويقية عشان تعرف مين بيقلّدك.</p>
+          <p><b>حدودها:</b> المسجّل مش دليل انتحال بحد ذاته؛ ممكن يكون صاحب حق مشروع. الأداة بتفحص ٦٤ بديل كحد أقصى.</p>
+          <a class="t-open" href="mr-network/typosquat-hunter.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="dns" data-key="كشف الاستيلاء على النطاقات الفرعية أسماء فرعية شائعة وcname على خدمات استضافة قابلة للاستيلاء. كشف النطاقات الفرعية القابلة للاستيلاء. يفحص ٤٨ اسم فرعي شائع، ويكشف cname على خدمات استضافة معروفة، ويتأكد هل الهدف لسه موجود. مراجعة دورية لأصولك، أو بعد حذف تطبيق أو bucket من خدمة سحابية. مؤشر مش تأكيد: لازم تراجع الحساب على الخدمة نفسها قبل ما تحكم إن الاسم قابل للاستيلاء.">
+        <div class="t-head">
+          <h3>كشف الاستيلاء على النطاقات الفرعية<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">أسماء فرعية شائعة وCNAME على خدمات استضافة قابلة للاستيلاء.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> كشف النطاقات الفرعية القابلة للاستيلاء.</p>
+          <p><b>بتعمل إيه:</b> يفحص ٤٨ اسم فرعي شائع، ويكشف CNAME على خدمات استضافة معروفة، ويتأكد هل الهدف لسه موجود.</p>
+          <p><b>إمتى تستخدمها:</b> مراجعة دورية لأصولك، أو بعد حذف تطبيق أو bucket من خدمة سحابية.</p>
+          <p><b>حدودها:</b> مؤشر مش تأكيد: لازم تراجع الحساب على الخدمة نفسها قبل ما تحكم إن الاسم قابل للاستيلاء.</p>
+          <a class="t-open" href="mr-network/subdomain-takeover.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard" data-cat="dns" data-key="افحص دومينك دلوقتي فحص شامل لـ a وmx وspf وdmarc وdkim وcaa بدرجة من 100. فحص شامل لنطاق بدرجة من ١٠٠. يفحص a وmx وspf وdmarc وdkim وcaa وns ويعطي درجة وشرح عربي لكل نتيجة. فحص سريع لأول مرة لنطاق جديد أو نطاق عميل. الفحص قراءة فقط، ومش بديل عن مراجعة إعدادات السيرفر نفسه.">
+        <div class="t-head">
+          <h3>افحص دومينك دلوقتي<span>مفتوح</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">فحص شامل لـ A وMX وSPF وDMARC وDKIM وCAA بدرجة من 100.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> فحص شامل لنطاق بدرجة من ١٠٠.</p>
+          <p><b>بتعمل إيه:</b> يفحص A وMX وSPF وDMARC وDKIM وCAA وNS ويعطي درجة وشرح عربي لكل نتيجة.</p>
+          <p><b>إمتى تستخدمها:</b> فحص سريع لأول مرة لنطاق جديد أو نطاق عميل.</p>
+          <p><b>حدودها:</b> الفحص قراءة فقط، ومش بديل عن مراجعة إعدادات السيرفر نفسه.</p>
+          <a class="t-open" href="../domain-check.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="mail" data-key="فحص spf يفك السجل ويتبع include ويعدّ الاستعلامات مقابل حد الـ10. تدقيق سجل spf وحد الاستعلامات. يفك السجل ويتبع كل include ويعدّ استعلامات dns مقابل حد الـ10 ويكشف +all و?all والسجلات المكررة. قبل إطلاق حملة بريد، أو لما رسايلك تبدأ تروح للسبام عند بعض المستقبلين. العدد محسوب على السجل الحالي؛ لو مزوّدك غيّر نطاقاته ممكن يتغير. الأداة مش بتعدّل سجلك.">
+        <div class="t-head">
+          <h3>فحص SPF<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">يفك السجل ويتبع include ويعدّ الاستعلامات مقابل حد الـ10.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> تدقيق سجل SPF وحد الاستعلامات.</p>
+          <p><b>بتعمل إيه:</b> يفك السجل ويتبع كل include ويعدّ استعلامات DNS مقابل حد الـ10 ويكشف +all و?all والسجلات المكررة.</p>
+          <p><b>إمتى تستخدمها:</b> قبل إطلاق حملة بريد، أو لما رسايلك تبدأ تروح للسبام عند بعض المستقبلين.</p>
+          <p><b>حدودها:</b> العدد محسوب على السجل الحالي؛ لو مزوّدك غيّر نطاقاته ممكن يتغير. الأداة مش بتعدّل سجلك.</p>
+          <a class="t-open" href="mr-network/spf-audit.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="mail" data-key="فحص dmarc كل وسوم السياسة مع درجة وحرف وتفسير كل ملاحظة. تقييم سياسة dmarc للنطاق. يقرأ سجل _dmarc ويفك كل الوسوم (p وsp وpct وrua وadkim وaspf) ويعطي درجة وحرف مع تفسير كل ملاحظة. قبل تشديد السياسة من none لـ quarantine أو reject، أو عند مراجعة وضع بريد الشركة. الدرجة تقييم هندسي للسجل مش حكم قانوني، ومفيش تقارير بتوصل من غير rua متظبط.">
+        <div class="t-head">
+          <h3>فحص DMARC<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">كل وسوم السياسة مع درجة وحرف وتفسير كل ملاحظة.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> تقييم سياسة DMARC للنطاق.</p>
+          <p><b>بتعمل إيه:</b> يقرأ سجل _dmarc ويفك كل الوسوم (p وsp وpct وrua وadkim وaspf) ويعطي درجة وحرف مع تفسير كل ملاحظة.</p>
+          <p><b>إمتى تستخدمها:</b> قبل تشديد السياسة من none لـ quarantine أو reject، أو عند مراجعة وضع بريد الشركة.</p>
+          <p><b>حدودها:</b> الدرجة تقييم هندسي للسجل مش حكم قانوني، ومفيش تقارير بتوصل من غير rua متظبط.</p>
+          <a class="t-open" href="mr-network/dmarc-audit.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="mail" data-key="فحص مفتاح dkim يقرا المفتاح ويحسب حجمه الحقيقي ويكشف المفتاح الملغي. فحص مفتاح dkim لمُحدِّد معيّن. يقرأ selector._domainkey.النطاق ويفك وسومه ويحسب حجم المفتاح من بنيته ويكشف المفتاح الملغي ووضع الاختبار. عند فشل توقيع dkim في رسائل صادرة، أو عند إعداد مزوّد بريد جديد. لازم تعرف المُحدِّد من هيدر الرسالة (s=)؛ جرّب default أو google أو selector1 لو مش عارفه.">
+        <div class="t-head">
+          <h3>فحص مفتاح DKIM<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">يقرا المفتاح ويحسب حجمه الحقيقي ويكشف المفتاح الملغي.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> فحص مفتاح DKIM لمُحدِّد معيّن.</p>
+          <p><b>بتعمل إيه:</b> يقرأ selector._domainkey.النطاق ويفك وسومه ويحسب حجم المفتاح من بنيته ويكشف المفتاح الملغي ووضع الاختبار.</p>
+          <p><b>إمتى تستخدمها:</b> عند فشل توقيع DKIM في رسائل صادرة، أو عند إعداد مزوّد بريد جديد.</p>
+          <p><b>حدودها:</b> لازم تعرف المُحدِّد من هيدر الرسالة (s=)؛ جرّب default أو google أو selector1 لو مش عارفه.</p>
+          <a class="t-open" href="mr-network/dkim-audit.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="mail" data-key="تحليل إيميل مشبوه spf وdkim وdmarc ومقارنة from وreturn-path وreply-to. تحليل إيميل مشبوه قبل ما تفتحه. يقرا رأس الرسالة: نتائج spf وdkim وdmarc، ويقارن دومين from مع return-path وreply-to، ويرتّب سلسلة الاستلام بالـ ip. لما توصلك رسالة بتحس إنها مش طبيعية، أو عند التحقق من مطالبة دفع أو تغيير بيانات. نجاح spf/dkim/dmarc مش معناه إن الرسالة صادقة — ممكن تكون من دومين حقيقي اتسرق أو إعادة توجيه. الحكم النهائي بشر.">
+        <div class="t-head">
+          <h3>تحليل إيميل مشبوه<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">SPF وDKIM وDMARC ومقارنة From وReturn-Path وReply-To.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> تحليل إيميل مشبوه قبل ما تفتحه.</p>
+          <p><b>بتعمل إيه:</b> يقرا رأس الرسالة: نتائج SPF وDKIM وDMARC، ويقارن دومين From مع Return-Path وReply-To، ويرتّب سلسلة الاستلام بالـ IP.</p>
+          <p><b>إمتى تستخدمها:</b> لما توصلك رسالة بتحس إنها مش طبيعية، أو عند التحقق من مطالبة دفع أو تغيير بيانات.</p>
+          <p><b>حدودها:</b> نجاح SPF/DKIM/DMARC مش معناه إن الرسالة صادقة — ممكن تكون من دومين حقيقي اتسرق أو إعادة توجيه. الحكم النهائي بشر.</p>
+          <a class="t-open" href="mr-network/email-auth.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="mail" data-key="محلل مسار الإيميل قفزات التسليم بالوقت وتأخير كل قفزة وزمن العبور الكلي. محلل مسار تسليم الرسالة. يرتّب قفزات received بالوقت ويحسب تأخير كل قفزة وزمن العبور الكلي ويقرا x-originating-ip وx-mailer وx-spam-status. للتحقيق في رسالة اتأخرت، أو لمعرفة من فين جت فعلًا ومن سيرفر مين. التوقيتات بتيجي من السيرفرات نفسها؛ لو ساعة سيرفر غلط الترتيب ممكن يبان مش منطقي.">
+        <div class="t-head">
+          <h3>محلل مسار الإيميل<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">قفزات التسليم بالوقت وتأخير كل قفزة وزمن العبور الكلي.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> محلل مسار تسليم الرسالة.</p>
+          <p><b>بتعمل إيه:</b> يرتّب قفزات Received بالوقت ويحسب تأخير كل قفزة وزمن العبور الكلي ويقرا X-Originating-IP وX-Mailer وX-Spam-Status.</p>
+          <p><b>إمتى تستخدمها:</b> للتحقيق في رسالة اتأخرت، أو لمعرفة من فين جت فعلًا ومن سيرفر مين.</p>
+          <p><b>حدودها:</b> التوقيتات بتيجي من السيرفرات نفسها؛ لو ساعة سيرفر غلط الترتيب ممكن يبان مش منطقي.</p>
+          <a class="t-open" href="mr-network/email-headers-deep.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="mail" data-key="تسطيح سجل spf يجمع الـ include في سجل واحد مسطّح بدل مشكلة «too many lookups». تسطيح سجل spf لتقليل الاستعلامات. يتبع كل include ويجمع عناوين ip4/ip6 في سجل واحد مسطّح ويبيّن عدد الاستعلامات قبل وبعد. لما عدد استعلامات spf يعدّي ١٠ ويبقى permerror عند المستقبلين. السجل المسطّح ثابت ومش بيتحدّث لوحده — لازم تعيده كل ما مزوّد بريد يغيّر نطاقاته.">
+        <div class="t-head">
+          <h3>تسطيح سجل SPF<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">يجمع الـ include في سجل واحد مسطّح بدل مشكلة «too many lookups».</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> تسطيح سجل SPF لتقليل الاستعلامات.</p>
+          <p><b>بتعمل إيه:</b> يتبع كل include ويجمع عناوين ip4/ip6 في سجل واحد مسطّح ويبيّن عدد الاستعلامات قبل وبعد.</p>
+          <p><b>إمتى تستخدمها:</b> لما عدد استعلامات SPF يعدّي ١٠ ويبقى permerror عند المستقبلين.</p>
+          <p><b>حدودها:</b> السجل المسطّح ثابت ومش بيتحدّث لوحده — لازم تعيده كل ما مزوّد بريد يغيّر نطاقاته.</p>
+          <a class="t-open" href="mr-network/spf-flattener.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="mail" data-key="لوحة جاهزية البريد درجة من 100 لـ mx وspf وdmarc وdkim مع أولويات الإصلاح. لوحة جاهزية بريد النطاق. يفحص mx وspf وdmarc وdkim على المُحدِّدات الشائعة ويعطي درجة من ١٠٠ وقائمة أولويات إصلاح. مراجعة ربع سنوية لوضع البريد، أو قبل تفعيل سياسة صارمة. dkim ممكن يكون شغال على مُحدِّد غير شائع فمتظهرش؛ لو الرسائل بتتوقّع فعلاً يبقى تمام.">
+        <div class="t-head">
+          <h3>لوحة جاهزية البريد<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">درجة من 100 لـ MX وSPF وDMARC وDKIM مع أولويات الإصلاح.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> لوحة جاهزية بريد النطاق.</p>
+          <p><b>بتعمل إيه:</b> يفحص MX وSPF وDMARC وDKIM على المُحدِّدات الشائعة ويعطي درجة من ١٠٠ وقائمة أولويات إصلاح.</p>
+          <p><b>إمتى تستخدمها:</b> مراجعة ربع سنوية لوضع البريد، أو قبل تفعيل سياسة صارمة.</p>
+          <p><b>حدودها:</b> DKIM ممكن يكون شغال على مُحدِّد غير شائع فمتظهرش؛ لو الرسائل بتتوقّع فعلاً يبقى تمام.</p>
+          <a class="t-open" href="mr-network/mail-posture.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard" data-cat="mail" data-key="محلّل هيدرز الإيميل تحليل هيدرات الرسالة ورحلة التسليم بالعربي. تحليل هيدرات الإيميل بالعربي. يفك الهيدرات ويعرض رحلة الرسالة ونتائج المصادقة بشرح مبسط. فهم سريع لرأس رسالة من غير خبرة تقنية. بيشتغل على اللي بتلصقه بس، ومش بيجيب حاجة من السيرفر.">
+        <div class="t-head">
+          <h3>محلّل هيدرز الإيميل<span>مفتوح</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">تحليل هيدرات الرسالة ورحلة التسليم بالعربي.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> تحليل هيدرات الإيميل بالعربي.</p>
+          <p><b>بتعمل إيه:</b> يفك الهيدرات ويعرض رحلة الرسالة ونتائج المصادقة بشرح مبسط.</p>
+          <p><b>إمتى تستخدمها:</b> فهم سريع لرأس رسالة من غير خبرة تقنية.</p>
+          <p><b>حدودها:</b> بيشتغل على اللي بتلصقه بس، ومش بيجيب حاجة من السيرفر.</p>
+          <a class="t-open" href="email-headers.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard" data-cat="mail" data-key="مولّد سجلات spf وdmarc وdkim سجلات جاهزة للنسخ من إعدادات بسيطة. مولّد سجلات بريد جاهزة. يبني سجلات spf وdmarc وdkim من إعدادات تختارها، جاهزة للنسخ لـ dns. عند إعداد بريد نطاق جديد أو إضافة مزوّد إرسال. السجلات مولّدة كنقطة بداية؛ لازم تطابق مزوّدك وتتأكد منها قبل النشر.">
+        <div class="t-head">
+          <h3>مولّد سجلات SPF وDMARC وDKIM<span>مفتوح</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">سجلات جاهزة للنسخ من إعدادات بسيطة.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> مولّد سجلات بريد جاهزة.</p>
+          <p><b>بتعمل إيه:</b> يبني سجلات SPF وDMARC وDKIM من إعدادات تختارها، جاهزة للنسخ لـ DNS.</p>
+          <p><b>إمتى تستخدمها:</b> عند إعداد بريد نطاق جديد أو إضافة مزوّد إرسال.</p>
+          <p><b>حدودها:</b> السجلات مولّدة كنقطة بداية؛ لازم تطابق مزوّدك وتتأكد منها قبل النشر.</p>
+          <a class="t-open" href="email-dns-records.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="web" data-key="تدقيق هيدرات الأمان 9 هيدرات أمان بدرجة من 100 وسبب كل واحد. تدقيق هيدرات الأمان لموقع. يفحص ٩ هيدرات (hsts وcsp وxfo وxcto وreferrer-policy وpermissions-policy وcoop وcorp) ويعطي درجة من ١٠٠ وسبب كل واحد. مراجعة أمنية سريعة لموقعك، أو تقرير تحسين لعميل. المتصفح مش بيسمح لأي صفحة تقرا هيدرات دومين تاني، فالأداة بتشتغل على الهيدرات اللي بتلصقها (curl -si أو devtools).">
+        <div class="t-head">
+          <h3>تدقيق هيدرات الأمان<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">9 هيدرات أمان بدرجة من 100 وسبب كل واحد.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> تدقيق هيدرات الأمان لموقع.</p>
+          <p><b>بتعمل إيه:</b> يفحص ٩ هيدرات (HSTS وCSP وXFO وXCTO وReferrer-Policy وPermissions-Policy وCOOP وCORP) ويعطي درجة من ١٠٠ وسبب كل واحد.</p>
+          <p><b>إمتى تستخدمها:</b> مراجعة أمنية سريعة لموقعك، أو تقرير تحسين لعميل.</p>
+          <p><b>حدودها:</b> المتصفح مش بيسمح لأي صفحة تقرا هيدرات دومين تاني، فالأداة بتشتغل على الهيدرات اللي بتلصقها (curl -sI أو DevTools).</p>
+          <a class="t-open" href="mr-network/headers-audit.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="web" data-key="تحليل سياسة csp يفك التوجيهات ويقيّم unsafe-inline والناقص بالخطورة. تحليل سياسة csp. يفك كل توجيه ويقيّم unsafe-inline وunsafe-eval والنجمة وغياب object-src وbase-uri وframe-ancestors. قبل نشر سياسة csp، أو لتقييم سياسة موقع شغال. التقييم ساكن؛ سياسة ضعيفة على الورق ممكن تكون مغطّية بحماية تانية، وسياسة قوية ممكن تكسر الموقع لو مطبقة غلط.">
+        <div class="t-head">
+          <h3>تحليل سياسة CSP<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">يفك التوجيهات ويقيّم unsafe-inline والناقص بالخطورة.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> تحليل سياسة CSP.</p>
+          <p><b>بتعمل إيه:</b> يفك كل توجيه ويقيّم unsafe-inline وunsafe-eval والنجمة وغياب object-src وbase-uri وframe-ancestors.</p>
+          <p><b>إمتى تستخدمها:</b> قبل نشر سياسة CSP، أو لتقييم سياسة موقع شغال.</p>
+          <p><b>حدودها:</b> التقييم ساكن؛ سياسة ضعيفة على الورق ممكن تكون مغطّية بحماية تانية، وسياسة قوية ممكن تكسر الموقع لو مطبقة غلط.</p>
+          <a class="t-open" href="mr-network/csp-audit.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="web" data-key="مولّد سياسة csp سياسة جاهزة بالشكل الصح مع تقييم فوري وتحذيرات. بناء سياسة csp جاهزة. يولّد الهيدر كامل من اختياراتك ويقيّمه بنفس محرك التحليل ويحذّر من unsafe-inline. عند إضافة csp لأول مرة لموقع، أو تشديد سياسة قديمة. ابدأ بـ report-only لو خايف تكسر حاجة؛ السياسة لازم تتظبط على مصادر موقعك الحقيقية.">
+        <div class="t-head">
+          <h3>مولّد سياسة CSP<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">سياسة جاهزة بالشكل الصح مع تقييم فوري وتحذيرات.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> بناء سياسة CSP جاهزة.</p>
+          <p><b>بتعمل إيه:</b> يولّد الهيدر كامل من اختياراتك ويقيّمه بنفس محرك التحليل ويحذّر من unsafe-inline.</p>
+          <p><b>إمتى تستخدمها:</b> عند إضافة CSP لأول مرة لموقع، أو تشديد سياسة قديمة.</p>
+          <p><b>حدودها:</b> ابدأ بـ Report-Only لو خايف تكسر حاجة؛ السياسة لازم تتظبط على مصادر موقعك الحقيقية.</p>
+          <a class="t-open" href="mr-network/csp-builder.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="web" data-key="تدقيق الكوكيز secure وhttponly وsamesite وقواعد __host- لكل كوكي. تدقيق كوكيز الجلسة. يفحص كل كوكي: secure وhttponly وsamesite والنطاق والعمر وقواعد __host- و__secure-. مراجعة أمنية لتطبيق ويب، أو بعد شكوى من تسريب جلسة. بيشتغل على سطور set-cookie اللي بتلصقها؛ القيم بتتقصّر في العرض ومش بتتبعت لأي مكان.">
+        <div class="t-head">
+          <h3>تدقيق الكوكيز<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">Secure وHttpOnly وSameSite وقواعد __Host- لكل كوكي.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> تدقيق كوكيز الجلسة.</p>
+          <p><b>بتعمل إيه:</b> يفحص كل كوكي: Secure وHttpOnly وSameSite والنطاق والعمر وقواعد __Host- و__Secure-.</p>
+          <p><b>إمتى تستخدمها:</b> مراجعة أمنية لتطبيق ويب، أو بعد شكوى من تسريب جلسة.</p>
+          <p><b>حدودها:</b> بيشتغل على سطور Set-Cookie اللي بتلصقها؛ القيم بتتقصّر في العرض ومش بتتبعت لأي مكان.</p>
+          <a class="t-open" href="mr-network/cookie-audit.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="web" data-key="تدقيق cors اختبار مباشر من المتصفح + تحليل هيدرات الوصول. تدقيق إعدادات cors لـ api. يختبر cors فعليًا من متصفحك على رابط، ويحلل هيدرات الوصول لو لصقتها، ويكشف * مع credentials. قبل نشر api عام، أو عند التحقق من إن بياناتك مش مفتوحة لمواقع تانية. الاختبار المباشر بيوريك مسموح/مرفوض بس؛ السبب التفصيلي محتاج الهيدرات من السيرفر.">
+        <div class="t-head">
+          <h3>تدقيق CORS<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">اختبار مباشر من المتصفح + تحليل هيدرات الوصول.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> تدقيق إعدادات CORS لـ API.</p>
+          <p><b>بتعمل إيه:</b> يختبر CORS فعليًا من متصفحك على رابط، ويحلل هيدرات الوصول لو لصقتها، ويكشف * مع credentials.</p>
+          <p><b>إمتى تستخدمها:</b> قبل نشر API عام، أو عند التحقق من إن بياناتك مش مفتوحة لمواقع تانية.</p>
+          <p><b>حدودها:</b> الاختبار المباشر بيوريك مسموح/مرفوض بس؛ السبب التفصيلي محتاج الهيدرات من السيرفر.</p>
+          <a class="t-open" href="mr-network/cors-audit.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="web" data-key="تحليل سلسلة التحويل الخطوات بأكوادها ويكشف الهبوط لـ http والحلقات. تحليل سلسلة إعادة التوجيه. يفك ناتج curl -sil ويكشف الهبوط لـ http والحلقات والتحويلات المؤقتة، ويختبر الرابط مباشرة. عند التحقق من إعداد https لموقع، أو تشخيص تحويل مش متوقع. المتصفح بيمنع قراءة الرد عبر الدومينات، فالتحليل الكامل جاي من ناتج curl اللي بتلصقه.">
+        <div class="t-head">
+          <h3>تحليل سلسلة التحويل<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">الخطوات بأكوادها ويكشف الهبوط لـ HTTP والحلقات.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> تحليل سلسلة إعادة التوجيه.</p>
+          <p><b>بتعمل إيه:</b> يفك ناتج curl -sIL ويكشف الهبوط لـ HTTP والحلقات والتحويلات المؤقتة، ويختبر الرابط مباشرة.</p>
+          <p><b>إمتى تستخدمها:</b> عند التحقق من إعداد HTTPS لموقع، أو تشخيص تحويل مش متوقع.</p>
+          <p><b>حدودها:</b> المتصفح بيمنع قراءة الرد عبر الدومينات، فالتحليل الكامل جاي من ناتج curl اللي بتلصقه.</p>
+          <a class="t-open" href="mr-network/redirect-chain.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="web" data-key="كشف التقنيات السيرفر وcms والأطر من الهيدرات وكود الصفحة. كشف التقنيات المستخدمة في موقع. يقرا هيدرات الرد وكود الصفحة ويطلّع السيرفر وcms والأطر ومزوّد الاستضافة مع الدليل. مرحلة الاستطلاع المشروعة على أصولك، أو تحضير تقرير مخاطر. الاستطلاع على أنظمة مش بتاعتك من غير إذن ممنوع؛ والكشف تخميني وممكن يكون مضلَّل بهيدرات مزوّرة.">
+        <div class="t-head">
+          <h3>كشف التقنيات<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">السيرفر وCMS والأطر من الهيدرات وكود الصفحة.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> كشف التقنيات المستخدمة في موقع.</p>
+          <p><b>بتعمل إيه:</b> يقرا هيدرات الرد وكود الصفحة ويطلّع السيرفر وCMS والأطر ومزوّد الاستضافة مع الدليل.</p>
+          <p><b>إمتى تستخدمها:</b> مرحلة الاستطلاع المشروعة على أصولك، أو تحضير تقرير مخاطر.</p>
+          <p><b>حدودها:</b> الاستطلاع على أنظمة مش بتاعتك من غير إذن ممنوع؛ والكشف تخميني وممكن يكون مضلَّل بهيدرات مزوّرة.</p>
+          <a class="t-open" href="mr-network/tech-detect.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard" data-cat="web" data-key="كاشف الروابط المشبوهة علامات التصيّد: punycode وhomoglyph وخدع النطاق. كشف علامات التصيّد في رابط. يفك الرابط ويكشف punycode والحروف المتشابهة وخدع النطاق الفرعي والـ userinfo. قبل ما تدوس على رابط في رسالة أو منشور. مؤشرات مش حكم؛ رابط نضيف الشكل ممكن يكون خبيث، والفحص الحقيقي محتاج فتحه في بيئة معزولة.">
+        <div class="t-head">
+          <h3>كاشف الروابط المشبوهة<span>مفتوح</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">علامات التصيّد: punycode وhomoglyph وخدع النطاق.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> كشف علامات التصيّد في رابط.</p>
+          <p><b>بتعمل إيه:</b> يفك الرابط ويكشف punycode والحروف المتشابهة وخدع النطاق الفرعي والـ userinfo.</p>
+          <p><b>إمتى تستخدمها:</b> قبل ما تدوس على رابط في رسالة أو منشور.</p>
+          <p><b>حدودها:</b> مؤشرات مش حكم؛ رابط نضيف الشكل ممكن يكون خبيث، والفحص الحقيقي محتاج فتحه في بيئة معزولة.</p>
+          <a class="t-open" href="link-checker.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard" data-cat="web" data-key="كاشف أسرار مسربة مفاتيح وتوكنات وأرقام بطاقات مخبّاة في نص. كشف أسرار مسربة في نص. يبحث عن مفاتيح وتوكنات وأرقام بطاقات في نص ملصوق ويعرض مكانها. قبل مشاركة لوج أو كود في تذكرة أو شات. التعرف نمطي؛ ممكن يفوّت أسرار بصيغة غير معتادة أو ينبّه على نص مش سر.">
+        <div class="t-head">
+          <h3>كاشف أسرار مسربة<span>مفتوح</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">مفاتيح وتوكنات وأرقام بطاقات مخبّاة في نص.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> كشف أسرار مسربة في نص.</p>
+          <p><b>بتعمل إيه:</b> يبحث عن مفاتيح وتوكنات وأرقام بطاقات في نص ملصوق ويعرض مكانها.</p>
+          <p><b>إمتى تستخدمها:</b> قبل مشاركة لوج أو كود في تذكرة أو شات.</p>
+          <p><b>حدودها:</b> التعرف نمطي؛ ممكن يفوّت أسرار بصيغة غير معتادة أو ينبّه على نص مش سر.</p>
+          <a class="t-open" href="secrets-scanner.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="crypto" data-key="فاحص شهادة tls فك x.509 كامل: الأسماء والصلاحية والمفتاح والبصمات. فك وفحص شهادة tls. يفك شهادة x.509 من pem أو der ويعرض الجهة والأسماء والصلاحية والمفتاح والاستخدامات وبصمات sha-1/256/512 مع ملاحظات الضعف. عند تجديد شهادة، أو التحقق من شهادة وصلتك من مزوّد. بيقرا الملف اللي بتلصقه؛ مش بيتصل بالسيرفر يجيب الشهادة — تجيبها بأمر openssl أو من المتصفح.">
+        <div class="t-head">
+          <h3>فاحص شهادة TLS<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">فك X.509 كامل: الأسماء والصلاحية والمفتاح والبصمات.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> فك وفحص شهادة TLS.</p>
+          <p><b>بتعمل إيه:</b> يفك شهادة X.509 من PEM أو DER ويعرض الجهة والأسماء والصلاحية والمفتاح والاستخدامات وبصمات SHA-1/256/512 مع ملاحظات الضعف.</p>
+          <p><b>إمتى تستخدمها:</b> عند تجديد شهادة، أو التحقق من شهادة وصلتك من مزوّد.</p>
+          <p><b>حدودها:</b> بيقرا الملف اللي بتلصقه؛ مش بيتصل بالسيرفر يجيب الشهادة — تجيبها بأمر openssl أو من المتصفح.</p>
+          <a class="t-open" href="mr-network/cert-inspector.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="crypto" data-key="مقارنة شهادتين نفس الشهادة؟ تجديد؟ وأي اسم اتشال أو اتضاف. مقارنة شهادتين قبل التبديل. يقارن البصمات والأسماء وجهة الإصدار والمفتاح ويبيّن اللي اتضاف واللي اتشال. قبل نشر شهادة جديدة على السيرفر، أو لتأكيد إن التجديد نجح. مقارنة الشهادات مش فحص ثقة؛ الأداة مش بتتحقق من سلسلة الثقة ولا من قوايم الإلغاء.">
+        <div class="t-head">
+          <h3>مقارنة شهادتين<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">نفس الشهادة؟ تجديد؟ وأي اسم اتشال أو اتضاف.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> مقارنة شهادتين قبل التبديل.</p>
+          <p><b>بتعمل إيه:</b> يقارن البصمات والأسماء وجهة الإصدار والمفتاح ويبيّن اللي اتضاف واللي اتشال.</p>
+          <p><b>إمتى تستخدمها:</b> قبل نشر شهادة جديدة على السيرفر، أو لتأكيد إن التجديد نجح.</p>
+          <p><b>حدودها:</b> مقارنة الشهادات مش فحص ثقة؛ الأداة مش بتتحقق من سلسلة الثقة ولا من قوايم الإلغاء.</p>
+          <a class="t-open" href="mr-network/cert-compare.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="crypto" data-key="فاحص وموثّق jwt شرح الادعاءات وفحص الصلاحية وتحقق hmac فعلي. فك التوكن والتحقق من توقيعه. يفك الهيدر والادعاءات ويشرح كل ادعاء ويحذر من alg=none والمفاتيح الخارجية، ويتحقق من توقيع hs256/384/512 بمفتاحك. عند تشخيص مشكلة تسجيل دخول، أو مراجعة توكن من تطبيقك. التحقق متاح لـ hmac بس؛ توقيعات rsa/ecdsa محتاجة المفتاح العام من مزوّد الهوية.">
+        <div class="t-head">
+          <h3>فاحص وموثّق JWT<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">شرح الادعاءات وفحص الصلاحية وتحقق HMAC فعلي.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> فك التوكن والتحقق من توقيعه.</p>
+          <p><b>بتعمل إيه:</b> يفك الهيدر والادعاءات ويشرح كل ادعاء ويحذر من alg=none والمفاتيح الخارجية، ويتحقق من توقيع HS256/384/512 بمفتاحك.</p>
+          <p><b>إمتى تستخدمها:</b> عند تشخيص مشكلة تسجيل دخول، أو مراجعة توكن من تطبيقك.</p>
+          <p><b>حدودها:</b> التحقق متاح لـ HMAC بس؛ توقيعات RSA/ECDSA محتاجة المفتاح العام من مزوّد الهوية.</p>
+          <a class="t-open" href="mr-network/jwt-verify.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="crypto" data-key="حاسبة ومُعرّف الهاشات md5 وsha-1/256/384/512 وhmac وتعرّف نوع أي بصمة. حساب الهاشات وتعرّف نوعها. يحسب md5 وsha-1/256/384/512 وhmac لنص أو ملف، ويتعرّف على نوع أي بصمة ملصوقة من طولها وصيغتها. للتحقق من سلامة ملف، أو لمعرفة نوع هاش مش معروف. md5 وsha-1 مكسورين أمنيًا — صالحين لكشف التعديل العابر مش للتوقيع.">
+        <div class="t-head">
+          <h3>حاسبة ومُعرّف الهاشات<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">MD5 وSHA-1/256/384/512 وHMAC وتعرّف نوع أي بصمة.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> حساب الهاشات وتعرّف نوعها.</p>
+          <p><b>بتعمل إيه:</b> يحسب MD5 وSHA-1/256/384/512 وHMAC لنص أو ملف، ويتعرّف على نوع أي بصمة ملصوقة من طولها وصيغتها.</p>
+          <p><b>إمتى تستخدمها:</b> للتحقق من سلامة ملف، أو لمعرفة نوع هاش مش معروف.</p>
+          <p><b>حدودها:</b> MD5 وSHA-1 مكسورين أمنيًا — صالحين لكشف التعديل العابر مش للتوقيع.</p>
+          <a class="t-open" href="mr-network/hash-toolkit.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="crypto" data-key="مقارن بصمات الملفات تحقق من ملف أو نص مقابل بصمة منشورة بأي خوارزمية. التحقق من بصمة ملف منشورة. يحسب كل الخوارزميات الشائعة ويقارنها بالبصمة اللي عندك بعد ما يتعرف على نوعها من طولها. قبل فتح ملف محمّل من الإنترنت أو تحديث برنامج. التحقق بيفيد لو البصمة جاية من مصدر موثوق؛ بصمة من نفس صفحة التحميل مش دليل قوي.">
+        <div class="t-head">
+          <h3>مقارن بصمات الملفات<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">تحقق من ملف أو نص مقابل بصمة منشورة بأي خوارزمية.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> التحقق من بصمة ملف منشورة.</p>
+          <p><b>بتعمل إيه:</b> يحسب كل الخوارزميات الشائعة ويقارنها بالبصمة اللي عندك بعد ما يتعرف على نوعها من طولها.</p>
+          <p><b>إمتى تستخدمها:</b> قبل فتح ملف محمّل من الإنترنت أو تحديث برنامج.</p>
+          <p><b>حدودها:</b> التحقق بيفيد لو البصمة جاية من مصدر موثوق؛ بصمة من نفس صفحة التحميل مش دليل قوي.</p>
+          <a class="t-open" href="mr-network/sha-compare.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="crypto" data-key="تحليل قوة كلمة المرور إنتروبيا حقيقية وكشف أنماط وزمن كسر على 5 سرعات. تحليل قوة كلمة المرور. يحسب الإنتروبيا الحقيقية ويكشف الأنماط (سنة، تتابع، اسم، تكرار) ويقدّر زمن الكسر على خمس سرعات تخمين. قبل اختيار كلمة مرور لحساب مهم، أو لتدريب فريق على السياسة. كلمة المرور بتتحلل في المتصفح ومش بتتبعت ولا بتتخزن — بس الأفضل تستخدمها على كلمة تجريبية مش كلمتك الحقيقية.">
+        <div class="t-head">
+          <h3>تحليل قوة كلمة المرور<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">إنتروبيا حقيقية وكشف أنماط وزمن كسر على 5 سرعات.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> تحليل قوة كلمة المرور.</p>
+          <p><b>بتعمل إيه:</b> يحسب الإنتروبيا الحقيقية ويكشف الأنماط (سنة، تتابع، اسم، تكرار) ويقدّر زمن الكسر على خمس سرعات تخمين.</p>
+          <p><b>إمتى تستخدمها:</b> قبل اختيار كلمة مرور لحساب مهم، أو لتدريب فريق على السياسة.</p>
+          <p><b>حدودها:</b> كلمة المرور بتتحلل في المتصفح ومش بتتبعت ولا بتتخزن — بس الأفضل تستخدمها على كلمة تجريبية مش كلمتك الحقيقية.</p>
+          <a class="t-open" href="mr-network/password-analyzer.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="crypto" data-key="مولّد عبارات المرور عبارة من كلمات بعشوائية تشفيرية مع إنتروبيا محسوبة. توليد عبارة مرور من كلمات. يبني عبارة من ٤ لـ٨ كلمات بعشوائية تشفيرية ويعرض الإنتروبيا وزمن الكسر. لما تحتاج كلمة مرور قوية وسهلة الحفظ لحساب أو جهاز. قايمة الكلمات المدمجة ١٦٨ كلمة (٧.٤ بت للكلمة) — الأداة بتحذّرك وتطلب ٩ كلمات للوصول لمستوى ٦٠ بت.">
+        <div class="t-head">
+          <h3>مولّد عبارات المرور<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">عبارة من كلمات بعشوائية تشفيرية مع إنتروبيا محسوبة.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> توليد عبارة مرور من كلمات.</p>
+          <p><b>بتعمل إيه:</b> يبني عبارة من ٤ لـ٨ كلمات بعشوائية تشفيرية ويعرض الإنتروبيا وزمن الكسر.</p>
+          <p><b>إمتى تستخدمها:</b> لما تحتاج كلمة مرور قوية وسهلة الحفظ لحساب أو جهاز.</p>
+          <p><b>حدودها:</b> قايمة الكلمات المدمجة ١٦٨ كلمة (٧.٤ بت للكلمة) — الأداة بتحذّرك وتطلب ٩ كلمات للوصول لمستوى ٦٠ بت.</p>
+          <a class="t-open" href="mr-network/passphrase-generator.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="crypto" data-key="مولّد أكواد totp كود المصادقة الثنائية من مواصفة rfc 6238. حساب أكواد المصادقة الثنائية. يحسب كود totp من مفتاح base32 حسب rfc 6238 مع عدّاد تنازلي وأكواد لاحقة. لما تطبيق المصادقة يضيع، أو أثناء بناء نظام تسجيل دخول والتحقق من الحساب. الكود صالح ٣٠ ثانية عادة؛ المفتاح حساس — الأداة مش بتخزنه ولا بتبعته، بس متحطهوش في مكان مش آمن.">
+        <div class="t-head">
+          <h3>مولّد أكواد TOTP<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">كود المصادقة الثنائية من مواصفة RFC 6238.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> حساب أكواد المصادقة الثنائية.</p>
+          <p><b>بتعمل إيه:</b> يحسب كود TOTP من مفتاح Base32 حسب RFC 6238 مع عدّاد تنازلي وأكواد لاحقة.</p>
+          <p><b>إمتى تستخدمها:</b> لما تطبيق المصادقة يضيع، أو أثناء بناء نظام تسجيل دخول والتحقق من الحساب.</p>
+          <p><b>حدودها:</b> الكود صالح ٣٠ ثانية عادة؛ المفتاح حساس — الأداة مش بتخزنه ولا بتبعته، بس متحطهوش في مكان مش آمن.</p>
+          <a class="t-open" href="mr-network/totp-tool.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard" data-cat="crypto" data-key="مولّد كلمات مرور كلمة عشوائية مع قياس القوة وزمن الكسر. توليد كلمة مرور عشوائية. ينشئ كلمة مرور بمواصفات تختارها ويقيس قوتها وزمن الكسر المفترض. عند إنشاء حساب جديد أو تغيير كلمة مرور. التوليد محلي في المتصفح؛ احفظ الناتج في مدير كلمات مرور ومتحفظهوش في ملاحظة.">
+        <div class="t-head">
+          <h3>مولّد كلمات مرور<span>مفتوح</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">كلمة عشوائية مع قياس القوة وزمن الكسر.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> توليد كلمة مرور عشوائية.</p>
+          <p><b>بتعمل إيه:</b> ينشئ كلمة مرور بمواصفات تختارها ويقيس قوتها وزمن الكسر المفترض.</p>
+          <p><b>إمتى تستخدمها:</b> عند إنشاء حساب جديد أو تغيير كلمة مرور.</p>
+          <p><b>حدودها:</b> التوليد محلي في المتصفح؛ احفظ الناتج في مدير كلمات مرور ومتحفظهوش في ملاحظة.</p>
+          <a class="t-open" href="password-generator.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard" data-cat="crypto" data-key="تشفير نص aes-256-gcm تشفير وفك تشفير بكلمة سر عبر webcrypto. تشفير نص بـ aes-256-gcm. يشفر ويفك تشفير نص بكلمة سر عبر webcrypto. لتشفير ملاحظة أو ملف نصي قبل إرساله في قناة غير آمنة. الأمان بيعتمد على قوة كلمة السر وقناة تبادلها؛ مفيش استرجاع لو الكلمة ضاعت.">
+        <div class="t-head">
+          <h3>تشفير نص AES-256-GCM<span>مفتوح</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">تشفير وفك تشفير بكلمة سر عبر WebCrypto.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> تشفير نص بـ AES-256-GCM.</p>
+          <p><b>بتعمل إيه:</b> يشفر ويفك تشفير نص بكلمة سر عبر WebCrypto.</p>
+          <p><b>إمتى تستخدمها:</b> لتشفير ملاحظة أو ملف نصي قبل إرساله في قناة غير آمنة.</p>
+          <p><b>حدودها:</b> الأمان بيعتمد على قوة كلمة السر وقناة تبادلها؛ مفيش استرجاع لو الكلمة ضاعت.</p>
+          <a class="t-open" href="aes-encrypt.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard" data-cat="crypto" data-key="فك jwt وفحص الانتهاء فك التوكن وفحص تاريخ الانتهاء والصلاحيات. فك توكن jwt وفحص صلاحيته. يفك التوكن ويعرض الادعاءات وتاريخ الانتهاء والصلاحيات. فحص سريع لتوكن أثناء تطوير أو دعم فني. الفك مش تحقق — التوكن المزيّف بيتفك برضه؛ للتحقق استخدم فاحص jwt في أدوات mr network.">
+        <div class="t-head">
+          <h3>فك JWT وفحص الانتهاء<span>مفتوح</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">فك التوكن وفحص تاريخ الانتهاء والصلاحيات.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> فك توكن JWT وفحص صلاحيته.</p>
+          <p><b>بتعمل إيه:</b> يفك التوكن ويعرض الادعاءات وتاريخ الانتهاء والصلاحيات.</p>
+          <p><b>إمتى تستخدمها:</b> فحص سريع لتوكن أثناء تطوير أو دعم فني.</p>
+          <p><b>حدودها:</b> الفك مش تحقق — التوكن المزيّف بيتفك برضه؛ للتحقق استخدم فاحص JWT في أدوات Mr Network.</p>
+          <a class="t-open" href="jwt-inspector.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard" data-cat="crypto" data-key="هاش sha-256 / sha-512 حساب ومقارنة بصمات sha-256 وsha-512. حساب بصمات sha-256 وsha-512. يحسب البصمة لنص ويقارنها ببصمة متوقعة. تحقق سريع من تطابق نص أو قيمة. sha-1/md5 مش مدعومين هنا؛ استخدم حاسبة الهاشات لو محتاجهم.">
+        <div class="t-head">
+          <h3>هاش SHA-256 / SHA-512<span>مفتوح</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">حساب ومقارنة بصمات SHA-256 وSHA-512.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> حساب بصمات SHA-256 وSHA-512.</p>
+          <p><b>بتعمل إيه:</b> يحسب البصمة لنص ويقارنها ببصمة متوقعة.</p>
+          <p><b>إمتى تستخدمها:</b> تحقق سريع من تطابق نص أو قيمة.</p>
+          <p><b>حدودها:</b> SHA-1/MD5 مش مدعومين هنا؛ استخدم حاسبة الهاشات لو محتاجهم.</p>
+          <a class="t-open" href="hashing.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard" data-cat="crypto" data-key="base64 وurl وhex تحويل سريع بين الترميزات الشائعة. تحويل بين الترميزات الشائعة. يحوّل النص إلى base64 وurl-encode وhex وبالعكس. تحويل سريع لقيمة أثناء تحليل أو تطوير. بيرمّز طبقة واحدة؛ للفك المتسلسل استخدم «فك الترميزات المتسلسل».">
+        <div class="t-head">
+          <h3>Base64 وURL وHex<span>مفتوح</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">تحويل سريع بين الترميزات الشائعة.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> تحويل بين الترميزات الشائعة.</p>
+          <p><b>بتعمل إيه:</b> يحوّل النص إلى Base64 وURL-encode وHex وبالعكس.</p>
+          <p><b>إمتى تستخدمها:</b> تحويل سريع لقيمة أثناء تحليل أو تطوير.</p>
+          <p><b>حدودها:</b> بيرمّز طبقة واحدة؛ للفك المتسلسل استخدم «فك الترميزات المتسلسل».</p>
+          <a class="t-open" href="encoding.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="crypto" data-key="فك الترميزات المتسلسل يكتشف الترميز ويفك طبقة ورا طبقة لحد النص المقروء. فك الترميزات المتداخلة. يكتشف نوع الترميز ويفك طبقة ورا طبقة لحد ما يوصل نص مقروء، ويعرض تحويل عكسي لكل الأنواع. لما تلاقي حمولة مشفرة في لوج أو رابط أو رسالة. الفك آلي وممكن يغلط في التعرّف على نص عادي شكله base64؛ راجع الناتج دايمًا.">
+        <div class="t-head">
+          <h3>فك الترميزات المتسلسل<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">يكتشف الترميز ويفك طبقة ورا طبقة لحد النص المقروء.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> فك الترميزات المتداخلة.</p>
+          <p><b>بتعمل إيه:</b> يكتشف نوع الترميز ويفك طبقة ورا طبقة لحد ما يوصل نص مقروء، ويعرض تحويل عكسي لكل الأنواع.</p>
+          <p><b>إمتى تستخدمها:</b> لما تلاقي حمولة مشفرة في لوج أو رابط أو رسالة.</p>
+          <p><b>حدودها:</b> الفك آلي وممكن يغلط في التعرّف على نص عادي شكله Base64؛ راجع الناتج دايمًا.</p>
+          <a class="t-open" href="mr-network/encoding-lab.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard" data-cat="crypto" data-key="مولّد إعداد wireguard مفاتيح حقيقية وإعداد كامل وكود qr محلي. توليد إعداد wireguard. يولّد مفاتيح x25519 حقيقية وإعداد كامل وكود qr للموبايل. لإعداد vpn شخصي بين جهازين أو أكثر. المفاتيح الخاصة بتتولد في متصفحك ومش بتتبعت؛ خزّنها بأمان ولا تشاركها.">
+        <div class="t-head">
+          <h3>مولّد إعداد WireGuard<span>مفتوح</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">مفاتيح حقيقية وإعداد كامل وكود QR محلي.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> توليد إعداد WireGuard.</p>
+          <p><b>بتعمل إيه:</b> يولّد مفاتيح X25519 حقيقية وإعداد كامل وكود QR للموبايل.</p>
+          <p><b>إمتى تستخدمها:</b> لإعداد VPN شخصي بين جهازين أو أكثر.</p>
+          <p><b>حدودها:</b> المفاتيح الخاصة بتتولد في متصفحك ومش بتتبعت؛ خزّنها بأمان ولا تشاركها.</p>
+          <a class="t-open" href="wireguard-config.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="network" data-key="حاسبة ipv6 الصيغة الكاملة والنوع والشبكة وdns العكسي. فك وحساب عناوين ipv6. يعرض الصيغة الكاملة والمختصرة والنوع والشبكة وعدد العناوين وdns العكسي وipv4 المكافئ. عند إعداد شبكة ipv6 أو تشخيص مشكلة اتصال. حسابي بحت؛ مش بيفحص إن العنوان مستخدم فعلًا على الشبكة.">
+        <div class="t-head">
+          <h3>حاسبة IPv6<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">الصيغة الكاملة والنوع والشبكة وDNS العكسي.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> فك وحساب عناوين IPv6.</p>
+          <p><b>بتعمل إيه:</b> يعرض الصيغة الكاملة والمختصرة والنوع والشبكة وعدد العناوين وDNS العكسي وIPv4 المكافئ.</p>
+          <p><b>إمتى تستخدمها:</b> عند إعداد شبكة IPv6 أو تشخيص مشكلة اتصال.</p>
+          <p><b>حدودها:</b> حسابي بحت؛ مش بيفحص إن العنوان مستخدم فعلًا على الشبكة.</p>
+          <a class="t-open" href="mr-network/ipv6-toolkit.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="network" data-key="مخطّط الشبكات الفرعية vlsm تقسيم صحيح للشبكة حسب احتياجاتك بالضبط. تقسيم شبكة بأسلوب vlsm. يرتّب احتياجاتك من الأكبر للأصغر ويعطي كل شبكة أصغر بلوك يناسبها بالشبكة والقناع والنطاق والبث. عند تصميم شبكة مكتب أو فرع، أو إعادة تنظيم شبكة قائمة. حساب ipv4 بس؛ التقسيم النهائي لازم يتراجع مع خطة العناوين والراوترات.">
+        <div class="t-head">
+          <h3>مخطّط الشبكات الفرعية VLSM<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">تقسيم صحيح للشبكة حسب احتياجاتك بالضبط.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> تقسيم شبكة بأسلوب VLSM.</p>
+          <p><b>بتعمل إيه:</b> يرتّب احتياجاتك من الأكبر للأصغر ويعطي كل شبكة أصغر بلوك يناسبها بالشبكة والقناع والنطاق والبث.</p>
+          <p><b>إمتى تستخدمها:</b> عند تصميم شبكة مكتب أو فرع، أو إعادة تنظيم شبكة قائمة.</p>
+          <p><b>حدودها:</b> حساب IPv4 بس؛ التقسيم النهائي لازم يتراجع مع خطة العناوين والراوترات.</p>
+          <a class="t-open" href="mr-network/vlsm-planner.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="network" data-key="فاحص حدود المعدل ratelimit-* وretry-after ونسبة استهلاك الحصة. قراءة حدود معدل الـ api. يفك ratelimit-* وx-ratelimit-* وretry-after ويحسب نسبة الاستهلاك ووقت التجديد. عند بناء تكامل مع api، أو لما طلباتك تبدأ تترفض. بيقرا الهيدرات اللي بتلصقها؛ الحدود نفسها بيحددها مزوّد الخدمة.">
+        <div class="t-head">
+          <h3>فاحص حدود المعدل<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">RateLimit-* وRetry-After ونسبة استهلاك الحصة.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> قراءة حدود معدل الـ API.</p>
+          <p><b>بتعمل إيه:</b> يفك RateLimit-* وX-RateLimit-* وRetry-After ويحسب نسبة الاستهلاك ووقت التجديد.</p>
+          <p><b>إمتى تستخدمها:</b> عند بناء تكامل مع API، أو لما طلباتك تبدأ تترفض.</p>
+          <p><b>حدودها:</b> بيقرا الهيدرات اللي بتلصقها؛ الحدود نفسها بيحددها مزوّد الخدمة.</p>
+          <a class="t-open" href="mr-network/ratelimit-inspector.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard" data-cat="network" data-key="حاسبة الشبكات الفرعية cidr نطاق ipv4 والبث والقناع وعدد الهوستات. حساب شبكة ipv4 من cidr. يعرض نطاق الشبكة والبث والقناع وعدد الهوستات المتاحة. تحويل سريع بين صيغة cidr والمدى الفعلي. ipv4 بس؛ للـ ipv6 استخدم حاسبة ipv6.">
+        <div class="t-head">
+          <h3>حاسبة الشبكات الفرعية CIDR<span>مفتوح</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">نطاق IPv4 والبث والقناع وعدد الهوستات.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> حساب شبكة IPv4 من CIDR.</p>
+          <p><b>بتعمل إيه:</b> يعرض نطاق الشبكة والبث والقناع وعدد الهوستات المتاحة.</p>
+          <p><b>إمتى تستخدمها:</b> تحويل سريع بين صيغة CIDR والمدى الفعلي.</p>
+          <p><b>حدودها:</b> IPv4 بس؛ للـ IPv6 استخدم حاسبة IPv6.</p>
+          <a class="t-open" href="cidr-calculator.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard" data-cat="network" data-key="مولّد قواعد جدار الحماية قواعد ufw وiptables حسب الخدمات المفتوحة. توليد قواعد جدار حماية. يبني قواعد ufw وiptables حسب الخدمات اللي تختار فتحها. عند تجهيز سيرفر جديد أو مراجعة قواعد قديمة. القواعد نقطة بداية؛ راجعها قبل التطبيق لأن الترتيب بيغيّر النتيجة.">
+        <div class="t-head">
+          <h3>مولّد قواعد جدار الحماية<span>مفتوح</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">قواعد ufw وiptables حسب الخدمات المفتوحة.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> توليد قواعد جدار حماية.</p>
+          <p><b>بتعمل إيه:</b> يبني قواعد ufw وiptables حسب الخدمات اللي تختار فتحها.</p>
+          <p><b>إمتى تستخدمها:</b> عند تجهيز سيرفر جديد أو مراجعة قواعد قديمة.</p>
+          <p><b>حدودها:</b> القواعد نقطة بداية؛ راجعها قبل التطبيق لأن الترتيب بيغيّر النتيجة.</p>
+          <a class="t-open" href="firewall-rules.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="governance" data-key="مستخرج مؤشرات الاختراق ip وurl وهاش وcve من أي لوج مع تصدير csv. استخراج مؤشرات الاختراق من نص. يسحب ipv4 وipv6 وurl ودومين وإيميل وهاش وcve من أي لوج، بلا تكرار، مع تنقية وتصدير csv. أثناء تحقيق في حادث، أو تحويل لوج لجدول مؤشرات. الاستخراج نمطي؛ ممكن يفوّت مؤشرات مشوهة أو يلتقط نصوص شبه عنوان. راجع قبل المشاركة.">
+        <div class="t-head">
+          <h3>مستخرج مؤشرات الاختراق<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">IP وURL وهاش وCVE من أي لوج مع تصدير CSV.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> استخراج مؤشرات الاختراق من نص.</p>
+          <p><b>بتعمل إيه:</b> يسحب IPv4 وIPv6 وURL ودومين وإيميل وهاش وCVE من أي لوج، بلا تكرار، مع تنقية وتصدير CSV.</p>
+          <p><b>إمتى تستخدمها:</b> أثناء تحقيق في حادث، أو تحويل لوج لجدول مؤشرات.</p>
+          <p><b>حدودها:</b> الاستخراج نمطي؛ ممكن يفوّت مؤشرات مشوهة أو يلتقط نصوص شبه عنوان. راجع قبل المشاركة.</p>
+          <a class="t-open" href="mr-network/ioc-extractor.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard" data-cat="governance" data-key="حاسبة مصفوفة المخاطر 5×5 تقييم مخاطر مع تقرير قابل للتنزيل. تقييم المخاطر بمصفوفة ٥×٥. يحسب درجة المخاطرة من الاحتمال والأثر ويطلّع تقرير قابل للتنزيل. بناء سجل مخاطر لشركة أو مشروع. التقييم تقديري وبشر؛ التصنيف لازم يتوافق مع سياسة مؤسستك.">
+        <div class="t-head">
+          <h3>حاسبة مصفوفة المخاطر 5×5<span>مفتوح</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">تقييم مخاطر مع تقرير قابل للتنزيل.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> تقييم المخاطر بمصفوفة ٥×٥.</p>
+          <p><b>بتعمل إيه:</b> يحسب درجة المخاطرة من الاحتمال والأثر ويطلّع تقرير قابل للتنزيل.</p>
+          <p><b>إمتى تستخدمها:</b> بناء سجل مخاطر لشركة أو مشروع.</p>
+          <p><b>حدودها:</b> التقييم تقديري وبشر؛ التصنيف لازم يتوافق مع سياسة مؤسستك.</p>
+          <a class="t-open" href="risk-matrix.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard" data-cat="governance" data-key="حاسبة cvss 3.1 درجة الخطورة بالمعادلة الرسمية. حساب درجة cvss 3.1. يطبق المعادلة الرسمية على المقاييس ويعرض الدرجة والتصنيف. عند تقييم ثغرة أو مقارنة أولويات إصلاح. الدرجة بتوصف خطورة تقنية مش أولوية عملك؛ لازم تتظبط بسياق الأصل.">
+        <div class="t-head">
+          <h3>حاسبة CVSS 3.1<span>مفتوح</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">درجة الخطورة بالمعادلة الرسمية.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> حساب درجة CVSS 3.1.</p>
+          <p><b>بتعمل إيه:</b> يطبق المعادلة الرسمية على المقاييس ويعرض الدرجة والتصنيف.</p>
+          <p><b>إمتى تستخدمها:</b> عند تقييم ثغرة أو مقارنة أولويات إصلاح.</p>
+          <p><b>حدودها:</b> الدرجة بتوصف خطورة تقنية مش أولوية عملك؛ لازم تتظبط بسياق الأصل.</p>
+          <a class="t-open" href="cvss-calculator.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard" data-cat="governance" data-key="مولّد سياسة خصوصية gdpr سياسة خصوصية عربية قابلة للتعديل. توليد سياسة خصوصية بهيكل gdpr. يبني نص عربي لسياسة خصوصية من إجاباتك، قابل للتعديل والتنزيل. لإطلاق موقع أو خدمة بتجمع بيانات شخصية. مولّد نص استرشادي مش استشارة قانونية؛ راجع مع مستشار قبل النشر.">
+        <div class="t-head">
+          <h3>مولّد سياسة خصوصية GDPR<span>مفتوح</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">سياسة خصوصية عربية قابلة للتعديل.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> توليد سياسة خصوصية بهيكل GDPR.</p>
+          <p><b>بتعمل إيه:</b> يبني نص عربي لسياسة خصوصية من إجاباتك، قابل للتعديل والتنزيل.</p>
+          <p><b>إمتى تستخدمها:</b> لإطلاق موقع أو خدمة بتجمع بيانات شخصية.</p>
+          <p><b>حدودها:</b> مولّد نص استرشادي مش استشارة قانونية؛ راجع مع مستشار قبل النشر.</p>
+          <a class="t-open" href="privacy-policy.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard" data-cat="governance" data-key="فحص جاهزية iso 27001 استبيان جاهزية مع نسبة وتقرير pdf. قياس جاهزية iso 27001. استبيان جاهزية 2022 مع نسبة وتقرير pdf بأهم الفجوات. قبل بدء مشروع شهادة، أو لمتابعة التقدم. تقدير داخلي مش تدقيق معتمد؛ الشهادة بتحتاج جهة تدقيق خارجية.">
+        <div class="t-head">
+          <h3>فحص جاهزية ISO 27001<span>مفتوح</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">استبيان جاهزية مع نسبة وتقرير PDF.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> قياس جاهزية ISO 27001.</p>
+          <p><b>بتعمل إيه:</b> استبيان جاهزية 2022 مع نسبة وتقرير PDF بأهم الفجوات.</p>
+          <p><b>إمتى تستخدمها:</b> قبل بدء مشروع شهادة، أو لمتابعة التقدم.</p>
+          <p><b>حدودها:</b> تقدير داخلي مش تدقيق معتمد؛ الشهادة بتحتاج جهة تدقيق خارجية.</p>
+          <a class="t-open" href="iso27001-readiness.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard" data-cat="governance" data-key="مولّد سياسة أمن المعلومات سياسة عربية كاملة قابلة للتعديل وpdf. توليد سياسة أمن معلومات. ينشئ سياسة عربية كاملة في عشرة أقسام قابلة للتعديل والتنزيل. عند وضع إطار حوكمة أولي لشركة أو فريق. نص استرشادي؛ لازم يُراجع ويُعتمد من الإدارة ويُطابق واقع الشركة.">
+        <div class="t-head">
+          <h3>مولّد سياسة أمن المعلومات<span>مفتوح</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">سياسة عربية كاملة قابلة للتعديل وPDF.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> توليد سياسة أمن معلومات.</p>
+          <p><b>بتعمل إيه:</b> ينشئ سياسة عربية كاملة في عشرة أقسام قابلة للتعديل والتنزيل.</p>
+          <p><b>إمتى تستخدمها:</b> عند وضع إطار حوكمة أولي لشركة أو فريق.</p>
+          <p><b>حدودها:</b> نص استرشادي؛ لازم يُراجع ويُعتمد من الإدارة ويُطابق واقع الشركة.</p>
+          <a class="t-open" href="../policy.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard" data-cat="governance" data-key="تقييم جاهزية شركتك 20 سؤال في 5 محاور مع درجة وتوصيات. تقييم جاهزية شركتك أمنيًا. ٢٠ سؤال في ٥ محاور بدرجة من ١٠٠ وأهم نقاط الضعف والتوصيات وتقرير pdf. جلسة تقييم سريعة مع عميل أو فريق إدارة. تقدير ذاتي بيعتمد على صحة الإجابات؛ مش بديل عن فحص تقني.">
+        <div class="t-head">
+          <h3>تقييم جاهزية شركتك<span>مفتوح</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">20 سؤال في 5 محاور مع درجة وتوصيات.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> تقييم جاهزية شركتك أمنيًا.</p>
+          <p><b>بتعمل إيه:</b> ٢٠ سؤال في ٥ محاور بدرجة من ١٠٠ وأهم نقاط الضعف والتوصيات وتقرير PDF.</p>
+          <p><b>إمتى تستخدمها:</b> جلسة تقييم سريعة مع عميل أو فريق إدارة.</p>
+          <p><b>حدودها:</b> تقدير ذاتي بيعتمد على صحة الإجابات؛ مش بديل عن فحص تقني.</p>
+          <a class="t-open" href="../self-assessment.html">افتح الأداة ←</a>
+        </div>
+      </article>
   </div>
-  <div class="empty" id="empty" hidden>مفيش أداة مطابقة للبحث. جرّب كلمة تانية أو اختار «الكل».</div>
+  <div class="empty" id="empty" hidden>مفيش أداة مطابقة. جرّب كلمة تانية أو اختار «الكل».</div>
 </main>
-
 <footer>
   <div class="footer-logo">MR NETWORK</div>
   <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
   <div class="footer-links">
-    <a href="../lab.html">المعمل</a>
     <a href="../index.html">الرئيسية</a>
-    <a href="../self-assessment.html">تقييم الجاهزية</a>
-    <a href="../domain-check.html">فحص دومين</a>
+    <a href="index.html">كل الأدوات</a>
     <a href="../tools.html">الدليل</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
   </div>
-  <div class="footer-copy">
-    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
-    واتساب: <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">01008013940</a> ·
-    بريد: <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
-  </div>
+  <div class="footer-copy">© 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013</div>
 </footer>
-<script src="../assets/cyber.js"></script>
 <script>
-const cards = [...document.querySelectorAll('.toolcard')];
-const search = document.getElementById('search');
-const countEl = document.getElementById('count');
-const emptyEl = document.getElementById('empty');
-let cat = 'أدوات Mr Network';
+const cards=[...document.querySelectorAll('#grid article')];
+const search=document.getElementById('search');
+const countEl=document.getElementById('count');
+const emptyEl=document.getElementById('empty');
+let cat='all';
 function apply(){
-  const q = search.value.trim().toLowerCase();
-  let shown = 0;
-  cards.forEach(c => {
-    const okCat = cat === 'all' || c.dataset.cat === cat;
-    const okQ = !q || c.dataset.key.includes(q);
-    const vis = okCat && okQ;
-    c.style.display = vis ? '' : 'none';
-    if (vis) shown++;
+  const q=search.value.trim().toLowerCase();
+  let shown=0;
+  cards.forEach(c=>{
+    const okCat=cat==='all'||c.dataset.cat===cat;
+    const okQ=!q||c.dataset.key.includes(q);
+    const vis=okCat&&okQ;
+    c.style.display=vis?'':'none';
+    if(vis) shown++;
   });
-  countEl.textContent = shown + ' أداة' + (cat === 'all' ? '' : ' في ' + cat);
-  emptyEl.hidden = shown !== 0;
+  countEl.textContent=shown+' أداة'+(cat==='all'?'':' في '+(document.querySelector('.chip.active')?.textContent||'').replace(/\s*\(\d+\)$/,''));
+  emptyEl.hidden=shown!==0;
 }
-search.addEventListener('input', apply);
-document.querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', () => {
-  document.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
-  ch.classList.add('active'); cat = ch.dataset.cat; apply();
+search.addEventListener('input',apply);
+document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+  ch.classList.add('active'); cat=ch.dataset.cat; apply();
+}));
+document.querySelectorAll('.det').forEach(b=>b.addEventListener('click',()=>{
+  const body=b.closest('.tcard').querySelector('.t-body');
+  const open=body.hidden;
+  body.hidden=!open;
+  b.textContent=open?'إخفاء':'التفاصيل';
+  b.setAttribute('aria-expanded',open?'true':'false');
 }));
 apply();
 </script>

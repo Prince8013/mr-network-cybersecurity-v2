@@ -75,10 +75,10 @@
     <h1>كل <span style="color:var(--cyan)">الأدوات</span> في مكان واحد</h1>
     <p>اختار التصنيف أو ابحث بالاسم. كل أداة بتفتح صفحتها وتشتغل جوه المتصفح — مفيش سيرفر ومفيش بيانات بتتبعت.</p>
   </div>
-  <div class="cats"><a class="tchip" href="cat-dns.html">DNS والنطاقات <b>6</b></a><a class="tchip" href="cat-mail.html">البريد الإلكتروني <b>9</b></a><a class="tchip" href="cat-web.html">الويب <b>9</b></a><a class="tchip" href="cat-crypto.html">التشفير والهوية <b>15</b></a><a class="tchip" href="cat-network.html">الشبكات <b>5</b></a><a class="tchip" href="cat-governance.html">الحوكمة والتحقيقات <b>7</b></a></div>
-  <input id="search" type="search" placeholder="ابحث باسم الأداة أو الكلمة المفتاحية… (مثال: DNS، شهادة، بريد)" autocomplete="off">
+  <input id="search" type="search" placeholder="ابحث بالاسم أو الكلمة المفتاحية… (مثال: DNS، شهادة، بريد)" autocomplete="off">
   <div class="chips"><button class="chip active" data-cat="all">الكل (51)</button><button class="chip" data-cat="dns">DNS والنطاقات (6)</button><button class="chip" data-cat="mail">البريد الإلكتروني (9)</button><button class="chip" data-cat="web">الويب (9)</button><button class="chip" data-cat="crypto">التشفير والهوية (15)</button><button class="chip" data-cat="network">الشبكات (5)</button><button class="chip" data-cat="governance">الحوكمة والتحقيقات (7)</button></div>
   <p class="count" id="count">51 أداة</p>
+  <p class="catlink" id="catlink" hidden></p>
   <div class="lite" id="grid">
       <article class="tcard own" data-cat="dns" data-key="مستعرض سجلات dns كل أنواع السجلات (a/aaaa/mx/txt/ns/caa/soa) باستعلام مباشر عبر dns-over-https. مستعرض سجلات dns مباشر من المتصفح. يستعلم عن كل أنواع السجلات (a وaaaa وmx وtxt وns وcaa وsoa) عبر dns-over-https ويعرض القيمة والـ ttl ويصدّر json. عند التحقق من إعدادات نطاق، أو مقارنة رد dns قبل وبعد تغيير، أو تجهيز بيانات لمشكلة بريد أو موقع. لا يغيّر أي سجل ولا يحتاج صلاحية على النطاق؛ الاستعلام بيروح لمُحلِّل عام مجاني (cloudflare أو google) ومحتواه اسم النطاق اللي بتكتبه بس.">
         <div class="t-head">
@@ -809,10 +809,13 @@
   <div class="footer-copy">© 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013</div>
 </footer>
 <script>
+const CATPAGE = {dns:"cat-dns.html",mail:"cat-mail.html",web:"cat-web.html",crypto:"cat-crypto.html",network:"cat-network.html",governance:"cat-governance.html"};
+const CATNAME = {dns:"DNS والنطاقات",mail:"البريد الإلكتروني",web:"الويب",crypto:"التشفير والهوية",network:"الشبكات",governance:"الحوكمة والتحقيقات"};
 const cards=[...document.querySelectorAll('#grid article')];
 const search=document.getElementById('search');
 const countEl=document.getElementById('count');
 const emptyEl=document.getElementById('empty');
+const catlink=document.getElementById('catlink');
 let cat='all';
 function apply(){
   const q=search.value.trim().toLowerCase();
@@ -824,8 +827,10 @@ function apply(){
     c.style.display=vis?'':'none';
     if(vis) shown++;
   });
-  countEl.textContent=shown+' أداة'+(cat==='all'?'':' في '+(document.querySelector('.chip.active')?.textContent||'').replace(/\s*\(\d+\)$/,''));
+  countEl.textContent=shown+' أداة'+(cat==='all'?'':' في '+CATNAME[cat]);
   emptyEl.hidden=shown!==0;
+  if(cat==='all'){ catlink.hidden=true; }
+  else { catlink.hidden=false; catlink.innerHTML='صفحة تصنيف '+CATNAME[cat]+' لوحدها: <a href="'+CATPAGE[cat]+'">افتح الصفحة ←</a>'; }
 }
 search.addEventListener('input',apply);
 document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{

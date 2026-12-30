@@ -9,9 +9,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الشبكات — أدوات Mr Network Cybersecurity</title>
+<title>الشبكات — Mr Network Cybersecurity</title>
 <meta name="description" content="تقسيم العناوين IPv4 وIPv6 وقواعد الجدار الناري. كلها تعمل بالكامل في المتصفح.">
-<meta property="og:title" content="الشبكات — أدوات Mr Network Cybersecurity">
+<meta property="og:title" content="الشبكات — Mr Network Cybersecurity">
 <meta property="og:description" content="تقسيم العناوين IPv4 وIPv6 وقواعد الجدار الناري. كلها تعمل بالكامل في المتصفح.">
 <meta name="theme-color" content="#020810">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
@@ -75,8 +75,10 @@
     <h1>الشبكات</h1>
     <p>تقسيم العناوين IPv4 وIPv6 وقواعد الجدار الناري.</p>
   </div>
-  <div class="cats"><a class="tchip" href="cat-dns.html">DNS والنطاقات <b>6</b></a><a class="tchip" href="cat-mail.html">البريد الإلكتروني <b>9</b></a><a class="tchip" href="cat-web.html">الويب <b>9</b></a><a class="tchip" href="cat-crypto.html">التشفير والهوية <b>15</b></a><a class="tchip" href="cat-network.html">الشبكات <b>5</b></a><a class="tchip" href="cat-governance.html">الحوكمة والتحقيقات <b>7</b></a></div>
-  <div class="lite" style="margin-top:22px">
+  <input id="search" type="search" placeholder="ابحث جوه الشبكات…" autocomplete="off">
+  <div class="chips"><a class="chip" href="index.html">كل الأدوات (51)</a><a class="chip" href="cat-dns.html">DNS والنطاقات (6)</a><a class="chip" href="cat-mail.html">البريد الإلكتروني (9)</a><a class="chip" href="cat-web.html">الويب (9)</a><a class="chip" href="cat-crypto.html">التشفير والهوية (15)</a><a class="chip active" href="cat-network.html">الشبكات (5)</a><a class="chip" href="cat-governance.html">الحوكمة والتحقيقات (7)</a></div>
+  <p class="count" id="count">5 أداة</p>
+  <div class="lite" id="grid">
       <article class="tcard own" data-cat="network" data-key="حاسبة ipv6 الصيغة الكاملة والنوع والشبكة وdns العكسي. فك وحساب عناوين ipv6. يعرض الصيغة الكاملة والمختصرة والنوع والشبكة وعدد العناوين وdns العكسي وipv4 المكافئ. عند إعداد شبكة ipv6 أو تشخيص مشكلة اتصال. حسابي بحت؛ مش بيفحص إن العنوان مستخدم فعلًا على الشبكة.">
         <div class="t-head">
           <h3>حاسبة IPv6<span>Mr Network</span></h3>
@@ -148,7 +150,7 @@
         </div>
       </article>
   </div>
-  <p style="margin-top:26px"><a class="btn-outline" href="index.html" style="padding:10px 22px">كل الأدوات</a></p>
+  <div class="empty" id="empty" hidden>مفيش أداة مطابقة جوه التصنيف ده.</div>
 </main>
 <footer>
   <div class="footer-logo">MR NETWORK</div>
@@ -163,6 +165,22 @@
 </footer>
 <script src="../assets/cyber.js"></script>
 <script>
+const cards=[...document.querySelectorAll('#grid article')];
+const search=document.getElementById('search');
+const countEl=document.getElementById('count');
+const emptyEl=document.getElementById('empty');
+function apply(){
+  const q=search.value.trim().toLowerCase();
+  let shown=0;
+  cards.forEach(c=>{
+    const vis=!q||c.dataset.key.includes(q);
+    c.style.display=vis?'':'none';
+    if(vis) shown++;
+  });
+  countEl.textContent=shown+' أداة';
+  emptyEl.hidden=shown!==0;
+}
+search.addEventListener('input',apply);
 document.querySelectorAll('.det').forEach(b=>b.addEventListener('click',()=>{
   const body=b.closest('.tcard').querySelector('.t-body');
   const open=body.hidden;
@@ -170,6 +188,7 @@ document.querySelectorAll('.det').forEach(b=>b.addEventListener('click',()=>{
   b.textContent=open?'إخفاء':'التفاصيل';
   b.setAttribute('aria-expanded',open?'true':'false');
 }));
+apply();
 </script>
 </body>
 </html>

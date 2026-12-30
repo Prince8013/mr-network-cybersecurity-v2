@@ -134,7 +134,7 @@ ul.errs li{border-right-color:rgba(255,60,90,.4);background:rgba(255,60,90,.03)}
   <div class="ls-body">
     <p class="ls-about">netcat أداة شبكات بتفتح اتصال TCP/UDP خام. بنستخدمها هنا لفحص منافذ (port scan) بسيط: بتحاول تتصل بمنفذ، ولو الاتصال نجح يبقى المنفذ مفتوح. بتتستخدم في الاستطلاع الأولي وفي اختبار الاتصال. حدودها القانونية: الفحص مسموح على أجهزتك أو على هدف بإذن كتابي — الفحص على أجهزة غيرك مخالفة قانونية.</p>
     <h4>التثبيت</h4>
-    <p>موجودة جاهزة في بيئة المعمل: <code>nc<code> جزء من busybox. على جهازك: <code>sudo apt install netcat-openbsd<code> (Debian/Ubuntu) أو <code>sudo dnf install nmap-ncat<code> (Fedora).</p>
+    <p>موجودة جاهزة في بيئة المعمل: <code>nc</code> جزء من busybox. على جهازك: <code>sudo apt install netcat-openbsd</code> (Debian/Ubuntu) أو <code>sudo dnf install nmap-ncat</code> (Fedora).</p>
     <h4>الأمر</h4>
     <pre class="cmd" dir="ltr">nc -zv 127.0.0.1 8080</pre>
     <h4>شرح كل جزء في الأمر</h4>
@@ -160,7 +160,7 @@ ul.errs li{border-right-color:rgba(255,60,90,.4);background:rgba(255,60,90,.03)}
   <div class="ls-body">
     <p class="ls-about">curl عميل HTTP بيبعت طلبات ويب من سطر الأوامر. هنا بنستخدمه نجيب مسار موجود على السيرفر من غير ما يظهر في أي لينك. بتتستخدم في اختبار الويب وفي الأتمتة. قانونيًا: على هدفك أو بإذن.</p>
     <h4>التثبيت</h4>
-    <p>جاهزة في بيئة المعمل: <code>curl<code> (نسخة ثابتة 8.21). على جهازك: <code>sudo apt install curl<code>.</p>
+    <p>جاهزة في بيئة المعمل: <code>curl</code> (نسخة ثابتة 8.21). على جهازك: <code>sudo apt install curl</code>.</p>
     <h4>الأمر</h4>
     <pre class="cmd" dir="ltr">curl -s http://127.0.0.1:8080/.env</pre>
     <h4>شرح كل جزء في الأمر</h4>
@@ -212,7 +212,7 @@ ul.errs li{border-right-color:rgba(255,60,90,.4);background:rgba(255,60,90,.03)}
   <div class="ls-body">
     <p class="ls-about">البانر هو أول نص بيبعته السيرفر لما تتصل بيه. بيعرّفك اسم الخدمة وإصدارها، وده أساس اختيار الثغرة المناسبة. الأداة: nc. الحدود القانونية: على هدفك أو بإذن فقط.</p>
     <h4>التثبيت</h4>
-    <p>جاهزة في البيئة (<code>nc<code> من busybox). على جهازك: <code>sudo apt install netcat-openbsd<code>.</p>
+    <p>جاهزة في البيئة (<code>nc</code> من busybox). على جهازك: <code>sudo apt install netcat-openbsd</code>.</p>
     <h4>الأمر</h4>
     <pre class="cmd" dir="ltr">nc 127.0.0.1 9001</pre>
     <h4>شرح كل جزء في الأمر</h4>
@@ -238,7 +238,7 @@ ul.errs li{border-right-color:rgba(255,60,90,.4);background:rgba(255,60,90,.03)}
   <div class="ls-body">
     <p class="ls-about">wget بيحمّل ملفات من HTTP. بنستخدمه ننزّل الملفات اللي لقيناها (زي backup.zip) ونتأكد من محتواها. قانونيًا: على هدفك أو بإذن.</p>
     <h4>التثبيت</h4>
-    <p>جاهزة في البيئة. على جهازك: <code>sudo apt install wget<code>.</p>
+    <p>جاهزة في البيئة. على جهازك: <code>sudo apt install wget</code>.</p>
     <h4>الأمر</h4>
     <pre class="cmd" dir="ltr">wget -qO- http://127.0.0.1:8080/backup.zip | head -c 60</pre>
     <h4>شرح كل جزء في الأمر</h4>
@@ -264,7 +264,7 @@ ul.errs li{border-right-color:rgba(255,60,90,.4);background:rgba(255,60,90,.03)}
   <div class="ls-body">
     <p class="ls-about">xxd بيطبع الملف بصيغة hex + ASCII. بنستخدمه نتأكد من نوع الملف بغض النظر عن امتداده، لأن المهاجمين بيغيّروا الامتداد. قانونيًا: آمن على ملفاتك.</p>
     <h4>التثبيت</h4>
-    <p>جاهز في البيئة (busybox). على جهازك: <code>xxd<code> جزء من vim-common.</p>
+    <p>جاهز في البيئة (busybox). على جهازك: <code>xxd</code> جزء من vim-common.</p>
     <h4>الأمر</h4>
     <pre class="cmd" dir="ltr">xxd /srv/www/backup.zip | head -2</pre>
     <h4>شرح كل جزء في الأمر</h4>
@@ -294,7 +294,7 @@ ul.errs li{border-right-color:rgba(255,60,90,.4);background:rgba(255,60,90,.03)}
   <div class="ls-body">
     <p class="ls-about">netcat أداة شبكات بتفتح اتصال TCP/UDP خام. بنستخدمها هنا لفحص منافذ (port scan) بسيط: بتحاول تتصل بمنفذ، ولو الاتصال نجح يبقى المنفذ مفتوح. بتتستخدم في الاستطلاع الأولي وفي اختبار الاتصال. حدودها القانونية: الفحص مسموح على أجهزتك أو على هدف بإذن كتابي — الفحص على أجهزة غيرك مخالفة قانونية.</p>
     <h4>التثبيت</h4>
-    <p>موجودة جاهزة في بيئة المعمل: <code>nc<code> جزء من busybox. على جهازك: <code>sudo apt install netcat-openbsd<code> (Debian/Ubuntu) أو <code>sudo dnf install nmap-ncat<code> (Fedora).</p>
+    <p>موجودة جاهزة في بيئة المعمل: <code>nc</code> جزء من busybox. على جهازك: <code>sudo apt install netcat-openbsd</code> (Debian/Ubuntu) أو <code>sudo dnf install nmap-ncat</code> (Fedora).</p>
     <h4>الأمر</h4>
     <pre class="cmd" dir="ltr">nc -zv 127.0.0.1 8080</pre>
     <h4>شرح كل جزء في الأمر</h4>
@@ -320,7 +320,7 @@ ul.errs li{border-right-color:rgba(255,60,90,.4);background:rgba(255,60,90,.03)}
   <div class="ls-body">
     <p class="ls-about">curl عميل HTTP بيبعت طلبات ويب من سطر الأوامر. هنا بنستخدمه نجيب مسار موجود على السيرفر من غير ما يظهر في أي لينك. بتتستخدم في اختبار الويب وفي الأتمتة. قانونيًا: على هدفك أو بإذن.</p>
     <h4>التثبيت</h4>
-    <p>جاهزة في بيئة المعمل: <code>curl<code> (نسخة ثابتة 8.21). على جهازك: <code>sudo apt install curl<code>.</p>
+    <p>جاهزة في بيئة المعمل: <code>curl</code> (نسخة ثابتة 8.21). على جهازك: <code>sudo apt install curl</code>.</p>
     <h4>الأمر</h4>
     <pre class="cmd" dir="ltr">curl -s http://127.0.0.1:8080/.env</pre>
     <h4>شرح كل جزء في الأمر</h4>
@@ -372,7 +372,7 @@ ul.errs li{border-right-color:rgba(255,60,90,.4);background:rgba(255,60,90,.03)}
   <div class="ls-body">
     <p class="ls-about">البانر هو أول نص بيبعته السيرفر لما تتصل بيه. بيعرّفك اسم الخدمة وإصدارها، وده أساس اختيار الثغرة المناسبة. الأداة: nc. الحدود القانونية: على هدفك أو بإذن فقط.</p>
     <h4>التثبيت</h4>
-    <p>جاهزة في البيئة (<code>nc<code> من busybox). على جهازك: <code>sudo apt install netcat-openbsd<code>.</p>
+    <p>جاهزة في البيئة (<code>nc</code> من busybox). على جهازك: <code>sudo apt install netcat-openbsd</code>.</p>
     <h4>الأمر</h4>
     <pre class="cmd" dir="ltr">nc 127.0.0.1 9001</pre>
     <h4>شرح كل جزء في الأمر</h4>
@@ -398,7 +398,7 @@ ul.errs li{border-right-color:rgba(255,60,90,.4);background:rgba(255,60,90,.03)}
   <div class="ls-body">
     <p class="ls-about">wget بيحمّل ملفات من HTTP. بنستخدمه ننزّل الملفات اللي لقيناها (زي backup.zip) ونتأكد من محتواها. قانونيًا: على هدفك أو بإذن.</p>
     <h4>التثبيت</h4>
-    <p>جاهزة في البيئة. على جهازك: <code>sudo apt install wget<code>.</p>
+    <p>جاهزة في البيئة. على جهازك: <code>sudo apt install wget</code>.</p>
     <h4>الأمر</h4>
     <pre class="cmd" dir="ltr">wget -qO- http://127.0.0.1:8080/backup.zip | head -c 60</pre>
     <h4>شرح كل جزء في الأمر</h4>
@@ -424,7 +424,7 @@ ul.errs li{border-right-color:rgba(255,60,90,.4);background:rgba(255,60,90,.03)}
   <div class="ls-body">
     <p class="ls-about">xxd بيطبع الملف بصيغة hex + ASCII. بنستخدمه نتأكد من نوع الملف بغض النظر عن امتداده، لأن المهاجمين بيغيّروا الامتداد. قانونيًا: آمن على ملفاتك.</p>
     <h4>التثبيت</h4>
-    <p>جاهز في البيئة (busybox). على جهازك: <code>xxd<code> جزء من vim-common.</p>
+    <p>جاهز في البيئة (busybox). على جهازك: <code>xxd</code> جزء من vim-common.</p>
     <h4>الأمر</h4>
     <pre class="cmd" dir="ltr">xxd /srv/www/backup.zip | head -2</pre>
     <h4>شرح كل جزء في الأمر</h4>
@@ -570,6 +570,7 @@ ul.errs li{border-right-color:rgba(255,60,90,.4);background:rgba(255,60,90,.03)}
       const pct = ls.length ? Math.round(done * 100 / ls.length) : 0;
       document.getElementById('bar-' + t).style.width = pct + '%';
       document.getElementById('pct-' + t).textContent = pct + '% (' + done + '/' + ls.length + ')';
+      document.getElementById('pct-' + t).setAttribute('dir','ltr');
     });
   }
   boxes.forEach(b => b.addEventListener('change', () => { const p = load(); p[b.dataset.lesson] = b.checked; save(p); paint(); }));

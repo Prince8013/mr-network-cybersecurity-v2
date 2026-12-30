@@ -2,17 +2,40 @@
 (function () {
   'use strict';
   var $ = MN.$, out = $('out'), last = null;
-  var CAP = 200, TIMEOUT = 26000;
+  var CAP = 200, TIMEOUT = 30000, TRIES = 3;
 
-  async function query(domain) {
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  async function attempt(domain) {
     var url = 'https://crt.sh/?q=%25.' + encodeURIComponent(domain) + '&output=json';
     var ctl = new AbortController();
     var t = setTimeout(function () { ctl.abort(); }, TIMEOUT);
     try {
-      var res = await fetch(url, { signal: ctl.signal, cache: 'no-store', headers: { accept: 'application/json' } });
+      var res = await fetch(url, { signal: ctl.signal, headers: { accept: 'application/json' } });
       var txt = await res.text();
       return { status: res.status, text: txt };
     } finally { clearTimeout(t); }
+  }
+
+  /* crt.sh مجانية وبتقع تحت الضغط: بترجع 502 أو صفحة خطأ من غير هيدرز CORS.
+     فبنجرب ٣ مرات قبل ما نقول للمستخدم إنها مشغولة. */
+  async function query(domain) {
+    var lastErr = null;
+    for (var i = 0; i < TRIES; i++) {
+      try {
+        var r = await attempt(domain);
+        if (r.status === 200) { r.tries = i + 1; return r; }
+        lastErr = new Error('HTTP ' + r.status);
+        if (r.status === 429) return r;
+        if (r.status === 502 || r.status === 503 || r.status === 504) { await sleep(1600); continue; }
+        return r;
+      } catch (e) {
+        lastErr = e;
+        if (e && e.name === 'AbortError') throw e;
+        await sleep(1600);
+      }
+    }
+    throw lastErr || new Error('failed');
   }
 
   function parse(rows, domain) {
@@ -49,7 +72,7 @@
     if (!dom || !MN.validDomain(dom)) { out.innerHTML = MN.error('اكتب نطاق صحيح زي example.com'); return; }
     MN.busy($('run'), true, 'بيسأل سجلات الشهادات…');
     out.innerHTML = '<div class="mn-panel"><h3>بيستعلم من crt.sh<span class="mn-chip">ممكن ياخد لحد ٢٥ ثانية</span></h3>' +
-      '<div class="mn-meter"><i style="width:35%"></i></div><p class="mn-note" style="margin:8px 0 0">الاستعلام على نطاق كبير ممكن يبطأ — لو زاد عن ٢٥ ثانية الأداة هتقولك تجرب نطاق أضيق.</p></div>';
+      '<div class="mn-meter"><i style="width:35%"></i></div><p class="mn-note" style="margin:8px 0 0">لو crt.sh مشغول الأداة بتعيد المحاولة ٣ مرات تلقائيًا. النطاق الكبير ممكن ياخد لحد ٣٠ ثانية للمحاولة الواحدة.</p></div>';
     try {
       var resp = await query(dom);
       if (resp.status === 502 || resp.status === 503 || resp.status === 504) {

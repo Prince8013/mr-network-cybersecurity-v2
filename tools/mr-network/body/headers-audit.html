@@ -1,6 +1,0 @@
-<form id="f" onsubmit="return false">
-  <label class="fl" for="hdrs">الصق هيدرات الرد (من DevTools → Network → Response Headers، أو ناتج <code>curl -I https://example.com</code>)</label>
-  <textarea class="f" id="hdrs" style="min-height:180px;direction:ltr;text-align:left" placeholder="HTTP/2 200&#10;server: nginx&#10;strict-transport-security: max-age=31536000&#10;content-security-policy: default-src 'self'"></textarea>
-  <div class="btn-row"><button id="run">دقّق الهيدرات</button><button class="ghost" id="dl">تحميل JSON</button></div>
-</form>
-<p class="mn-note">المتصفح مش بيسمح لأي صفحة تقرا هيدرات دومين تاني، فالأداة بتشتغل على الهيدرات اللي بتلصقها. لو بتحب تجيبها بأمر واحد: <code>curl -sI https://example.com</code></p>

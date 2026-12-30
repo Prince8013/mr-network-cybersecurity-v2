@@ -1,6 +1,0 @@
-<form id="f" onsubmit="return false">
-  <label class="fl" for="pem">الصق الشهادة (PEM) — أو ارفع ملف .pem / .crt / .der</label>
-  <textarea class="f" id="pem" style="min-height:190px;direction:ltr;text-align:left" placeholder="-----BEGIN CERTIFICATE-----&#10;...&#10;-----END CERTIFICATE-----"></textarea>
-  <div class="btn-row"><button id="run">افحص الشهادة</button><input type="file" id="file" accept=".pem,.crt,.cer,.der,.txt" style="display:none"><button class="ghost" id="pick">اختيار ملف</button><button class="ghost" id="dl">تحميل JSON</button></div>
-</form>
-<p class="mn-note">الشهادة بتتفك هنا في المتصفح. تجيبها بأمر واحد على جهازك: <code>openssl s_client -connect example.com:443 -servername example.com &lt;/dev/null | openssl x509 -outform PEM</code> — أو من تبويب «الأمان» في المتصفح → «عرض الشهادة» → تصدير.</p>

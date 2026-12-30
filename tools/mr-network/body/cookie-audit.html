@@ -1,6 +1,0 @@
-<form id="f" onsubmit="return false">
-  <label class="fl" for="ck">الصق سطور Set-Cookie (من DevTools → Application → Cookies، أو من <code>curl -I</code>)</label>
-  <textarea class="f" id="ck" style="min-height:150px;direction:ltr;text-align:left" placeholder="Set-Cookie: session=abc123; Path=/; HttpOnly; Secure; SameSite=Lax&#10;Set-Cookie: theme=dark; Path=/"></textarea>
-  <div class="btn-row"><button id="run">دقّق الكوكيز</button><button class="ghost" id="dl">تحميل JSON</button></div>
-</form>
-<p class="mn-note">كل كوكي بتتفحص لوحدها: Secure، HttpOnly، SameSite، النطاق، العمر، وقواعد البادئات __Host- و__Secure-. الكوكيز بتتفك محليًا والقيَم بتتقصّر في العرض.</p>

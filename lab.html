@@ -1,10 +1,4 @@
 <!DOCTYPE html>
-<!--
-  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
-  ابتكار وتنفيذ المهندس أحمد حمدي — Mr Network Cybersecurity
-  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
--->
-
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -206,6 +200,84 @@ ul.errs li{border-right-color:rgba(255,60,90,.4);background:rgba(255,60,90,.03)}
     <ul class="flags errs"><li><code>الطلب بيفضل معلّق</code> — استخدم Ctrl+C للخروج من nc بعد ما تشوف البانر.</li><li><code>صفحة فاضية</code> — الملف مش موجود؛ جرّب مسار تاني زي /login.</li></ul>
   </div>
 </article>
+<article class="lesson" id="lesson-6" data-track="red">
+  <div class="ls-head">
+    <div>
+      <div class="ls-unit">استغلال الخدمات (Service Exploitation)</div>
+      <h3>سحب بانر الخدمة لمعرفة نوعها وإصدارها</h3>
+      <div class="ls-tool">الأداة: <b>nc (banner grab)</b></div>
+    </div>
+    <label class="ls-check"><input type="checkbox" data-lesson="6"><span>خلصته</span></label>
+  </div>
+  <div class="ls-body">
+    <p class="ls-about">البانر هو أول نص بيبعته السيرفر لما تتصل بيه. بيعرّفك اسم الخدمة وإصدارها، وده أساس اختيار الثغرة المناسبة. الأداة: nc. الحدود القانونية: على هدفك أو بإذن فقط.</p>
+    <h4>التثبيت</h4>
+    <p>جاهزة في البيئة (<code>nc<code> من busybox). على جهازك: <code>sudo apt install netcat-openbsd<code>.</p>
+    <h4>الأمر</h4>
+    <pre class="cmd" dir="ltr">nc 127.0.0.1 9001</pre>
+    <h4>شرح كل جزء في الأمر</h4>
+    <ul class="flags"><li><code>nc</code> — أداة الاتصال الخام.</li><li><code>127.0.0.1</code> — الهدف (الجهاز نفسه).</li><li><code>9001</code> — المنفذ اللي عليه الخدمة الإدارية القديمة. لو غيّرت الرقم هتتصل بخدمة تانية أو هتفشل.</li></ul>
+    <h4>قراءة الناتج</h4>
+    <p>أول سطر: MR-NETWORK-ADMIN-SERVICE v0.1 — ده البانر. السطر التاني فيه flag: MN{local_lab_only} — دليل إن الخدمة بتسرّب بيانات لأي حد بيتصل من غير مصادقة. الأداة بتفضل مستنية؛ اخرج بـ Ctrl+C.</p>
+    <h4>التمرين والمخرج المتوقع</h4>
+    <p><b>الخطوات:</b> اتصل بالخدمة 9001 وسجّل البانر، وبعدين جرّب نفس الأمر على المنفذ 8080 وقارن الرد.</p>
+    <p><b>المفروض تشوف:</b> 9001 بيرجع MR-NETWORK-ADMIN-SERVICE v0.1 + الـflag. 8080 بيرجع رد HTTP (سيرفر الويب) لأن الخدمتين مختلفتين.</p>
+    <h4>أخطاء شائعة وحلها</h4>
+    <ul class="flags errs"><li><code>الأمر معلّق من غير رد</code> — طبيعي — الخدمة بتستنى؛ Ctrl+C للخروج.</li><li><code>Connection refused</code> — الخدمة مش شغالة؛ شغّل help-lab أو أعد تشغيل البيئة.</li></ul>
+  </div>
+</article>
+<article class="lesson" id="lesson-7" data-track="red">
+  <div class="ls-head">
+    <div>
+      <div class="ls-unit">تنزيل المحتوى (Content Retrieval)</div>
+      <h3>تنزيل ملف من الهدف المحلي وفحصه</h3>
+      <div class="ls-tool">الأداة: <b>wget</b></div>
+    </div>
+    <label class="ls-check"><input type="checkbox" data-lesson="7"><span>خلصته</span></label>
+  </div>
+  <div class="ls-body">
+    <p class="ls-about">wget بيحمّل ملفات من HTTP. بنستخدمه ننزّل الملفات اللي لقيناها (زي backup.zip) ونتأكد من محتواها. قانونيًا: على هدفك أو بإذن.</p>
+    <h4>التثبيت</h4>
+    <p>جاهزة في البيئة. على جهازك: <code>sudo apt install wget<code>.</p>
+    <h4>الأمر</h4>
+    <pre class="cmd" dir="ltr">wget -qO- http://127.0.0.1:8080/backup.zip | head -c 60</pre>
+    <h4>شرح كل جزء في الأمر</h4>
+    <ul class="flags"><li><code>wget</code> — أداة التنزيل.</li><li><code>-q</code> — صامت: من غير شريط تقدم ولا رسايل.</li><li><code>-O-</code> — اكتب الناتج على الشاشة (stdout) بدل ما تحفظه في ملف. لو شيلتها wget هيحفظ الملف باسمه في المجلد الحالي.</li><li><code>http://127.0.0.1:8080/backup.zip</code> — مسار الملف على الهدف.</li><li><code>| head -c 60</code> — أول 60 بايت بس عشان تشوف نوع الملف من غير ما تطبع ملف كامل.</li></ul>
+    <h4>قراءة الناتج</h4>
+    <p>أول بايتين PK معناهم إن ده ملف ZIP (أو محتوى مضغوط). أي محتوى غير متوقع (HTML مثلاً) معناه إن المسار مش بيرجع الملف المطلوب.</p>
+    <h4>التمرين والمخرج المتوقع</h4>
+    <p><b>الخطوات:</b> نزّل backup.zip واطبع أول 60 بايت، وبعدين افحص نفس الملف بـ `xxd` وشوف أول سطر.</p>
+    <p><b>المفروض تشوف:</b> الملف بيبدأ بـ PK (توقيع ZIP). في بيئتنا الملف صغير ومحتواه نص تعريفي للتدريب، وده مقصود.</p>
+    <h4>أخطاء شائعة وحلها</h4>
+    <ul class="flags errs"><li><code>404 Not Found</code> — المسار غلط؛ استخدم find عشان تلاقي الملفات.</li><li><code>wget: not found</code> — الأداة مش موجودة في توزيعة قديمة؛ استخدم curl بدالها.</li></ul>
+  </div>
+</article>
+<article class="lesson" id="lesson-8" data-track="red">
+  <div class="ls-head">
+    <div>
+      <div class="ls-unit">التحليل الجنائي (Forensics)</div>
+      <h3>قراءة أول بايتات ملف لمعرفة نوعه الحقيقي</h3>
+      <div class="ls-tool">الأداة: <b>xxd + head</b></div>
+    </div>
+    <label class="ls-check"><input type="checkbox" data-lesson="8"><span>خلصته</span></label>
+  </div>
+  <div class="ls-body">
+    <p class="ls-about">xxd بيطبع الملف بصيغة hex + ASCII. بنستخدمه نتأكد من نوع الملف بغض النظر عن امتداده، لأن المهاجمين بيغيّروا الامتداد. قانونيًا: آمن على ملفاتك.</p>
+    <h4>التثبيت</h4>
+    <p>جاهز في البيئة (busybox). على جهازك: <code>xxd<code> جزء من vim-common.</p>
+    <h4>الأمر</h4>
+    <pre class="cmd" dir="ltr">xxd /srv/www/backup.zip | head -2</pre>
+    <h4>شرح كل جزء في الأمر</h4>
+    <ul class="flags"><li><code>xxd</code> — أداة عرض hex.</li><li><code>/srv/www/backup.zip</code> — الملف المطلوب.</li><li><code>| head -2</code> — أول سطرين بس: العنوان (offset) + 16 بايت hex + المقابل النصي.</li></ul>
+    <h4>قراءة الناتج</h4>
+    <p>العمود الأول offset، والتاني hex، والتالت النص المقروء. لو شفت PK في الأول يبقى ZIP، ولو %PDF يبقى PDF. أي اختلاف بين الامتداد والتوقيع الحقيقي = مؤشر تحقيق.</p>
+    <h4>التمرين والمخرج المتوقع</h4>
+    <p><b>الخطوات:</b> اطبع أول سطرين من backup.zip، وحدد التوقيع الحقيقي، وقارنه بامتداد الملف.</p>
+    <p><b>المفروض تشوف:</b> العنوان 00000000 و hex بيبدأ بـ 504b 0304 (PK..) — يعني ZIP حقيقي.</p>
+    <h4>أخطاء شائعة وحلها</h4>
+    <ul class="flags errs"><li><code>xxd: No such file</code> — المسار غلط؛ استخدم find.</li><li><code>مفيش عمود نصي</code> — طبيعي لو الملف ثنائي بالكامل.</li></ul>
+  </div>
+</article>
 
   <h2 style="color:var(--white);margin:30px 0 8px;font-size:1.25rem">مسار Blue Team</h2>
   <p style="color:rgba(200,223,240,.6);font-size:.86rem;margin-bottom:14px">اختبار الاختراق الأخلاقي: استطلاع، اكتشاف مسارات، تحقق من الثغرات. كله على الهدف المحلي جوه البيئة.</p>
@@ -286,6 +358,84 @@ ul.errs li{border-right-color:rgba(255,60,90,.4);background:rgba(255,60,90,.03)}
     <p><b>المفروض تشوف:</b> /admin بيرجع لوحة إدارة فيها admin@acme.local، و/backup.zip بيرجع ملف بيبدأ بـ PK، والبانر بيرجع MR-NETWORK-ADMIN-SERVICE v0.1 مع flag: MN{local_lab_only}.</p>
     <h4>أخطاء شائعة وحلها</h4>
     <ul class="flags errs"><li><code>الطلب بيفضل معلّق</code> — استخدم Ctrl+C للخروج من nc بعد ما تشوف البانر.</li><li><code>صفحة فاضية</code> — الملف مش موجود؛ جرّب مسار تاني زي /login.</li></ul>
+  </div>
+</article>
+<article class="lesson" id="lesson-6" data-track="red">
+  <div class="ls-head">
+    <div>
+      <div class="ls-unit">استغلال الخدمات (Service Exploitation)</div>
+      <h3>سحب بانر الخدمة لمعرفة نوعها وإصدارها</h3>
+      <div class="ls-tool">الأداة: <b>nc (banner grab)</b></div>
+    </div>
+    <label class="ls-check"><input type="checkbox" data-lesson="6"><span>خلصته</span></label>
+  </div>
+  <div class="ls-body">
+    <p class="ls-about">البانر هو أول نص بيبعته السيرفر لما تتصل بيه. بيعرّفك اسم الخدمة وإصدارها، وده أساس اختيار الثغرة المناسبة. الأداة: nc. الحدود القانونية: على هدفك أو بإذن فقط.</p>
+    <h4>التثبيت</h4>
+    <p>جاهزة في البيئة (<code>nc<code> من busybox). على جهازك: <code>sudo apt install netcat-openbsd<code>.</p>
+    <h4>الأمر</h4>
+    <pre class="cmd" dir="ltr">nc 127.0.0.1 9001</pre>
+    <h4>شرح كل جزء في الأمر</h4>
+    <ul class="flags"><li><code>nc</code> — أداة الاتصال الخام.</li><li><code>127.0.0.1</code> — الهدف (الجهاز نفسه).</li><li><code>9001</code> — المنفذ اللي عليه الخدمة الإدارية القديمة. لو غيّرت الرقم هتتصل بخدمة تانية أو هتفشل.</li></ul>
+    <h4>قراءة الناتج</h4>
+    <p>أول سطر: MR-NETWORK-ADMIN-SERVICE v0.1 — ده البانر. السطر التاني فيه flag: MN{local_lab_only} — دليل إن الخدمة بتسرّب بيانات لأي حد بيتصل من غير مصادقة. الأداة بتفضل مستنية؛ اخرج بـ Ctrl+C.</p>
+    <h4>التمرين والمخرج المتوقع</h4>
+    <p><b>الخطوات:</b> اتصل بالخدمة 9001 وسجّل البانر، وبعدين جرّب نفس الأمر على المنفذ 8080 وقارن الرد.</p>
+    <p><b>المفروض تشوف:</b> 9001 بيرجع MR-NETWORK-ADMIN-SERVICE v0.1 + الـflag. 8080 بيرجع رد HTTP (سيرفر الويب) لأن الخدمتين مختلفتين.</p>
+    <h4>أخطاء شائعة وحلها</h4>
+    <ul class="flags errs"><li><code>الأمر معلّق من غير رد</code> — طبيعي — الخدمة بتستنى؛ Ctrl+C للخروج.</li><li><code>Connection refused</code> — الخدمة مش شغالة؛ شغّل help-lab أو أعد تشغيل البيئة.</li></ul>
+  </div>
+</article>
+<article class="lesson" id="lesson-7" data-track="red">
+  <div class="ls-head">
+    <div>
+      <div class="ls-unit">تنزيل المحتوى (Content Retrieval)</div>
+      <h3>تنزيل ملف من الهدف المحلي وفحصه</h3>
+      <div class="ls-tool">الأداة: <b>wget</b></div>
+    </div>
+    <label class="ls-check"><input type="checkbox" data-lesson="7"><span>خلصته</span></label>
+  </div>
+  <div class="ls-body">
+    <p class="ls-about">wget بيحمّل ملفات من HTTP. بنستخدمه ننزّل الملفات اللي لقيناها (زي backup.zip) ونتأكد من محتواها. قانونيًا: على هدفك أو بإذن.</p>
+    <h4>التثبيت</h4>
+    <p>جاهزة في البيئة. على جهازك: <code>sudo apt install wget<code>.</p>
+    <h4>الأمر</h4>
+    <pre class="cmd" dir="ltr">wget -qO- http://127.0.0.1:8080/backup.zip | head -c 60</pre>
+    <h4>شرح كل جزء في الأمر</h4>
+    <ul class="flags"><li><code>wget</code> — أداة التنزيل.</li><li><code>-q</code> — صامت: من غير شريط تقدم ولا رسايل.</li><li><code>-O-</code> — اكتب الناتج على الشاشة (stdout) بدل ما تحفظه في ملف. لو شيلتها wget هيحفظ الملف باسمه في المجلد الحالي.</li><li><code>http://127.0.0.1:8080/backup.zip</code> — مسار الملف على الهدف.</li><li><code>| head -c 60</code> — أول 60 بايت بس عشان تشوف نوع الملف من غير ما تطبع ملف كامل.</li></ul>
+    <h4>قراءة الناتج</h4>
+    <p>أول بايتين PK معناهم إن ده ملف ZIP (أو محتوى مضغوط). أي محتوى غير متوقع (HTML مثلاً) معناه إن المسار مش بيرجع الملف المطلوب.</p>
+    <h4>التمرين والمخرج المتوقع</h4>
+    <p><b>الخطوات:</b> نزّل backup.zip واطبع أول 60 بايت، وبعدين افحص نفس الملف بـ `xxd` وشوف أول سطر.</p>
+    <p><b>المفروض تشوف:</b> الملف بيبدأ بـ PK (توقيع ZIP). في بيئتنا الملف صغير ومحتواه نص تعريفي للتدريب، وده مقصود.</p>
+    <h4>أخطاء شائعة وحلها</h4>
+    <ul class="flags errs"><li><code>404 Not Found</code> — المسار غلط؛ استخدم find عشان تلاقي الملفات.</li><li><code>wget: not found</code> — الأداة مش موجودة في توزيعة قديمة؛ استخدم curl بدالها.</li></ul>
+  </div>
+</article>
+<article class="lesson" id="lesson-8" data-track="red">
+  <div class="ls-head">
+    <div>
+      <div class="ls-unit">التحليل الجنائي (Forensics)</div>
+      <h3>قراءة أول بايتات ملف لمعرفة نوعه الحقيقي</h3>
+      <div class="ls-tool">الأداة: <b>xxd + head</b></div>
+    </div>
+    <label class="ls-check"><input type="checkbox" data-lesson="8"><span>خلصته</span></label>
+  </div>
+  <div class="ls-body">
+    <p class="ls-about">xxd بيطبع الملف بصيغة hex + ASCII. بنستخدمه نتأكد من نوع الملف بغض النظر عن امتداده، لأن المهاجمين بيغيّروا الامتداد. قانونيًا: آمن على ملفاتك.</p>
+    <h4>التثبيت</h4>
+    <p>جاهز في البيئة (busybox). على جهازك: <code>xxd<code> جزء من vim-common.</p>
+    <h4>الأمر</h4>
+    <pre class="cmd" dir="ltr">xxd /srv/www/backup.zip | head -2</pre>
+    <h4>شرح كل جزء في الأمر</h4>
+    <ul class="flags"><li><code>xxd</code> — أداة عرض hex.</li><li><code>/srv/www/backup.zip</code> — الملف المطلوب.</li><li><code>| head -2</code> — أول سطرين بس: العنوان (offset) + 16 بايت hex + المقابل النصي.</li></ul>
+    <h4>قراءة الناتج</h4>
+    <p>العمود الأول offset، والتاني hex، والتالت النص المقروء. لو شفت PK في الأول يبقى ZIP، ولو %PDF يبقى PDF. أي اختلاف بين الامتداد والتوقيع الحقيقي = مؤشر تحقيق.</p>
+    <h4>التمرين والمخرج المتوقع</h4>
+    <p><b>الخطوات:</b> اطبع أول سطرين من backup.zip، وحدد التوقيع الحقيقي، وقارنه بامتداد الملف.</p>
+    <p><b>المفروض تشوف:</b> العنوان 00000000 و hex بيبدأ بـ 504b 0304 (PK..) — يعني ZIP حقيقي.</p>
+    <h4>أخطاء شائعة وحلها</h4>
+    <ul class="flags errs"><li><code>xxd: No such file</code> — المسار غلط؛ استخدم find.</li><li><code>مفيش عمود نصي</code> — طبيعي لو الملف ثنائي بالكامل.</li></ul>
   </div>
 </article>
 

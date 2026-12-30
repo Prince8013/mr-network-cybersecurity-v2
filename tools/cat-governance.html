@@ -71,13 +71,13 @@
 </header>
 <main class="tool-shell">
   <div class="tool-head">
-    <div class="section-tag">تصنيف · 7 أداة</div>
+    <div class="section-tag">تصنيف · 9 أداة</div>
     <h1>الحوكمة والتحقيقات</h1>
     <p>مخاطر وسياسات وجاهزية معايير ومؤشرات اختراق.</p>
   </div>
   <input id="search" type="search" placeholder="ابحث جوه الحوكمة والتحقيقات…" autocomplete="off">
-  <div class="chips"><a class="chip" href="index.html">كل الأدوات (51)</a><a class="chip" href="cat-dns.html">DNS والنطاقات (6)</a><a class="chip" href="cat-mail.html">البريد الإلكتروني (9)</a><a class="chip" href="cat-web.html">الويب (9)</a><a class="chip" href="cat-crypto.html">التشفير والهوية (15)</a><a class="chip" href="cat-network.html">الشبكات (5)</a><a class="chip active" href="cat-governance.html">الحوكمة والتحقيقات (7)</a></div>
-  <p class="count" id="count">7 أداة</p>
+  <div class="chips"><a class="chip" href="index.html">كل الأدوات (9)</a><a class="chip" href="cat-dns.html">DNS والنطاقات (0)</a><a class="chip" href="cat-mail.html">البريد الإلكتروني (0)</a><a class="chip" href="cat-web.html">الويب (0)</a><a class="chip" href="cat-crypto.html">التشفير والهوية (0)</a><a class="chip" href="cat-network.html">الشبكات (0)</a><a class="chip active" href="cat-governance.html">الحوكمة والتحقيقات (9)</a></div>
+  <p class="count" id="count">9 أداة</p>
   <div class="lite" id="grid">
       <article class="tcard own" data-cat="governance" data-key="مستخرج مؤشرات الاختراق ip وurl وهاش وcve من أي لوج مع تصدير csv. استخراج مؤشرات الاختراق من نص. يسحب ipv4 وipv6 وurl ودومين وإيميل وهاش وcve من أي لوج، بلا تكرار، مع تنقية وتصدير csv. أثناء تحقيق في حادث، أو تحويل لوج لجدول مؤشرات. الاستخراج نمطي؛ ممكن يفوّت مؤشرات مشوهة أو يلتقط نصوص شبه عنوان. راجع قبل المشاركة.">
         <div class="t-head">
@@ -175,6 +175,34 @@
           <p><b>إمتى تستخدمها:</b> جلسة تقييم سريعة مع عميل أو فريق إدارة.</p>
           <p><b>حدودها:</b> تقدير ذاتي بيعتمد على صحة الإجابات؛ مش بديل عن فحص تقني.</p>
           <a class="t-open" href="../self-assessment.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="governance" data-key="أداة تمويه المؤشرات تحويل اللينكات والآيبيات لـhxxp و[.] و[:] وترجيعها — أوفلاين وبنسخ بزرار. تمويه المؤشرات قبل مشاركتها. يحوّل اللينكات والآيبيات والإيميلات لصيغة ميتة (hxxp، [.]، [:]، [@]) ويرجّعها لأصلها في ثانية، مع عدّاد لكل نوع مؤشر. لما تكتب لينك مشبوه في تذكرة أو تقرير أو شات، أو لما تستقبل مؤشرات مموّهة وتحتاج ترجّعها. الأداة بتغيّر الشكل بس؛ مفيش أي فحص للسمعة ومفيش أي اتصال شبكي.">
+        <div class="t-head">
+          <h3>أداة تمويه المؤشرات<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">تحويل اللينكات والآيبيات لـhxxp و[.] و[:] وترجيعها — أوفلاين وبنسخ بزرار.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> تمويه المؤشرات قبل مشاركتها.</p>
+          <p><b>بتعمل إيه:</b> يحوّل اللينكات والآيبيات والإيميلات لصيغة ميتة (hxxp، [.]، [:]، [@]) ويرجّعها لأصلها في ثانية، مع عدّاد لكل نوع مؤشر.</p>
+          <p><b>إمتى تستخدمها:</b> لما تكتب لينك مشبوه في تذكرة أو تقرير أو شات، أو لما تستقبل مؤشرات مموّهة وتحتاج ترجّعها.</p>
+          <p><b>حدودها:</b> الأداة بتغيّر الشكل بس؛ مفيش أي فحص للسمعة ومفيش أي اتصال شبكي.</p>
+          <a class="t-open" href="../mr-network/indicator-defang.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="governance" data-key="منظّف بيانات الصور يقرا الـexif: مكان gps والموبايل والتاريخ واسم المستخدم — وينزّل نسخة نضيفة. قراءة ميتاداتا الصور وتنضيفها. يقرا كل حقول exif (الصانع، الموديل، التاريخ، البرنامج، الفنان، إحداثيات gps) ويعرضها بالعربي، وينزّل نسخة من غير app1/exif أو من غير كل الميتاداتا. قبل ما تنشر صورة على الإنترنت، أو لما تستقبل صورة وتحتاج تعرف مكانها وموبايلها. بيشتغل على jpg وpng؛ الصورة مش بتطلع من المتصفح، والتنضيف بيشيل الميتاداتا مش بيصلّح محتوى الصورة.">
+        <div class="t-head">
+          <h3>منظّف بيانات الصور<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">يقرا الـEXIF: مكان GPS والموبايل والتاريخ واسم المستخدم — وينزّل نسخة نضيفة.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> قراءة ميتاداتا الصور وتنضيفها.</p>
+          <p><b>بتعمل إيه:</b> يقرا كل حقول EXIF (الصانع، الموديل، التاريخ، البرنامج، الفنان، إحداثيات GPS) ويعرضها بالعربي، وينزّل نسخة من غير APP1/EXIF أو من غير كل الميتاداتا.</p>
+          <p><b>إمتى تستخدمها:</b> قبل ما تنشر صورة على الإنترنت، أو لما تستقبل صورة وتحتاج تعرف مكانها وموبايلها.</p>
+          <p><b>حدودها:</b> بيشتغل على JPG وPNG؛ الصورة مش بتطلع من المتصفح، والتنضيف بيشيل الميتاداتا مش بيصلّح محتوى الصورة.</p>
+          <a class="t-open" href="../mr-network/exif-cleaner.html">افتح الأداة ←</a>
         </div>
       </article>
   </div>

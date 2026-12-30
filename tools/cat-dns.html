@@ -71,13 +71,13 @@
 </header>
 <main class="tool-shell">
   <div class="tool-head">
-    <div class="section-tag">تصنيف · 6 أداة</div>
+    <div class="section-tag">تصنيف · 8 أداة</div>
     <h1>DNS والنطاقات</h1>
     <p>فحص السجلات، DNSSEC، الانتشار، والنطاقات المشابهة.</p>
   </div>
   <input id="search" type="search" placeholder="ابحث جوه DNS والنطاقات…" autocomplete="off">
-  <div class="chips"><a class="chip" href="index.html">كل الأدوات (51)</a><a class="chip active" href="cat-dns.html">DNS والنطاقات (6)</a><a class="chip" href="cat-mail.html">البريد الإلكتروني (9)</a><a class="chip" href="cat-web.html">الويب (9)</a><a class="chip" href="cat-crypto.html">التشفير والهوية (15)</a><a class="chip" href="cat-network.html">الشبكات (5)</a><a class="chip" href="cat-governance.html">الحوكمة والتحقيقات (7)</a></div>
-  <p class="count" id="count">6 أداة</p>
+  <div class="chips"><a class="chip" href="index.html">كل الأدوات (8)</a><a class="chip active" href="cat-dns.html">DNS والنطاقات (8)</a><a class="chip" href="cat-mail.html">البريد الإلكتروني (0)</a><a class="chip" href="cat-web.html">الويب (0)</a><a class="chip" href="cat-crypto.html">التشفير والهوية (0)</a><a class="chip" href="cat-network.html">الشبكات (0)</a><a class="chip" href="cat-governance.html">الحوكمة والتحقيقات (0)</a></div>
+  <p class="count" id="count">8 أداة</p>
   <div class="lite" id="grid">
       <article class="tcard own" data-cat="dns" data-key="مستعرض سجلات dns كل أنواع السجلات (a/aaaa/mx/txt/ns/caa/soa) باستعلام مباشر عبر dns-over-https. مستعرض سجلات dns مباشر من المتصفح. يستعلم عن كل أنواع السجلات (a وaaaa وmx وtxt وns وcaa وsoa) عبر dns-over-https ويعرض القيمة والـ ttl ويصدّر json. عند التحقق من إعدادات نطاق، أو مقارنة رد dns قبل وبعد تغيير، أو تجهيز بيانات لمشكلة بريد أو موقع. لا يغيّر أي سجل ولا يحتاج صلاحية على النطاق؛ الاستعلام بيروح لمُحلِّل عام مجاني (cloudflare أو google) ومحتواه اسم النطاق اللي بتكتبه بس.">
         <div class="t-head">
@@ -161,6 +161,34 @@
           <p><b>إمتى تستخدمها:</b> فحص سريع لأول مرة لنطاق جديد أو نطاق عميل.</p>
           <p><b>حدودها:</b> الفحص قراءة فقط، ومش بديل عن مراجعة إعدادات السيرفر نفسه.</p>
           <a class="t-open" href="../domain-check.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="dns" data-key="فحص عمر وثقة النطاق تاريخ التسجيل والانتهاء والمسجّل من rdap مع حكم: خطر عالي ولا حذر ولا مطمئن. حكم على عمر النطاق وثقته من السجل الرسمي. يقرا بيانات rdap (التسجيل، الانتهاء، المسجّل، الحالة، خوادم الأسماء، dnssec) ويحوّلها لدرجة من ١٠٠ وحكم واحد مع الأسباب. قبل ما تدخل بياناتك في موقع جديد، أو قبل ما تعتمد على نطاق عميل أو مورّد. النطاقات المصرية (.eg و.com.eg) مش مدعومة في rdap والأداة بتقول كده صريح؛ والعمر مؤشر مش حكم نهائي.">
+        <div class="t-head">
+          <h3>فحص عمر وثقة النطاق<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">تاريخ التسجيل والانتهاء والمسجّل من RDAP مع حكم: خطر عالي ولا حذر ولا مطمئن.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> حكم على عمر النطاق وثقته من السجل الرسمي.</p>
+          <p><b>بتعمل إيه:</b> يقرا بيانات RDAP (التسجيل، الانتهاء، المسجّل، الحالة، خوادم الأسماء، DNSSEC) ويحوّلها لدرجة من ١٠٠ وحكم واحد مع الأسباب.</p>
+          <p><b>إمتى تستخدمها:</b> قبل ما تدخل بياناتك في موقع جديد، أو قبل ما تعتمد على نطاق عميل أو مورّد.</p>
+          <p><b>حدودها:</b> النطاقات المصرية (.eg و.com.eg) مش مدعومة في RDAP والأداة بتقول كده صريح؛ والعمر مؤشر مش حكم نهائي.</p>
+          <a class="t-open" href="../mr-network/domain-age.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="dns" data-key="كاشف النطاقات الفرعية من الشهادات كل اسم ظهر في شهادات tls لنطاقك عبر crt.sh — بحد أقصى ٢٠٠ اسم. اكتشاف النطاقات الفرعية من سجلات شفافية الشهادات. يستعلم crt.sh عن كل الشهادات اللي غطّت النطاق ويفك الأسماء منها (مع الوايلدكارد) ويزيل التكرار ويبيّن جهات الإصدار وأقدم وآخر شهادة. مراجعة أصولك، أو بعد إضافة خدمة جديدة، أو لما تفتكر نطاق فرعي قديم لسه شغال. الاستعلام على نطاق كبير ممكن ياخد ٢٥ ثانية ويترفض — الأداة بتقولك تجرب نطاق أضيق، والعرض محدود بـ٢٠٠ اسم.">
+        <div class="t-head">
+          <h3>كاشف النطاقات الفرعية من الشهادات<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">كل اسم ظهر في شهادات TLS لنطاقك عبر crt.sh — بحد أقصى ٢٠٠ اسم.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> اكتشاف النطاقات الفرعية من سجلات شفافية الشهادات.</p>
+          <p><b>بتعمل إيه:</b> يستعلم crt.sh عن كل الشهادات اللي غطّت النطاق ويفك الأسماء منها (مع الوايلدكارد) ويزيل التكرار ويبيّن جهات الإصدار وأقدم وآخر شهادة.</p>
+          <p><b>إمتى تستخدمها:</b> مراجعة أصولك، أو بعد إضافة خدمة جديدة، أو لما تفتكر نطاق فرعي قديم لسه شغال.</p>
+          <p><b>حدودها:</b> الاستعلام على نطاق كبير ممكن ياخد ٢٥ ثانية ويترفض — الأداة بتقولك تجرب نطاق أضيق، والعرض محدود بـ٢٠٠ اسم.</p>
+          <a class="t-open" href="../mr-network/crt-subdomains.html">افتح الأداة ←</a>
         </div>
       </article>
   </div>

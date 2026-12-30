@@ -71,13 +71,13 @@
 </header>
 <main class="tool-shell">
   <div class="tool-head">
-    <div class="section-tag">تصنيف · 9 أداة</div>
+    <div class="section-tag">تصنيف · 11 أداة</div>
     <h1>الويب</h1>
     <p>هيدرات وسياسات وكوكيز وتحويلات وكشف تقنيات على أي موقع.</p>
   </div>
   <input id="search" type="search" placeholder="ابحث جوه الويب…" autocomplete="off">
-  <div class="chips"><a class="chip" href="index.html">كل الأدوات (51)</a><a class="chip" href="cat-dns.html">DNS والنطاقات (6)</a><a class="chip" href="cat-mail.html">البريد الإلكتروني (9)</a><a class="chip active" href="cat-web.html">الويب (9)</a><a class="chip" href="cat-crypto.html">التشفير والهوية (15)</a><a class="chip" href="cat-network.html">الشبكات (5)</a><a class="chip" href="cat-governance.html">الحوكمة والتحقيقات (7)</a></div>
-  <p class="count" id="count">9 أداة</p>
+  <div class="chips"><a class="chip" href="index.html">كل الأدوات (11)</a><a class="chip" href="cat-dns.html">DNS والنطاقات (0)</a><a class="chip" href="cat-mail.html">البريد الإلكتروني (0)</a><a class="chip active" href="cat-web.html">الويب (11)</a><a class="chip" href="cat-crypto.html">التشفير والهوية (0)</a><a class="chip" href="cat-network.html">الشبكات (0)</a><a class="chip" href="cat-governance.html">الحوكمة والتحقيقات (0)</a></div>
+  <p class="count" id="count">11 أداة</p>
   <div class="lite" id="grid">
       <article class="tcard own" data-cat="web" data-key="تدقيق هيدرات الأمان 9 هيدرات أمان بدرجة من 100 وسبب كل واحد. تدقيق هيدرات الأمان لموقع. يفحص ٩ هيدرات (hsts وcsp وxfo وxcto وreferrer-policy وpermissions-policy وcoop وcorp) ويعطي درجة من ١٠٠ وسبب كل واحد. مراجعة أمنية سريعة لموقعك، أو تقرير تحسين لعميل. المتصفح مش بيسمح لأي صفحة تقرا هيدرات دومين تاني، فالأداة بتشتغل على الهيدرات اللي بتلصقها (curl -si أو devtools).">
         <div class="t-head">
@@ -203,6 +203,34 @@
           <p><b>إمتى تستخدمها:</b> قبل مشاركة لوج أو كود في تذكرة أو شات.</p>
           <p><b>حدودها:</b> التعرف نمطي؛ ممكن يفوّت أسرار بصيغة غير معتادة أو ينبّه على نص مش سر.</p>
           <a class="t-open" href="secrets-scanner.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="web" data-key="فاحص عنوان .onion يتحقق من الطول والحروف وبايت النسخة وchecksum بـsha3-256 — أوفلاين بالكامل. فحص صحة عنوان tor v3 قبل ما تفتحه. يفك العنوان من base32، يقرا بايت النسخة، يحسب sha3-256 على المفتاح العام ويقارن أول بايتين بالـchecksum المحفوظ جوه العنوان نفسه، ويقول سليم أو متزوّر ويشرح الفرق. لما يوصلك عنوان onion من مصدر مش موثوق، أو قبل ما تدوس على لينك onion في رسالة. الأداة بتثبت إن العنوان مش متعدّل، مش إن الخدمة اللي وراه أمينة؛ ومش بتفتح العنوان ومش بتوصل لـtor.">
+        <div class="t-head">
+          <h3>فاحص عنوان .onion<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">يتحقق من الطول والحروف وبايت النسخة وchecksum بـSHA3-256 — أوفلاين بالكامل.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> فحص صحة عنوان Tor v3 قبل ما تفتحه.</p>
+          <p><b>بتعمل إيه:</b> يفك العنوان من base32، يقرا بايت النسخة، يحسب SHA3-256 على المفتاح العام ويقارن أول بايتين بالـchecksum المحفوظ جوه العنوان نفسه، ويقول سليم أو متزوّر ويشرح الفرق.</p>
+          <p><b>إمتى تستخدمها:</b> لما يوصلك عنوان onion من مصدر مش موثوق، أو قبل ما تدوس على لينك onion في رسالة.</p>
+          <p><b>حدودها:</b> الأداة بتثبت إن العنوان مش متعدّل، مش إن الخدمة اللي وراه أمينة؛ ومش بتفتح العنوان ومش بتوصل لـTor.</p>
+          <a class="t-open" href="../mr-network/onion-checker.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="web" data-key="أرشيف الصفحة أول وآخر نسخة من أرشيف الإنترنت وسنين التغطية — والنتيجة جوه الصفحة. فحص وجود الصفحة في أرشيف الإنترنت. يسأل أرشيف الإنترنت عن أول وآخر نسخة محفوظة، ويفحص سنة سنة من أول نسخة لحد الآن ويبيّن إمتى الصفحة كانت محفوظة وإمتى اختفت من الأرشيف. قبل ما تحكم على موقع إنه جديد، أو لما تدوّر على محتوى اتشال من صفحة. الأرشيف بيحفظ لما حد يطلب؛ الغياب من سنة مش معناه إن الصفحة مكانتش موجودة. ومقارنة نص النسختين مش ممكنة من المتصفح (cors)، فالأداة بتعرض التواريخ والتغطية بدقة ومش بتدّعي مقارنة محتوى.">
+        <div class="t-head">
+          <h3>أرشيف الصفحة<span>Mr Network</span></h3>
+          <button class="det" type="button" aria-expanded="false">التفاصيل</button>
+        </div>
+        <p class="t-one">أول وآخر نسخة من أرشيف الإنترنت وسنين التغطية — والنتيجة جوه الصفحة.</p>
+        <div class="t-body" hidden>
+          <p><b>إيه هي:</b> فحص وجود الصفحة في أرشيف الإنترنت.</p>
+          <p><b>بتعمل إيه:</b> يسأل أرشيف الإنترنت عن أول وآخر نسخة محفوظة، ويفحص سنة سنة من أول نسخة لحد الآن ويبيّن إمتى الصفحة كانت محفوظة وإمتى اختفت من الأرشيف.</p>
+          <p><b>إمتى تستخدمها:</b> قبل ما تحكم على موقع إنه جديد، أو لما تدوّر على محتوى اتشال من صفحة.</p>
+          <p><b>حدودها:</b> الأرشيف بيحفظ لما حد يطلب؛ الغياب من سنة مش معناه إن الصفحة مكانتش موجودة. ومقارنة نص النسختين مش ممكنة من المتصفح (CORS)، فالأداة بتعرض التواريخ والتغطية بدقة ومش بتدّعي مقارنة محتوى.</p>
+          <a class="t-open" href="../mr-network/wayback-archive.html">افتح الأداة ←</a>
         </div>
       </article>
   </div>

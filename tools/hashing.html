@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هاش SHA-256 / SHA-512 — Mr Network Cybersecurity</title>
+<meta name="description" content="حساب ومقارنة بصمات SHA-256 وSHA-512.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity/tools/hashing.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity/tools/hashing.html">
+<meta property="og:title" content="هاش SHA-256 / SHA-512 — Mr Network">
+<meta property="og:description" content="حساب ومقارنة بصمات SHA-256 وSHA-512.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/cyber.css">
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">كل الأدوات</a></li>
+    <li><a href="../index.html#own">أدواتنا</a></li>
+    <li><a href="../tools.html">الدليل</a></li>
+    <li><a href="../index.html#contact">تواصل</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">الحماية والتشفير · يعمل في المتصفح بالكامل</div>
+    <h1>هاش SHA-256 / SHA-512</h1>
+    <p>حساب بصمة SHA-256 وSHA-512 لأي نص عبر WebCrypto، ومقارنة بصمة مع نص للتحقق من التطابق — الحساب محلي بالكامل.</p>
+  </div>
+
+<label class="fl" for="txt">النص</label>
+<textarea class="f" id="txt" style="min-height:130px" placeholder="النص المطلوب حساب البصمة له"></textarea>
+<div class="btn-row"><button class="big" id="run">احسب الهاش</button><button class="ghost" id="cp1">نسخ SHA-256</button><button class="ghost" id="cp2">نسخ SHA-512</button></div>
+<div id="out" hidden style="margin-top:16px"><div id="hashes"></div></div>
+<div class="btn-row" style="margin-top:26px"><span class="hint">للتحقق من ملف: الصق البصمة المتوقعة تحت وقارنها.</span></div>
+<label class="fl" for="cmp">بصمة للتحقق (SHA-256 أو SHA-512)</label>
+<input type="text" class="f" id="cmp" placeholder="البصمة المتوقعة" style="direction:ltr;text-align:left">
+<div id="cmpOut" style="margin-top:10px"></div>
+
+</main>
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="../index.html">الرئيسية</a>
+    <a href="index.html">كل الأدوات</a>
+    <a href="../self-assessment.html">تقييم الجاهزية</a>
+    <a href="../tools.html">الدليل</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    واتساب: <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">01008013940</a> ·
+    بريد: <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+</footer>
+<script src="../assets/cyber.js"></script>
+<script>
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyOut(t, btn){ navigator.clipboard.writeText(t).then(()=>{ if(btn){const o=btn.textContent; btn.textContent='اتنسخ ✓'; setTimeout(()=>btn.textContent=o,1200);} }); }
+function download(name, text, mime){
+  const b = new Blob([text], {type: mime || 'text/plain;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
+}
+function row(label, value, cls){
+  return '<div class="chk"><div class="chk-head"><span class="chk-name">'+label+'</span>'+(cls?'<span class="st '+cls+'">'+esc(value)+'</span>':'')+'</div>'+
+    (cls?'':'<div class="chk-val">'+esc(value)+'</div>')+'</div>';
+}
+
+const enc = new TextEncoder();
+const hex = (buf) => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+async function digest(algo, text) { return hex(await crypto.subtle.digest(algo, enc.encode(text))); }
+let h256 = '', h512 = '';
+$('run').onclick = async () => {
+  const t = $('txt').value;
+  h256 = await digest('SHA-256', t);
+  h512 = await digest('SHA-512', t);
+  $('hashes').innerHTML = row('SHA-256', h256, '') + row('SHA-512', h512, '') + row('عدد البايتات (UTF-8)', String(enc.encode(t).length), '');
+  $('out').hidden = false;
+  check();
+};
+function check() {
+  const v = $('cmp').value.trim().toLowerCase().replace(/\s+/g, '');
+  if (!v) { $('cmpOut').innerHTML = ''; return; }
+  if (!h256) { $('cmpOut').innerHTML = row('مقارنة', 'احسب الهاش الأول', 'warn'); return; }
+  const m = (v === h256) ? 'مطابقة SHA-256' : (v === h512) ? 'مطابقة SHA-512' : 'غير مطابقة';
+  $('cmpOut').innerHTML = row('نتيجة المقارنة', m, m === 'غير مطابقة' ? 'bad' : 'ok');
+}
+$('cmp').addEventListener('input', check);
+$('cp1').onclick = (e) => copyOut(h256, e.target);
+$('cp2').onclick = (e) => copyOut(h512, e.target);
+
+</script>
+</body>
+</html>

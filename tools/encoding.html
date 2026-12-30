@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Base64 وURL وHex — Mr Network Cybersecurity</title>
+<meta name="description" content="تحويل Base64 وURL-encode وHex مع دعم العربية.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity/tools/encoding.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity/tools/encoding.html">
+<meta property="og:title" content="Base64 وURL وHex — Mr Network">
+<meta property="og:description" content="تحويل Base64 وURL-encode وHex مع دعم العربية.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/cyber.css">
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">كل الأدوات</a></li>
+    <li><a href="../index.html#own">أدواتنا</a></li>
+    <li><a href="../tools.html">الدليل</a></li>
+    <li><a href="../index.html#contact">تواصل</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">الحماية والتشفير · يعمل في المتصفح بالكامل</div>
+    <h1>Base64 وURL وHex</h1>
+    <p>تحويل نص إلى Base64 أو URL-encode أو Hex وفك التحويل، مع دعم UTF-8 كامل (العربي) — كله محليًا في المتصفح.</p>
+  </div>
+
+<div class="form-grid">
+  <div><label class="fl" for="type">نوع الترميز</label>
+    <select id="type"><option value="b64">Base64</option><option value="url">URL encode</option><option value="hex">Hex</option></select></div>
+  <div><label class="fl" for="dir">الاتجاه</label>
+    <select id="dir"><option value="enc">تحويل (encode)</option><option value="dec">فك (decode)</option></select></div>
+</div>
+<label class="fl" for="in" style="margin-top:14px">المدخل</label>
+<textarea class="f" id="in" style="min-height:150px" placeholder="اكتب النص هنا"></textarea>
+<div class="btn-row"><button class="big" id="run">حوّل</button><button class="ghost" id="cp">نسخ</button><button class="ghost" id="swap">عكس الاتجاه</button></div>
+<div id="out" hidden style="margin-top:16px"><pre class="log" id="res" style="max-height:340px"></pre></div>
+
+</main>
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="../index.html">الرئيسية</a>
+    <a href="index.html">كل الأدوات</a>
+    <a href="../self-assessment.html">تقييم الجاهزية</a>
+    <a href="../tools.html">الدليل</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    واتساب: <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">01008013940</a> ·
+    بريد: <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+</footer>
+<script src="../assets/cyber.js"></script>
+<script>
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyOut(t, btn){ navigator.clipboard.writeText(t).then(()=>{ if(btn){const o=btn.textContent; btn.textContent='اتنسخ ✓'; setTimeout(()=>btn.textContent=o,1200);} }); }
+function download(name, text, mime){
+  const b = new Blob([text], {type: mime || 'text/plain;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
+}
+function row(label, value, cls){
+  return '<div class="chk"><div class="chk-head"><span class="chk-name">'+label+'</span>'+(cls?'<span class="st '+cls+'">'+esc(value)+'</span>':'')+'</div>'+
+    (cls?'':'<div class="chk-val">'+esc(value)+'</div>')+'</div>';
+}
+
+const enc = new TextEncoder(), dec = new TextDecoder();
+function toB64(s) { const b = enc.encode(s); let bin = ''; b.forEach(x => bin += String.fromCharCode(x)); return btoa(bin); }
+function fromB64(s) { const bin = atob(s.trim()); const b = Uint8Array.from(bin, c => c.charCodeAt(0)); return dec.decode(b); }
+function toHex(s) { return [...enc.encode(s)].map(x => x.toString(16).padStart(2, '0')).join(' '); }
+function fromHex(s) { const clean = s.replace(/[^0-9a-fA-F]/g, ''); const b = new Uint8Array(clean.length / 2); for (let i = 0; i < b.length; i++) b[i] = parseInt(clean.substr(i * 2, 2), 16); return dec.decode(b); }
+
+$('run').onclick = () => {
+  const v = $('in').value, t = $('type').value, d = $('dir').value;
+  try {
+    let out;
+    if (t === 'b64') out = d === 'enc' ? toB64(v) : fromB64(v);
+    else if (t === 'url') out = d === 'enc' ? encodeURIComponent(v) : decodeURIComponent(v);
+    else out = d === 'enc' ? toHex(v) : fromHex(v);
+    $('res').textContent = out;
+    $('out').hidden = false;
+  } catch (e) { $('res').textContent = 'خطأ: ' + e.message; $('out').hidden = false; }
+};
+$('cp').onclick = (e) => copyOut($('res').textContent, e.target);
+$('swap').onclick = () => { $('in').value = $('res').textContent; $('dir').value = $('dir').value === 'enc' ? 'dec' : 'enc'; };
+
+</script>
+</body>
+</html>

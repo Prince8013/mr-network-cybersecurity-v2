@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كاشف الروابط المشبوهة — Mr Network Cybersecurity</title>
+<meta name="description" content="تحليل رابط لكشف علامات التصيّد: punycode وhomoglyph وخدع النطاق.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity/tools/link-checker.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity/tools/link-checker.html">
+<meta property="og:title" content="كاشف الروابط المشبوهة — Mr Network">
+<meta property="og:description" content="تحليل رابط لكشف علامات التصيّد: punycode وhomoglyph وخدع النطاق.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/cyber.css">
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">كل الأدوات</a></li>
+    <li><a href="../index.html#own">أدواتنا</a></li>
+    <li><a href="../tools.html">الدليل</a></li>
+    <li><a href="../index.html#contact">تواصل</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">تحليل وفحص · يعمل في المتصفح بالكامل</div>
+    <h1>كاشف الروابط المشبوهة</h1>
+    <p>تحليل رابط بحثًا عن homoglyph وpunycode وIP في الهوست واستخدام @ وخدع النطاق الفرعي وامتدادات مشبوهة — مع شرح عربي لكل علامة.</p>
+  </div>
+
+<label class="fl" for="url">الرابط</label>
+<input type="text" class="f" id="url" placeholder="https://example.com/login" style="direction:ltr;text-align:left" spellcheck="false">
+<div class="btn-row"><button class="big" id="run">حلّل الرابط</button></div>
+<div id="out" hidden style="margin-top:18px"><div id="verdict"></div><div id="flags"></div><div id="parts"></div></div>
+
+</main>
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="../index.html">الرئيسية</a>
+    <a href="index.html">كل الأدوات</a>
+    <a href="../self-assessment.html">تقييم الجاهزية</a>
+    <a href="../tools.html">الدليل</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    واتساب: <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">01008013940</a> ·
+    بريد: <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+</footer>
+<script src="../assets/cyber.js"></script>
+<script>
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyOut(t, btn){ navigator.clipboard.writeText(t).then(()=>{ if(btn){const o=btn.textContent; btn.textContent='اتنسخ ✓'; setTimeout(()=>btn.textContent=o,1200);} }); }
+function download(name, text, mime){
+  const b = new Blob([text], {type: mime || 'text/plain;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
+}
+function row(label, value, cls){
+  return '<div class="chk"><div class="chk-head"><span class="chk-name">'+label+'</span>'+(cls?'<span class="st '+cls+'">'+esc(value)+'</span>':'')+'</div>'+
+    (cls?'':'<div class="chk-val">'+esc(value)+'</div>')+'</div>';
+}
+
+const SUSP_TLD = ['zip','mov','top','xyz','tk','ml','ga','cf','gq','work','click','link','country','kim','loan','download','review','stream','racing','win','bid','date','trade','webcam','science','party'];
+const CYR = /[\u0400-\u04FF]/;
+const HOMO = {'а':'a','е':'e','о':'o','р':'p','с':'c','у':'y','х':'x','і':'i','ј':'j','ѕ':'s','ԁ':'d','ӏ':'l','ɡ':'g','ո':'n','α':'a','ο':'o','ρ':'p','ν':'v','τ':'t'};
+
+$('run').onclick = () => {
+  let raw = $('url').value.trim();
+  if (!raw) { $('verdict').innerHTML = row('النتيجة', 'مفيش رابط', 'warn'); $('out').hidden = false; return; }
+  if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)) raw = 'http://' + raw;
+  let u;
+  try { u = new URL(raw); } catch (e) { $('verdict').innerHTML = row('النتيجة', 'رابط غير صالح: ' + e.message, 'bad'); $('out').hidden = false; return; }
+
+  const flags = [];
+  const host = u.hostname;
+  const labels = host.split('.');
+
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) flags.push(['IP في اسم الهوست', 'بدل اسم نطاق، الرابط بيشاور على عنوان IP مباشرة — ده نمط شائع جدًا في التصيّد والبرمجيات الخبيثة.', 'bad']);
+  if (raw.includes('@') && raw.indexOf('@') < raw.indexOf(host)) flags.push(['علامة @ داخل الرابط', 'الجزء قبل @ بيتجاهله المتصفح — المهاجم بيحط اسم نطاق موثوق قبل @ والنطاق الحقيقي بعده.', 'bad']);
+  if (host.startsWith('xn--') || host.includes('.xn--')) flags.push(['Punycode في النطاق', 'النطاق مشفّر بصيغة punycode (xn--) — غالبًا حروف من لغات تانية بتبان شبيهة بحروف إنجليزية.', 'bad']);
+  const cyr = [...host].filter(c => CYR.test(c));
+  if (cyr.length) flags.push(['حروف غير لاتينية في النطاق', 'النطاق فيه حروف سيريلية/يونانية بتشبه اللاتينية: ' + cyr.map(c => c + '→' + (HOMO[c] || '?')).join(' '), 'bad']);
+  if (labels.length >= 4) flags.push(['عدد كبير من النطاقات الفرعية', 'فيه ' + (labels.length - 2) + ' نطاق فرعي — خدعة شائعة: login.secure.paypal.com.evil.tld', 'warn']);
+  const brand = ['paypal','apple','microsoft','google','amazon','facebook','instagram','whatsapp','netflix','vodafone','etisalat','orange','bank','banque','cib','nbe'];
+  const brandInSub = labels.slice(0, -2).some(l => brand.some(b => l.includes(b)));
+  if (brandInSub) flags.push(['اسم علامة تجارية في النطاق الفرعي', 'اسم علامة مشهورة ظاهر في نطاق فرعي مش في النطاق الأساسي — ده مش الموقع الرسمي.', 'bad']);
+  const tld = labels[labels.length - 1];
+  if (SUSP_TLD.includes(tld)) flags.push(['امتداد (TLD) مشبوه', 'الامتداد .' + tld + ' من الأكثر استخدامًا في حملات التصيّد المجانية.', 'warn']);
+  if (u.protocol === 'http:') flags.push(['الاتصال غير مشفّر (http)', 'أي بيانات بتتبعت على http بتتقرأ في الطريق. المفروض كل المواقع تستخدم https.', 'warn']);
+  if (u.port && u.port !== '80' && u.port !== '443') flags.push(['منفذ غير معتاد', 'المنفذ ' + u.port + ' مش معتاد للمواقع.', 'warn']);
+  if (raw.length > 120) flags.push(['رابط طويل جدًا', 'الطول ' + raw.length + ' حرف — الطول الزائد بيستخدم لإخفاء الجزء المهم.', 'warn']);
+  if (u.username || u.password) flags.push(['اسم مستخدم/كلمة سر داخل الرابط', 'بيانات دخول مكتوبة داخل الرابط — علامة خطر واضحة.', 'bad']);
+  const kw = ['login','verify','secure','update','account','signin','confirm','wallet','password','banking'];
+  const path = (u.pathname + u.search).toLowerCase();
+  const kws = kw.filter(k => path.includes(k));
+  if (kws.length >= 2) flags.push(['كلمات طلب بيانات في المسار', 'المسار فيه: ' + kws.join(', ') + ' — بيوحي بصفحة دخول.', 'warn']);
+
+  const bad = flags.filter(f => f[2] === 'bad').length;
+  const warn = flags.filter(f => f[2] === 'warn').length;
+  const verdict = bad ? ['خطير — متفتحوش', 'bad'] : warn ? ['مشبوه — راجع قبل ما تفتح', 'warn'] : ['مفيش علامات معروفة', 'ok'];
+  $('verdict').innerHTML = row('الحكم', verdict[0], verdict[1]) +
+    row('علامات خطيرة', String(bad), bad ? 'bad' : 'ok') +
+    row('علامات تحتاج مراجعة', String(warn), warn ? 'warn' : 'ok');
+
+  $('flags').innerHTML = flags.length ? flags.map(f =>
+    '<div class="chk"><div class="chk-head"><span class="chk-name">' + esc(f[0]) + '</span><span class="st ' + f[2] + '">' + (f[2] === 'bad' ? 'خطير' : 'مراجعة') + '</span></div><p class="exp">' + esc(f[1]) + '</p></div>'
+  ).join('') : '<div class="chk"><p class="exp" style="margin:0">مفيش علامات من القايمة. ده مش ضمان إن الرابط آمن — دي علامات شائعة بس.</p></div>';
+
+  $('parts').innerHTML = row('البروتوكول', u.protocol.replace(':', ''), '') + row('الهوست', host, '') +
+    row('النطاق الأساسي', labels.slice(-2).join('.'), '') + row('المسار', u.pathname || '/', '') +
+    (u.search ? row('الاستعلام', u.search, '') : '');
+  $('out').hidden = false;
+};
+
+</script>
+</body>
+</html>

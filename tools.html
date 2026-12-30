@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليل الأدوات — Mr Network Cybersecurity</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity/">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity/">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Mr Network Cybersecurity — أدوات أمن سيبراني مفتوحة بواجهة عربية">
+<meta property="og:description" content="دليل الأدوات: معمل 19 أداة في المتصفح + 67 أداة OSINT مفتوحة المصدر موزّعة على 8 أنظمة تشغيل.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mr Network Cybersecurity">
+<meta name="twitter:description" content="أدوات أمن سيبراني مفتوحة المصدر بواجهة عربية، تشتغل محليًا.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/cyber.css">
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+
+<header class="nav">
+  <a class="logo" href="index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div>
+      <div class="logo-text">MR NETWORK</div>
+      <div class="logo-sub">CYBERSECURITY</div>
+    </div>
+  </a>
+  <nav>
+    <ul>
+      <li><a href="index.html#tools">الأدوات</a></li>
+      <li><a href="index.html#licenses">التراخيص</a></li>
+      <li><a href="index.html#limits">الحدود</a></li>
+      <li><a href="index.html#interactive">أدوات تفاعلية</a></li>
+    </ul>
+  </nav>
+  <a class="nav-cta" href="index.html">الرئيسية</a>
+</header>
+
+<section style="padding-top:40px">
+  <div class="doc">
+    <div class="section-tag">دليل</div>
+    <h1 class="section-title" style="margin-bottom:14px">دليل <span class="c">الأدوات</span> والتشغيل</h1>
+    <p class="section-desc" style="margin:0 0 10px">
+      الواجهة بتشتغل على جهازك لأنها بتشغّل الأدوات كعمليات محلية (subprocess).
+      عشان كده هي مش هتشتغل من صفحة GitHub Pages — الصفحة دي شرح كامل، والواجهة نفسها بتفتح عندك.
+    </p>
+
+    <h2>٠) الفئات التلاتة</h2>
+    <ul>
+      <li><b>أدوات Mr Network:</b> 5 أدوات مكتوبة بكود المشروع (DNS، شهادة TLS، هيدرات الأمان، Whois، RDAP) — ملك كاملة، ومتجرَّبة كلها.</li>
+      <li><b>أدوات بترخيصها:</b> 7 أدوات خارجية بترخيصها ونسبها (Sherlock، Maigret، Holehe، user-scanner، WhatsMyName، PhoneInfoga، OTInstaller) — كودهم مش في المستودع.</li>
+      <li><b>الفحص الهجومي المرخّص:</b> Nmap، Nikto، sqlmap، Hydra — كلها «لسه بيتحقق» لحد ما تتجرب، وكل استخدام لازم يكون بإذن كتابي من صاحب الهدف.</li>
+    </ul>
+    <p>أدوات إغراق الخدمة وإغراق الرسائل والمكالمات وتوليد البرمجيات الضارة مستبعدة من المشروع بالكامل.</p>
+
+    <h2>٠٫٥) أوامر أدوات Mr Network</h2>
+<pre>python3 run.py scan --tool mn_dns     --value example.com
+python3 run.py scan --tool mn_tls     --value example.com
+python3 run.py scan --tool mn_headers --value example.com
+python3 run.py scan --tool mn_whois   --value example.com
+python3 run.py scan --tool mn_rdap    --value example.com</pre>
+
+    <h2>الأدوات التفاعلية (بتشتغل في المتصفح)</h2>
+    <p>تلات أدوات ستاتيك من غير سيرفر — مفيش أي بيانات بتتبعت لأي مكان:</p>
+    <ul>
+      <li><a href="self-assessment.html">تقييم جاهزية شركتك</a> — 20 سؤال في 5 محاور، درجة من 100 وتقرير PDF.</li>
+      <li><a href="domain-check.html">افحص دومينك دلوقتي</a> — A وMX وSPF وDMARC وDKIM وCAA عبر DNS-over-HTTPS.</li>
+      <li><a href="policy.html">مولّد سياسة أمن المعلومات</a> — سياسة عربية كاملة قابلة للتعديل وPDF.</li>
+    </ul>
+    <img class="shot" src="assets/tool-assessment.png" alt="تقييم جاهزية الشركة: 20 سؤال ودرجة من 100 وتقرير PDF">
+    <img class="shot" src="assets/tool-domain.png" alt="فحص دومين حقيقي عبر DNS-over-HTTPS بدرجة من 100">
+    <img class="shot" src="assets/tool-policy.png" alt="مولّد سياسة أمن المعلومات بالعربي">
+
+    <h2>١) المتطلبات</h2>
+    <ul>
+      <li>بايثون 3.9 أو أحدث (<code>python3 --version</code>).</li>
+      <li>إنترنت عادي — الأدوات بتفتح صفحات عامة.</li>
+      <li>مفيش مفتاح API، مفيش حساب، مفيش اشتراك مدفوع.</li>
+    </ul>
+
+    <h2>٢) التثبيت</h2>
+    <p>الوحدة موجودة في المستودع تحت <code>tools/mrnetwork-osint/</code>. انسخ المجلد لمشروعك، وبعدين ثبّت الأدوات:</p>
+<pre>pip install sherlock-project
+pip install maigret
+pip install holehe
+pip install user-scanner</pre>
+    <p><b>PhoneInfoga</b> (باينري، GPL-3.0): نزّله من صفحة الإصدارات الرسمية وحطه في PATH:</p>
+<pre>https://github.com/sundowndev/phoneinfoga/releases</pre>
+    <p><b>OTInstaller</b> (Apache-2.0، اختياري): باينري من صفحة إصدارات المشروع.</p>
+    <p><b>WhatsMyName</b>: ملف البيانات مرفق جاهز في <code>data/wmn-data.json</code> — مش محتاج تثبيت.</p>
+
+    <h2>٣) التشغيل</h2>
+<pre>cd tools/mrnetwork-osint
+python3 run.py</pre>
+    <p>هتفتح الواجهة على <code>http://127.0.0.1:8765</code> لوحدها. اختار الأداة، اكتب القيمة، وشوف النتيجة لايف.</p>
+    <p>أوامر إضافية:</p>
+<pre>python3 run.py doctor                                  # حالة كل أداة
+python3 run.py scan --tool sherlock --value johndoe
+python3 run.py scan --tool whatsmyusername --value johndoe --max-sites 20
+python3 run.py scan --tool holehe --value you@example.com --accept-risk</pre>
+
+    <h2>٤) شكل الواجهة</h2>
+    <img class="shot" src="assets/shot-home.png" alt="الصفحة الرئيسية للواجهة المحلية بالتصميم الجديد: أدوات Mr Network وأدوات بترخيصها">
+    <img class="shot" src="assets/shot-results.png" alt="نتيجة فحص DNS حقيقي على example.com من الواجهة المحلية">
+    <img class="shot" src="assets/shot-holehe.png" alt="تحذير Holehe والتأكيد الإجباري قبل تشغيله في الواجهة">
+    <p style="font-size:.82rem;color:rgba(200,223,240,.5)">لقطات من الواجهة المحلية بنفس تصميم الموقع، أثناء اختبار حقيقي.</p>
+
+    <h2>٥) حدود كل أداة</h2>
+    <div style="overflow-x:auto">
+      <table class="lic">
+        <thead><tr><th>الأداة</th><th>المدخل</th><th>بتعمل إيه</th><th>حدودها</th></tr></thead>
+        <tbody>
+          <tr><td>Sherlock</td><td>اسم مستخدم</td><td>بحث في مئات المواقع</td><td>«موجود» مش تأكيد ملكية؛ بعض المواقع بترجع إيجابيات كاذبة أو بتحجب.</td></tr>
+          <tr><td>Maigret</td><td>اسم مستخدم</td><td>أوسع مع تصنيفات</td><td>أبطأ وأثقل في الطلبات، والنتايج محتاجة مراجعة.</td></tr>
+          <tr><td>Holehe</td><td>إيميل</td><td>المواقع المسجّل بيها</td><td>ممكن يوصّل رسالة إعادة تعيين لصاحب الإيميل؛ مش بيغيّر كلمة السر.</td></tr>
+          <tr><td>user-scanner</td><td>اسم/إيميل</td><td>موديول لكل موقع</td><td>بيبلّغ عن أعداد كبيرة، وفيها إيجابيات كاذبة كتير.</td></tr>
+          <tr><td>WhatsMyName</td><td>اسم مستخدم</td><td>فحص بقايمة البيانات</td><td>كل موقع ليه طريقة رد مختلفة؛ الحد الأقصى من الإعدادات.</td></tr>
+          <tr><td>PhoneInfoga</td><td>رقم</td><td>تحليل الرقم + روابط بحث</td><td>مش تتبع موقع ومش بيانات شخصية؛ التحليل محلي.</td></tr>
+          <tr><td>OTInstaller</td><td>—</td><td>عرض حالة 66 أداة</td><td>مش بيثبت حاجة من غير أمر منك؛ بيبعت تقرير استخدام مجهول بيتقفل بـ <code>ot telemetry off</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>٦) التصدير</h2>
+    <p>كل فحص بيتصدّر JSON وCSV من نفس الصفحة. الـ CSV فيه BOM عشان الإكسل يقرا العربي صح.</p>
+
+    <h2>٧) الإعدادات</h2>
+    <p>كل حاجة في <code>config.json</code>: عدد الفحوصات المتزامنة (افتراضي 1)، أقصى عدد مواقع، التأخير بين الطلبات (800 مللي ثانية)، مهلة الطلب، والـ user-agent. تقدر تعمل <code>config.local.json</code> بإعداداتك من غير ما تلمس الأصل.</p>
+
+    <div class="warnbox">
+      <b>الاستخدام المسؤول:</b> الأدوات دي للفحص على بياناتك أو بموافقة صريحة من صاحبها.
+      الفحص الكثيف على مواقع مش بتاعتك ممكن يخالف شروط استخدامها، والغلاف بيحدد التأخير والحد الأقصى للمواقع عشان يقلل ده.
+    </div>
+
+    <p style="margin-top:30px"><a class="btn-outline" href="index.html">رجوع للرئيسية</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="lab.html">المعمل</a>
+    <a href="os.html">أنظمة التشغيل</a>
+    <a href="tools/index.html">كل الأدوات</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+    <a href="https://github.com/Prince8013" target="_blank" rel="noreferrer">GitHub</a>
+  </div>
+  <div class="footer-copy">© 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013</div>
+</footer>
+<script src="assets/cyber.js"></script>
+</body>
+</html>

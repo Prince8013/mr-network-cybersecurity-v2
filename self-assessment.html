@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تقييم جاهزية شركتك أمنيًا — Mr Network Cybersecurity</title>
+<meta name="description" content="تقييم مجاني من 20 سؤال في 5 محاور أمنية، بدرجة من 100 وتوصيات عملية وتقرير PDF — كله في متصفحك من غير أي سيرفر.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity/self-assessment.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity/self-assessment.html">
+<meta property="og:title" content="تقييم جاهزية شركتك أمنيًا — Mr Network">
+<meta property="og:description" content="20 سؤال، 5 محاور، درجة من 100 وتقرير PDF — كل حاجة في متصفحك.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/cyber.css">
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+
+<header class="nav">
+  <a class="logo" href="index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html#own">أدواتنا</a></li>
+    <li><a href="index.html#tools">بترخيصها</a></li>
+    <li><a href="index.html#offensive">الفحص الهجومي</a></li>
+    <li><a href="tools.html">الدليل</a></li>
+    <li><a href="index.html#contact">تواصل</a></li>
+    <li><a href="os.html">أنظمة التشغيل</a></li>
+    <li><a href="lab.html">المعمل</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="domain-check.html">افحص دومينك</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">أداة تفاعلية · مجانية · محلية بالكامل</div>
+    <h1>تقييم <span style="color:var(--cyan)">جاهزية شركتك</span> أمنيًا</h1>
+    <p>20 سؤال في 5 محاور، تطلعلك درجة من 100 وأهم نقاط الضعف وتوصيات عملية وتقرير PDF. كل حاجة بتتحسب في متصفحك — مفيش أي بيانات بتتبعت لأي سيرفر.</p>
+  </div>
+
+  <div id="quiz"></div>
+
+  <div class="btn-row no-print">
+    <button class="big" id="calc">احسب النتيجة</button>
+    <button class="ghost" id="reset">إعادة التقييم</button>
+    <span id="hint" class="hint"></span>
+  </div>
+
+  <div id="out" hidden>
+    <div class="result no-print">
+      <div class="score-wrap">
+        <div class="score-ring" id="ring"><div class="score-in"><b id="score">0</b><span>من 100</span></div></div>
+        <div class="score-meta">
+          <h3 id="band"></h3>
+          <p id="bandDesc"></p>
+        </div>
+      </div>
+      <div id="axes"></div>
+      <h3 style="color:var(--cyan);margin:22px 0 10px;font-size:1rem">أهم ٣ نقاط ضعف</h3>
+      <div id="weak"></div>
+      <h3 style="color:var(--cyan);margin:22px 0 10px;font-size:1rem">التوصيات</h3>
+      <div id="recs"></div>
+      <div class="btn-row">
+        <button class="big" id="pdf">تنزيل التقرير PDF</button>
+        <span class="hint">هيفتح مربع الطباعة — اختار «حفظ كـ PDF».</span>
+      </div>
+    </div>
+
+    <div class="report" id="report">
+      <div class="rep-head">
+        <div>
+          <div class="rep-brand">MR NETWORK · CYBERSECURITY</div>
+          <div class="rep-sub">تقرير تقييم الجاهزية الأمنية</div>
+        </div>
+        <div style="text-align:left">
+          <div class="rep-sub" id="repDate"></div>
+          <div class="rep-sub">github.com/Prince8013</div>
+        </div>
+      </div>
+      <h2>نتيجة التقييم: <span class="rep-score" id="repScore">0</span> / 100</h2>
+      <p><b id="repBand"></b> — <span id="repBandDesc"></span></p>
+      <h3>تفصيل المحاور</h3>
+      <div id="repAxes"></div>
+      <h3>أهم نقاط الضعف</h3>
+      <ol id="repWeak"></ol>
+      <h3>التوصيات</h3>
+      <div id="repRecs"></div>
+      <div class="rep-foot">
+        إعداد: المهندس أحمد حمدي (Ahmed8013) — Mr Network · واتساب: 01008013940 / 01274011228 ·
+        البريد: Ahmed.Hamdi01008013@gmail.com · github.com/Prince8013<br>
+        هذا التقرير أداة توجيه أولية مبنية على إجاباتك، وليس بديلًا عن اختبار اختراق أو تدقيق أمني معتمد.
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="lab.html">المعمل</a>
+    <a href="os.html">أنظمة التشغيل</a>
+    <a href="tools/index.html">كل الأدوات</a>
+    <a href="index.html">الرئيسية</a>
+    <a href="domain-check.html">فحص دومين</a>
+    <a href="policy.html">مولّد سياسة</a>
+    <a href="tools.html">الدليل</a>
+  </div>
+  <div class="footer-copy">© 2026 Mr Network — المهندس أحمد حمدي · Ahmed8013</div>
+</footer>
+
+<script>
+const AXES = [
+  { key: 'protect', name: 'الحماية', sub: 'الجدار الناري، التحديثات، تشفير البيانات' },
+  { key: 'identity', name: 'الهوية والصلاحيات', sub: 'التحقق المتعدد، أقل صلاحية، مراجعة الحسابات' },
+  { key: 'backup', name: 'النسخ الاحتياطي', sub: 'التكرار، النسخة خارج الموقع، اختبار الاستعادة' },
+  { key: 'awareness', name: 'الوعي والتدريب', sub: 'التصيّد، سياسة مكتوبة، ثقافة الإبلاغ' },
+  { key: 'incident', name: 'الاستجابة للحوادث', sub: 'خطة مكتوبة، مراقبة، مراجعة بعد الحادث' }
+];
+
+const QS = [
+  { a:'protect', q:'جدار الحماية (Firewall) على الشبكة والدخول من الإنترنت', o:[['مفيش جدار ناري أو الإعدادات الافتراضية',0],['جدار ناري أساسي على جهاز أو راوتر',1],['جدار ناري مُدار مع قواعد مكتوبة',2],['جدار ناري + مراجعة دورية للقواعد وسجلات',3]], r:'ركّب جدار ناري مُدار، واكتب قواعد واضحة، وراجعها كل 3 شهور.' },
+  { a:'protect', q:'تحديثات الأنظمة والبرامج (Patching)', o:[['بنحدّث لما يحصل مشكلة بس',0],['تحديثات يدوية غير منتظمة',1],['تحديث شهري منظم',2],['تحديث آلي مع متابعة للثغرات الحرجة خلال أيام',3]], r:'اعمل جدول تحديث شهري ثابت، وحدّد مهلة قصوى للثغرات الحرجة (مثلًا 72 ساعة).' },
+  { a:'protect', q:'تشفير البيانات الحساسة (قرص/قاعدة بيانات/نسخ)', o:[['مفيش تشفير',0],['تشفير الأجهزة المحمولة بس',1],['تشفير الأقراص وقواعد البيانات',2],['تشفير شامل وإدارة مفاتيح منظمة',3]], r:'ابدأ بتشفير الأقراص وقواعد البيانات، وسجّل مكان المفاتيح ومين يملكها.' },
+  { a:'protect', q:'فصل الشبكة (الشبكة الإدارية منفصلة عن شبكة الزوار والأجهزة)', o:[['كل حاجة على شبكة واحدة',0],['واي فاي للزوار منفصل بس',1],['فصل جزئي بين الأقسام',2],['فصل كامل مع سياسات بين الشبكات',3]], r:'افصل شبكة الزوار والأجهزة الإدارية عن شبكة العمل، وحدّد مين يقدر يعدّي بينهم.' },
+  { a:'identity', q:'التحقق متعدد العوامل (MFA) على الحسابات المهمة', o:[['مفيش MFA',0],['على الإيميل بس',1],['على أغلب الأنظمة الحساسة',2],['إجباري على كل الحسابات بلا استثناء',3]], r:'خلّي MFA إجباري على الإيميل وأي نظام إداري أو مالي — ده أرخص تحسين أمني.' },
+  { a:'identity', q:'مبدأ أقل صلاحية (كل موظف بياخد اللي محتاجه بس)', o:[['الكل أدمن',0],['صلاحيات واسعة بالعادة',1],['صلاحيات حسب الدور',2],['أدوار محددة + مراجعة دورية للصلاحيات',3]], r:'اعمل مصفوفة أدوار، وشيل صلاحيات الأدمن عن الحسابات اليومية.' },
+  { a:'identity', q:'كلمات السر وسياسة الدخول', o:[['كلمات بسيطة ومتكررة',0],['سياسة طول بس',1],['سياسة + مدير كلمات سر',2],['مدير كلمات سر + منع التكرار + كشف التسريبات',3]], r:'استخدم مدير كلمات سر للفريق، وامنع إعادة استخدام كلمات السر المسربة.' },
+  { a:'identity', q:'إلغاء الوصول عند خروج الموظف أو تغيير دوره', o:[['بيحصل متأخر أو ناسي',0],['بيحصل لما حد يفتكر',1],['إجراء مكتوب بيتنفذ',2],['قائمة تحقق إجبارية خلال 24 ساعة + مراجعة ربع سنوية',3]], r:'اعمل قائمة تحقق للخروج (Offboarding) وتنفيذها خلال 24 ساعة، وراجع الحسابات كل 3 شهور.' },
+  { a:'backup', q:'انتظام النسخ الاحتياطي', o:[['مفيش نسخ',0],['نسخ يدوي أحيانًا',1],['نسخ يومي آلي',2],['نسخ آلي + سجلات نجاح + تنبيه عند الفشل',3]], r:'خلّي النسخ آلي يومي، وخلّي فيه تنبيه لو النسخة فشلت.' },
+  { a:'backup', q:'نسخة خارج الموقع أو معزولة (Offline/Immutable)', o:[['النسخة على نفس الجهاز',0],['نسخة على سيرفر تاني في نفس المكان',1],['نسخة خارج الموقع',2],['نسخة معزولة غير قابلة للتعديل (3-2-1)',3]], r:'طبّق قاعدة 3-2-1: ٣ نسخ، على وسيطين، واحدة خارج الموقع ومعزولة عن الفدية.' },
+  { a:'backup', q:'اختبار الاستعادة من النسخة', o:[['عمرنا جربنا نسترجع',0],['جربنا مرة من زمان',1],['اختبار استعادة سنوي',2],['اختبار استعادة دوري موثق',3]], r:'جرّب استعادة حقيقية كل 3 شهور وسجّل الوقت اللي أخدته.' },
+  { a:'backup', q:'حماية النسخ من الفدية (Ransomware)', o:[['النسخ متاحة على الشبكة لكل الناس',0],['حماية بكلمة سر بس',1],['صلاحيات محدودة على النسخ',2],['نسخ معزولة + حساب منفصل + مراقبة',3]], r:'اعزل النسخ بحساب منفصل، وتأكد إن حساب الأدمن اليومي مش قادر يمسحها.' },
+  { a:'awareness', q:'تدريب الفريق على التصيّد (Phishing)', o:[['مفيش تدريب',0],['مرة عند التعيين بس',1],['تدريب سنوي',2],['تدريب دوري + محاكاة تصيّد',3]], r:'اعمل تدريب قصير كل 6 شهور مع محاكاة تصيّد وقياس نسبة الوقوع.' },
+  { a:'awareness', q:'سياسة أمن معلومات مكتوبة ومعتمدة', o:[['مفيش سياسة',0],['مسودة غير معتمدة',1],['سياسة معتمدة وموزعة',2],['سياسة معتمدة + توقيع إقرار + مراجعة سنوية',3]], r:'اكتب سياسة أمن معلومات، خد عليها موافقة الإدارة، ووزّعها بتوقيع إقرار.' },
+  { a:'awareness', q:'سهولة الإبلاغ عن رسالة أو حادث مشتبه فيه', o:[['مفيش قناة إبلاغ',0],['تقول للمدير شخصيًا',1],['إيميل أو قناة معروفة',2],['قناة سريعة معروفة + رد بدون لوم',3]], r:'اعمل قناة إبلاغ واحدة معروفة، وأكد للفريق إن الإبلاغ مش هيعاقب حد.' },
+  { a:'awareness', q:'توعية الموظفين الجدد قبل ما يستلموا صلاحيات', o:[['بيبدأ يشتغل على طول',0],['شرح شفهي',1],['جلسة توعية أول أسبوع',2],['توعية إجبارية قبل الصلاحيات + توقيع',3]], r:'خلّي التوعية خطوة إجبارية قبل تسليم أي صلاحية للموظف الجديد.' },
+  { a:'incident', q:'خطة استجابة للحوادث مكتوبة', o:[['مفيش خطة',0],['أفكار في دماغ المدير',1],['خطة مكتوبة',2],['خطة مكتوبة + أدوار + اختبار بسيط',3]], r:'اكتب خطة من صفحتين: مين يعمل إيه في أول ساعة، ومين يتصل بمين.' },
+  { a:'incident', q:'متابعة السجلات والتنبيهات (Monitoring)', o:[['مفيش سجلات',0],['سجلات موجودة ومحدش بيقراها',1],['مراجعة أسبوعية',2],['تنبيهات فورية لحاجات محددة',3]], r:'ابدأ بتنبيهات على ٥ حاجات مهمة (دخول فاشل متكرر، حساب أدمن جديد، نسخة فشلت…) بدل ما تقرا كل حاجة.' },
+  { a:'incident', q:'نسخة من بيانات التواصل وخطة الطوارئ متاحة بدون الشبكة', o:[['كل حاجة على السيرفر',0],['أرقام على الموبايلات بس',1],['نسخة ورقية أو خارجية',2],['نسخة معزولة + محدّثة دوريًا',3]], r:'اطبع نسخة من جهات الاتصال وخطة الطوارئ، وخليها برة الشبكة.' },
+  { a:'incident', q:'مراجعة ما بعد الحادث (Post-incident review)', o:[['بنكمل وخلاص',0],['نتكلم شفهيًا',1],['تقرير مختصر',2],['تقرير + إجراءات تصحيحية بمتابعة',3]], r:'بعد أي حادث، اكتب صفحة: إيه اللي حصل، السبب، وإيه اللي اتغيّر عشان ما يتكررش.' }
+];
+
+const MAX = QS.length * 3;
+const quiz = document.getElementById('quiz');
+const answers = new Array(QS.length).fill(null);
+
+AXES.forEach((ax, ai) => {
+  const idx = QS.map((q, i) => q.a === ax.key ? i : -1).filter(i => i >= 0);
+  const wrap = document.createElement('section');
+  wrap.className = 'axis reveal';
+  wrap.innerHTML = '<h3><span>' + ax.name + '</span><span class="pill">' + idx.length + ' أسئلة</span></h3><div class="axis-sub">' + ax.sub + '</div>';
+  idx.forEach((qi, n) => {
+    const q = QS[qi];
+    const box = document.createElement('div');
+    box.className = 'q';
+    box.innerHTML = '<div class="q-title">' + (n + 1) + ') ' + q.q + '</div><div class="q-opts"></div>';
+    const opts = box.querySelector('.q-opts');
+    q.o.forEach(([label, w], oi) => {
+      const lab = document.createElement('label');
+      lab.className = 'q-opt';
+      lab.innerHTML = '<input type="radio" name="q' + qi + '" value="' + w + '"><span>' + label + '</span>';
+      lab.querySelector('input').addEventListener('change', () => {
+        answers[qi] = w;
+        opts.querySelectorAll('.q-opt').forEach(l => l.classList.remove('sel'));
+        lab.classList.add('sel');
+        updateHint();
+      });
+      opts.appendChild(lab);
+    });
+    wrap.appendChild(box);
+  });
+  quiz.appendChild(wrap);
+});
+
+function answered() { return answers.filter(a => a !== null).length; }
+function updateHint() { document.getElementById('hint').textContent = 'جاوبت على ' + answered() + ' من ' + QS.length; }
+updateHint();
+
+document.getElementById('reset').onclick = () => location.reload();
+
+document.getElementById('calc').onclick = () => {
+  if (answered() < QS.length) {
+    document.getElementById('hint').textContent = 'لسه فاضل ' + (QS.length - answered()) + ' سؤال. كمّل عشان النتيجة تبقى دقيقة.';
+    return;
+  }
+  const total = answers.reduce((s, v) => s + v, 0);
+  const score = Math.round(total / MAX * 100);
+  const band = score >= 80 ? ['قوية', 'أساسيات الأمان موجودة. التركيز الجاي على الاختبار الدوري والمراقبة.', '#00ff88']
+    : score >= 60 ? ['جيدة', 'فيه أساس كويس، بس فيه فجوات واضحة محتاجة تتقفل قبل أي حادث.', '#00e5ff']
+    : score >= 40 ? ['متوسطة', 'فيه مخاطر حقيقية. ابدأ بأهم ٣ نقاط ضعف تحت، دول أسرع تحسين ممكن.', '#ffcf6b']
+    : ['ضعيفة', 'الوضع محتاج تدخل سريع. ابدأ بالنسخ الاحتياطي وMFA، دول أهم اتنين.', '#ff3c5a'];
+
+  document.getElementById('score').textContent = score;
+  const ring = document.getElementById('ring');
+  ring.style.setProperty('--pct', score);
+  ring.style.setProperty('--ring-color', band[2]);
+  document.getElementById('band').textContent = 'الجاهزية: ' + band[0];
+  document.getElementById('bandDesc').textContent = band[1];
+
+  const axisScores = AXES.map(ax => {
+    const idx = QS.map((q, i) => q.a === ax.key ? i : -1).filter(i => i >= 0);
+    const got = idx.reduce((s, i) => s + answers[i], 0);
+    return { name: ax.name, got, max: idx.length * 3, pct: Math.round(got / (idx.length * 3) * 100) };
+  });
+  const axesBox = document.getElementById('axes');
+  axesBox.innerHTML = '';
+  axisScores.forEach(a => {
+    const d = document.createElement('div');
+    d.className = 'chk';
+    const cls = a.pct >= 70 ? 'ok' : a.pct >= 40 ? 'warn' : 'bad';
+    d.innerHTML = '<div class="chk-head"><span class="chk-name">' + a.name + '</span><span class="st ' + cls + '">' + a.pct + '%</span></div>' +
+                  '<div class="bar"><i style="width:' + a.pct + '%"></i></div>';
+    axesBox.appendChild(d);
+  });
+
+  const ranked = QS.map((q, i) => ({ q, i, w: answers[i] })).sort((x, y) => x.w - y.w).slice(0, 3);
+  const weak = document.getElementById('weak');
+  weak.innerHTML = '';
+  ranked.forEach(({ q, w }) => {
+    const d = document.createElement('div');
+    d.className = 'chk';
+    d.innerHTML = '<div class="chk-head"><span class="chk-name">' + q.q + '</span><span class="st bad">' + (w === 0 ? 'غير موجود' : 'ضعيف') + '</span></div>';
+    weak.appendChild(d);
+  });
+
+  const seen = new Set();
+  const recs = document.getElementById('recs');
+  recs.innerHTML = '';
+  QS.map((q, i) => ({ q, w: answers[i] })).filter(x => x.w <= 1).sort((a, b) => a.w - b.w).forEach(({ q }) => {
+    if (seen.has(q.r)) return;
+    seen.add(q.r);
+    const d = document.createElement('div');
+    d.className = 'chk';
+    d.innerHTML = '<p class="exp" style="margin:0"><b style="color:var(--cyan)">' + AXES.find(a => a.key === q.a).name + ':</b> ' + q.r + '</p>';
+    recs.appendChild(d);
+  });
+  if (!seen.size) {
+    recs.innerHTML = '<div class="chk"><p class="exp" style="margin:0">مفيش توصيات حرجة — كل الإجابات في المستوى المتوسط أو أعلى. راجع النتيجة كل 6 شهور.</p></div>';
+  }
+
+  document.getElementById('out').hidden = false;
+  document.getElementById('out').scrollIntoView({ behavior: 'smooth' });
+
+  // نسخة التقرير للطباعة
+  const now = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+  document.getElementById('repDate').textContent = now;
+  document.getElementById('repScore').textContent = score;
+  document.getElementById('repBand').textContent = 'الجاهزية: ' + band[0];
+  document.getElementById('repBandDesc').textContent = band[1];
+  document.getElementById('repAxes').innerHTML = '<ul>' + axisScores.map(a => '<li><b>' + a.name + ':</b> ' + a.pct + '% (' + a.got + ' من ' + a.max + ')</li>').join('') + '</ul>';
+  document.getElementById('repWeak').innerHTML = ranked.map(({ q, w }) => '<li>' + q.q + ' — ' + (w === 0 ? 'غير موجود' : 'ضعيف') + '</li>').join('');
+  document.getElementById('repRecs').innerHTML = '<ul>' + [...seen].map(r => '<li>' + r + '</li>').join('') + '</ul>';
+};
+
+document.getElementById('pdf').onclick = () => {
+  document.getElementById('out').scrollIntoView({ behavior: 'instant' });
+  window.print();
+};
+</script>
+</body>
+</html>

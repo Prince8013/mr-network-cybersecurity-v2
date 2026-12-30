@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة الشبكات الفرعية CIDR — Mr Network Cybersecurity</title>
+<meta name="description" content="حساب شبكة IPv4 من CIDR: النطاق والبث والقناع وعدد الهوستات.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity/tools/cidr-calculator.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity/tools/cidr-calculator.html">
+<meta property="og:title" content="حاسبة الشبكات الفرعية CIDR — Mr Network">
+<meta property="og:description" content="حساب شبكة IPv4 من CIDR: النطاق والبث والقناع وعدد الهوستات.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/cyber.css">
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">كل الأدوات</a></li>
+    <li><a href="../index.html#own">أدواتنا</a></li>
+    <li><a href="../tools.html">الدليل</a></li>
+    <li><a href="../index.html#contact">تواصل</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">الشبكات · يعمل في المتصفح بالكامل</div>
+    <h1>حاسبة الشبكات الفرعية CIDR</h1>
+    <p>حساب شبكة IPv4 من صيغة CIDR: عدد العناوين والهوستات المتاحة، النطاق، عنوان الشبكة والبث، والقناع بصيغتين.</p>
+  </div>
+
+<div class="form-grid">
+  <div><label class="fl" for="cidr">الشبكة بصيغة CIDR</label>
+    <input type="text" class="f" id="cidr" value="192.168.1.0/24" style="direction:ltr;text-align:left" spellcheck="false"></div>
+</div>
+<div class="btn-row"><button class="big" id="run">احسب</button><button class="ghost" id="sub">قسّم لشبكتين</button></div>
+<div id="out" hidden style="margin-top:18px"><div id="res"></div><div id="table"></div></div>
+
+</main>
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="../index.html">الرئيسية</a>
+    <a href="index.html">كل الأدوات</a>
+    <a href="../self-assessment.html">تقييم الجاهزية</a>
+    <a href="../tools.html">الدليل</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    واتساب: <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">01008013940</a> ·
+    بريد: <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+</footer>
+<script src="../assets/cyber.js"></script>
+<script>
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyOut(t, btn){ navigator.clipboard.writeText(t).then(()=>{ if(btn){const o=btn.textContent; btn.textContent='اتنسخ ✓'; setTimeout(()=>btn.textContent=o,1200);} }); }
+function download(name, text, mime){
+  const b = new Blob([text], {type: mime || 'text/plain;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
+}
+function row(label, value, cls){
+  return '<div class="chk"><div class="chk-head"><span class="chk-name">'+label+'</span>'+(cls?'<span class="st '+cls+'">'+esc(value)+'</span>':'')+'</div>'+
+    (cls?'':'<div class="chk-val">'+esc(value)+'</div>')+'</div>';
+}
+
+const ipToInt = (ip) => ip.split('.').reduce((a, o) => (a << 8) + (+o), 0) >>> 0;
+const intToIp = (n) => [24, 16, 8, 0].map(s => (n >>> s) & 255).join('.');
+function parse(s) {
+  const m = s.trim().match(/^(\d{1,3}(?:\.\d{1,3}){3})\/(\d{1,2})$/);
+  if (!m) throw new Error('الصيغة لازم تكون مثل 192.168.1.0/24');
+  const octs = m[1].split('.').map(Number);
+  if (octs.some(o => o > 255)) throw new Error('كل جزء من الـ IP لازم يكون بين 0 و255');
+  const p = +m[2];
+  if (p > 32) throw new Error('طول القناع لازم يكون بين 0 و32');
+  const ip = ipToInt(m[1]);
+  const mask = p === 0 ? 0 : (0xFFFFFFFF << (32 - p)) >>> 0;
+  const net = (ip & mask) >>> 0;
+  const bcast = (net | (~mask >>> 0)) >>> 0;
+  return { ip, p, mask, net, bcast, size: Math.pow(2, 32 - p) };
+}
+function block(n) {
+  const { p, mask, net, bcast, size } = n;
+  const usable = p >= 31 ? size : size - 2;
+  const cls = p >= 24 ? 'ok' : p >= 16 ? 'warn' : 'bad';
+  return row('الشبكة (Network)', intToIp(net) + '/' + p, '') +
+    row('القناع (Mask)', intToIp(mask), '') +
+    row('عدد العناوين الكلي', size.toLocaleString('en-US'), '') +
+    row('الهوستات المتاحة', usable.toLocaleString('en-US'), p <= 22 ? 'warn' : 'ok') +
+    row('أول عنوان (First)', intToIp(p >= 31 ? net : net + 1), '') +
+    row('آخر عنوان (Last)', intToIp(p >= 31 ? bcast : bcast - 1), '') +
+    row('البث (Broadcast)', p >= 31 ? 'لا ينطبق' : intToIp(bcast), '') +
+    row('النطاق الكامل', intToIp(net) + ' — ' + intToIp(bcast), '') +
+    (p <= 22 ? '<p class="hint" style="color:#ffcf6b">شبكة كبيرة (' + p + '/' + ') — الأفضل تقسيمها لشبكات أصغر لتقليل مساحة الهجوم.</p>' : '');
+}
+$('run').onclick = () => {
+  try {
+    const n = parse($('cidr').value);
+    $('res').innerHTML = block(n);
+    $('table').innerHTML = '';
+    $('out').hidden = false;
+  } catch (e) { $('res').innerHTML = row('خطأ', e.message, 'bad'); $('table').innerHTML = ''; $('out').hidden = false; }
+};
+$('sub').onclick = () => {
+  try {
+    const n = parse($('cidr').value);
+    if (n.p >= 32) throw new Error('مش ممكن تقسيم /32');
+    const half = Math.pow(2, 31 - n.p);
+    const a = parse(intToIp(n.net) + '/' + (n.p + 1));
+    const b = parse(intToIp(n.net + half) + '/' + (n.p + 1));
+    $('res').innerHTML = block(n);
+    $('table').innerHTML = '<h3 style="color:var(--cyan);margin:16px 0 8px;font-size:.95rem">الشبكتين الناتجة</h3>' +
+      '<div class="chk"><div class="chk-name">' + intToIp(a.net) + '/' + a.p + ' — ' + (a.size - 2) + ' هوست</div></div>' +
+      '<div class="chk"><div class="chk-name">' + intToIp(b.net) + '/' + b.p + ' — ' + (b.size - 2) + ' هوست</div></div>';
+    $('out').hidden = false;
+  } catch (e) { $('res').innerHTML = row('خطأ', e.message, 'bad'); $('out').hidden = false; }
+};
+
+</script>
+</body>
+</html>

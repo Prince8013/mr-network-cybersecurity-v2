@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مولّد سياسة أمن المعلومات — Mr Network Cybersecurity</title>
+<meta name="description" content="ولّد سياسة أمن معلومات عربية جاهزة حسب حجم شركتك وقطاعك ومستوى الصرامة، قابلة للتعديل والتنزيل PDF — كل حاجة في متصفحك.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity/policy.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity/policy.html">
+<meta property="og:title" content="مولّد سياسة أمن معلومات — Mr Network">
+<meta property="og:description" content="سياسة أمن معلومات عربية جاهزة حسب حجم الشركة والقطاع ومستوى الصرامة، PDF بضغطة.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/cyber.css">
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+
+<header class="nav">
+  <a class="logo" href="index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html#own">أدواتنا</a></li>
+    <li><a href="index.html#tools">بترخيصها</a></li>
+    <li><a href="index.html#offensive">الفحص الهجومي</a></li>
+    <li><a href="tools.html">الدليل</a></li>
+    <li><a href="index.html#contact">تواصل</a></li>
+    <li><a href="os.html">أنظمة التشغيل</a></li>
+    <li><a href="lab.html">المعمل</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="self-assessment.html">تقييم الجاهزية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">أداة تفاعلية · من غير سيرفر</div>
+    <h1>مولّد <span style="color:var(--cyan)">سياسة أمن المعلومات</span></h1>
+    <p>اختار حجم شركتك وقطاعك ومستوى الصرامة، وطلّع نص سياسة عربي كامل تقدر تعدّله وتنزّله PDF. كل حاجة بتتولد في متصفحك.</p>
+  </div>
+
+  <div class="form-grid no-print">
+    <div>
+      <label class="fl" for="size">حجم الشركة</label>
+      <select id="size">
+        <option value="small">صغيرة (١–١٠ أفراد)</option>
+        <option value="medium" selected>متوسطة (١١–٥٠)</option>
+        <option value="large">كبيرة (أكثر من ٥٠)</option>
+      </select>
+    </div>
+    <div>
+      <label class="fl" for="sector">القطاع</label>
+      <select id="sector">
+        <option value="general" selected>عام / خدمات</option>
+        <option value="tech">تقني / برمجيات</option>
+        <option value="health">صحي</option>
+        <option value="finance">مالي / محاسبي</option>
+        <option value="edu">تعليمي</option>
+        <option value="retail">تجارة إلكترونية</option>
+      </select>
+    </div>
+    <div>
+      <label class="fl" for="strict">مستوى الصرامة</label>
+      <select id="strict">
+        <option value="basic">أساسي</option>
+        <option value="standard" selected>متوسط</option>
+        <option value="strict">صارم</option>
+      </select>
+    </div>
+    <div>
+      <label class="fl" for="company">اسم الشركة (اختياري)</label>
+      <input type="text" class="f" id="company" placeholder="مثال: شركة النيل للتقنية">
+    </div>
+  </div>
+
+  <div class="btn-row no-print">
+    <button class="big" id="gen">ولّد السياسة</button>
+    <button class="ghost" id="pdf" disabled>تنزيل PDF</button>
+    <button class="ghost" id="txt" disabled>تنزيل نص</button>
+    <span id="state" class="hint"></span>
+  </div>
+
+  <div id="out" hidden style="margin-top:22px">
+    <p class="hint no-print">النص ده قابل للتعديل — عدّل فيه زي ما تحب قبل ما تطبعه أو تنزّله.</p>
+    <textarea class="f" id="editor" spellcheck="false"></textarea>
+
+    <div class="report" id="report">
+      <div class="rep-head">
+        <div>
+          <div class="rep-brand">MR NETWORK · CYBERSECURITY</div>
+          <div class="rep-sub">سياسة أمن المعلومات</div>
+        </div>
+        <div style="text-align:left">
+          <div class="rep-sub" id="repDate"></div>
+          <div class="rep-sub">github.com/Prince8013</div>
+        </div>
+      </div>
+      <div id="repBody" style="white-space:pre-wrap;font-size:.88rem;line-height:2;color:#22313f"></div>
+      <div class="rep-foot">
+        قالب إعداد: المهندس أحمد حمدي (Ahmed8013) — Mr Network · واتساب: 01008013940 / 01274011228 ·
+        البريد: Ahmed.Hamdi01008013@gmail.com<br>
+        القالب ده نقطة بداية، لازم يراجعه مسؤول الشركة ويُعتمد قبل التوزيع.
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="lab.html">المعمل</a>
+    <a href="os.html">أنظمة التشغيل</a>
+    <a href="tools/index.html">كل الأدوات</a>
+    <a href="index.html">الرئيسية</a>
+    <a href="self-assessment.html">تقييم الجاهزية</a>
+    <a href="domain-check.html">فحص دومين</a>
+    <a href="tools.html">الدليل</a>
+  </div>
+  <div class="footer-copy">© 2026 Mr Network — المهندس أحمد حمدي · Ahmed8013</div>
+</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const SIZES = { small: 'صغيرة (١–١٠ أفراد)', medium: 'متوسطة (١١–٥٠)', large: 'كبيرة (أكثر من ٥٠)' };
+const SECTORS = { general: 'الخدمات العامة', tech: 'التقنية والبرمجيات', health: 'القطاع الصحي', finance: 'القطاع المالي والمحاسبي', edu: 'التعليم', retail: 'التجارة الإلكترونية' };
+const STRICT = { basic: 'أساسي', standard: 'متوسط', strict: 'صارم' };
+
+function buildPolicy(o) {
+  const c = o.company || 'الشركة';
+  const strict = o.strict;
+  const isLarge = o.size === 'large';
+  const isSmall = o.size === 'small';
+  const today = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+
+  const pw = strict === 'strict'
+    ? 'كلمة سر بطول ١٤ حرفًا على الأقل، مع التحقق متعدد العوامل (MFA) إجباريًا على كل الأنظمة، ومنع إعادة استخدام أي كلمة سر سابقة، وتغيير فوري لأي كلمة سر مشتبه في تسريبها.'
+    : strict === 'standard'
+      ? 'كلمة سر بطول ١٢ حرفًا على الأقل، مع التحقق متعدد العوامل (MFA) إجباريًا على البريد الإلكتروني وأي نظام إداري أو مالي، ومنع مشاركة كلمات السر.'
+      : 'كلمة سر بطول ١٠ أحرف على الأقل، وتفعيل التحقق متعدد العوامل (MFA) على البريد الإلكتروني وأي نظام إداري.';
+
+  const review = strict === 'strict' ? 'كل ثلاثة أشهر' : strict === 'standard' ? 'كل ستة أشهر' : 'سنويًا';
+  const backupFreq = strict === 'strict' ? 'يوميًا مع نسخة خارج الموقع معزولة غير قابلة للتعديل' : strict === 'standard' ? 'يوميًا مع نسخة أسبوعية خارج الموقع' : 'يوميًا مع نسخة شهرية خارج الموقع';
+  const reportHours = strict === 'strict' ? 'خلال ساعة' : strict === 'standard' ? 'خلال أربع ساعات' : 'في نفس يوم العمل';
+
+  const roles = isSmall
+    ? `- **المدير المسؤول:** هو المسؤول الأول عن أمن المعلومات، ويعتمد هذه السياسة وأي استثناء منها.\n- **مسؤول تقني (قد يكون خارجيًا):** يتولى التحديثات والنسخ الاحتياطي وإدارة الصلاحيات.\n- **كل فرد في ${c}:** مسؤول عن الالتزام بالسياسة والإبلاغ عن أي حادث أو شك.`
+    : `- **الإدارة العليا:** تعتمد السياسة وتوفر الميزانية والموارد اللازمة.\n- **مسؤول أمن المعلومات (أو من ينوب عنه):** يتابع تنفيذ السياسة ويراجع الصلاحيات والحوادث.\n- **مسؤول الأنظمة:** يتولى التحديثات والنسخ الاحتياطي والمراقبة.\n- **رؤساء الأقسام:** يضمنون التزام فرقهم، ويبلغون عن أي تغيير في الأدوار أو خروج موظف.\n- **كل موظف:** مسؤول عن الالتزام والإبلاغ الفوري.`;
+
+  const sectorNote = o.sector === 'health'
+    ? 'نظرًا لطبيعة القطاع الصحي، تُعامل بيانات المرضى كبيانات شديدة الحساسية، ولا يجوز الوصول إليها إلا لمن يحتاجها في عمله، مع تسجيل كل عملية وصول.'
+    : o.sector === 'finance'
+      ? 'نظرًا لطبيعة القطاع المالي، تُعامل البيانات المالية والبيانات البنكية كبيانات شديدة الحساسية، ويُفصل نظام المحاسبة عن باقي الأنظمة، وتُقيَّد صلاحياته بأقل عدد ممكن من الأشخاص.'
+      : o.sector === 'tech'
+        ? 'نظرًا لأن الشركة تعمل في التقنية، تُعامل أكواد المصدر ومفاتيح الوصول (API keys) كأصول حساسة، ويُمنع تخزينها في المستودعات أو ملفات الواجهة.'
+        : o.sector === 'edu'
+          ? 'نظرًا لطبيعة القطاع التعليمي، تُعامل بيانات الطلاب وسجلاتهم كبيانات حساسة، وتُقيَّد صلاحيات الوصول إليها بحسب الدور.'
+          : o.sector === 'retail'
+            ? 'نظرًا لطبيعة التجارة الإلكترونية، تُعامل بيانات العملاء وبيانات الدفع كبيانات شديدة الحساسية، ولا تُخزَّن بيانات البطاقات داخل أنظمتنا إطلاقًا.'
+            : 'تُصنَّف البيانات إلى: عامة، داخلية، وسرّية. ولا يُسمح بالوصول إلى البيانات السرّية إلا بموجب دور وظيفي محدد.';
+
+  return `سياسة أمن المعلومات — ${c}
+
+الإصدار: 1.0
+تاريخ الإصدار: ${today}
+الجهة المعتمدة: الإدارة العليا لـ${c}
+نطاق التطبيق: ${SIZES[o.size]} — قطاع ${SECTORS[o.sector]} — مستوى صرامة ${STRICT[o.strict]}
+
+١. الغرض والنطاق
+تهدف هذه السياسة إلى حماية معلومات ${c} وأنظمتها وأجهزتها وسمعتها، وتحديد الحد الأدنى من الضوابط التي يلتزم بها كل من يتعامل مع أصول الشركة، بما في ذلك الموظفون والمتعاقدون والموردون الذين يُمنحون وصولًا. تسري هذه السياسة على جميع الأجهزة والأنظمة والحسابات والبريد الإلكتروني والبيانات، سواء كانت داخل مقر الشركة أو خارجه.
+
+٢. الأدوار والمسؤوليات
+${roles}
+
+٣. تصنيف البيانات
+${sectorNote}
+
+٤. كلمات السر والمصادقة
+- ${pw}
+- تُحفظ كلمات السر في مدير كلمات سر معتمد، ويُمنع كتابتها في ملفات أو أوراق أو محادثات.
+- يُمنع استخدام كلمة السر نفسها على أكثر من نظام.
+- تُغيَّر كلمة السر فورًا عند الاشتباه في انكشافها، أو عند خروج أي فرد كان يعرفها.
+
+٥. إدارة الوصول والصلاحيات
+- يُطبَّق مبدأ أقل صلاحية: كل فرد يحصل على أقل قدر من الصلاحيات يسمح له بأداء عمله فقط.
+- ${isLarge ? 'تُعتمد صلاحيات كل دور كتابيًا، وتُراجع' : 'تُراجع الصلاحيات'} ${review}.
+- يُلغى وصول أي موظف أو متعاقد ${strict === 'strict' ? 'خلال ٢٤ ساعة من انتهاء العلاقة' : 'فور انتهاء العلاقة أو تغيير الدور'}، ويُجمَع أي جهاز أو مفتاح بحوزته.
+- الحسابات الإدارية (Admin) تُستخدم للمهام الإدارية فقط، ولا تُستخدم للعمل اليومي أو لتصفح البريد.
+
+٦. الأجهزة والبرمجيات
+- ${isSmall ? 'تُحدَّث أجهزة العمل وأنظمتها أول بأول، وتُفعَّل الحماية من الفيروسات على كل جهاز.' : 'تُدار الأجهزة وفق سجل معروف، وتُحدَّث أنظمتها آليًا، وتُفعَّل الحماية من الفيروسات وتشفير القرص على كل جهاز.'}
+- يُمنع تثبيت أي برنامج من مصدر غير معروف، ويُمنع استخدام نسخ غير مرخصة.
+- ${strict === 'strict' ? 'لا تُستخدم ذاكرة USB أو أقراص خارجية إلا بعد فحصها، ويُفضَّل منعها إداريًا.' : 'تُفحص أي وسائط تخزين خارجية قبل استخدامها.'}
+- ${strict === 'basic' ? 'يُفضَّل استخدام شبكة منفصلة للزوار.' : 'تُفصل شبكة الزوار والأجهزة الشخصية عن شبكة العمل، وتُقيَّد الاتصالات بين الشبكات الداخلية.'}
+
+٧. النسخ الاحتياطي والاستعادة
+- تُؤخذ نسخة احتياطية ${backupFreq} للبيانات الحرجة.
+- تُحفظ نسخة واحدة على الأقل خارج الموقع، وتُقيَّد صلاحية حذفها بحساب منفصل لحمايتها من برامج الفدية.
+- تُختبر عملية الاستعادة ${strict === 'strict' ? 'كل ثلاثة أشهر' : 'مرتين في السنة'}، ويُسجَّل زمن الاستعادة والنتيجة.
+
+٨. الاستجابة للحوادث
+- أي فرد يشتبه في حادث أمني (رسالة تصيّد، جهاز مصاب، دخول غريب، فقدان جهاز) يبلّغ ${reportHours} عبر القناة المعتمدة، دون خوف من اللوم.
+- المسؤول الأمني يصنّف الحادث ويحتويه، ويقرر هل يحتاج إيقاف خدمة أو تغيير كلمات سر جماعي.
+- تُحفظ الأدلة (السجلات والصور) قبل أي إصلاح.
+- يُكتب بعد كل حادث تقرير مختصر: ما حدث، السبب، والإجراءات التي تمنع تكراره.
+
+٩. الوعي والتدريب
+- يحصل كل فرد على توعية أمنية قبل منحه أي صلاحيات، وتُكرَّر ${strict === 'strict' ? 'كل ستة أشهر مع محاكاة تصيّد' : 'سنويًا'}.
+- تُنشر هذه السياسة على الجميع، ويُوقَّع على إقرار بالاطلاع والالتزام.
+
+١٠. المراجعة والتحديث
+- تُراجع هذه السياسة ${review}، أو فورًا عند تغيير جوهري في الأنظمة أو وقوع حادث كبير.
+- أي استثناء عن هذه السياسة يُعتمد كتابيًا من الإدارة العليا، ويُحدَّد له مدة زمنية وأسباب.
+
+---
+إقرار: أقر بأنني قرأت سياسة أمن المعلومات الخاصة بـ${c} وفهمتها وألتزم بها.
+
+الاسم: ____________________    التوقيع: ____________________    التاريخ: ______________`;
+}
+
+$('gen').onclick = () => {
+  const o = { size: $('size').value, sector: $('sector').value, strict: $('strict').value, company: $('company').value.trim() };
+  const text = buildPolicy(o);
+  $('editor').value = text;
+  $('repBody').textContent = text;
+  $('repDate').textContent = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+  $('out').hidden = false;
+  $('pdf').disabled = false;
+  $('txt').disabled = false;
+  $('state').textContent = 'اتولّدت — عدّل فيها لو تحب.';
+  $('out').scrollIntoView({ behavior: 'smooth' });
+};
+
+$('editor').addEventListener('input', () => { $('repBody').textContent = $('editor').value; });
+
+$('pdf').onclick = () => {
+  $('repBody').textContent = $('editor').value;
+  window.print();
+};
+
+$('txt').onclick = () => {
+  const blob = new Blob(['\ufeff' + $('editor').value], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'سياسة-أمن-المعلومات.txt';
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+</script>
+</body>
+</html>

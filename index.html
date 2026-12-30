@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mr Network Cybersecurity — أدوات أمن سيبراني مفتوحة بواجهة عربية</title>
+<meta name="description" content="معمل 19 أداة أمن سيبراني تعمل في المتصفح (تشفير، JWT، CVSS، ISO 27001، WireGuard، فحص روابط) + 67 أداة OSINT مفتوحة المصدر موزّعة على 8 أنظمة تشغيل، بواجهة عربية RTL من غير سيرفر ومن غير API key.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity/">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity/">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Mr Network Cybersecurity — أدوات أمن سيبراني مفتوحة بواجهة عربية">
+<meta property="og:description" content="19 أداة أمن سيبراني تعمل في المتصفح + 67 أداة OSINT موزّعة على 8 أنظمة تشغيل، بواجهة عربية RTL من غير سيرفر ومن غير API key.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mr Network Cybersecurity">
+<meta name="twitter:description" content="أدوات أمن سيبراني مفتوحة المصدر بواجهة عربية، تشتغل محليًا.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/cyber.css">
+</head>
+<body>
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+
+<header class="nav">
+  <a class="logo" href="index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div>
+      <div class="logo-text">MR NETWORK</div>
+      <div class="logo-sub">CYBERSECURITY</div>
+    </div>
+  </a>
+  <nav>
+    <ul>
+      <li><a href="#own">أدواتنا</a></li>
+      <li><a href="#tools">بترخيصها</a></li>
+      <li><a href="#offensive">الفحص الهجومي</a></li>
+      <li><a href="#interactive">أدوات تفاعلية</a></li>
+      <li><a href="#licenses">التراخيص</a></li>
+      <li><a href="#run">التشغيل</a></li>
+      <li><a href="#limits">الحدود</a></li>
+      <li><a href="#contact">تواصل</a></li>
+    </ul>
+  </nav>
+  <a class="nav-cta" href="tools.html">دليل الأدوات</a>
+</header>
+
+<section class="hero">
+  <div class="hero-orbit orbit-1"><div class="orbit-dot"></div></div>
+  <div class="hero-orbit orbit-2"><div class="orbit-dot green"></div></div>
+  <div class="hero-orbit orbit-3"><div class="orbit-dot red"></div></div>
+  <div class="hero-orbit orbit-4"><div class="orbit-dot"></div></div>
+
+  <div class="hero-badge"><span></span> أدوات مفتوحة المصدر · واجهة عربية · تشتغل محليًا</div>
+
+  <h1 class="hero-title">
+    أدوات أمن سيبراني<br>
+    <span class="accent" data-text="على جهازك">على جهازك</span>
+  </h1>
+
+  <p class="hero-subtitle">
+    مجموعة أدوات OSINT وأمن سيبراني مفتوحة المصدر، ملفوفة بغلاف واحد وواجهة عربية RTL.<br>
+    من غير سيرفر مدفوع، من غير حساب، ومن غير أي API key — كل حاجة بتشتغل على جهازك.
+  </p>
+
+  <div class="hero-btns">
+    <a class="btn-primary" href="tools.html">شوف الأدوات والدليل</a>
+    <a class="btn-outline" href="#run">طريقة التشغيل</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num" data-count="14">0</div><div class="stat-label">أدوات متحقَّق منها</div></div>
+    <div class="stat"><div class="stat-num" data-count="5">0</div><div class="stat-label">أدوات مبنية بكودنا</div></div>
+    <div class="stat"><div class="stat-num" data-count="0">0</div><div class="stat-label">خدمات مدفوعة</div></div>
+    <div class="stat"><div class="stat-num" data-count="100">0</div><div class="stat-label">% محلي على جهازك</div></div>
+  </div>
+</section>
+
+<section id="own">
+  <div class="section-header reveal">
+    <div class="section-tag">الفئة الأولى</div>
+    <h2 class="section-title">أدوات <span class="c">Mr Network</span> — مكتوبة بكودنا</h2>
+    <p class="section-desc">أدوات مبنية من الصفر بكود المشروع نفسه، من غير أي مكتبة خارجية، وكل واحدة متجرَّبة بمخرج حقيقي على نطاق حقيقي. ملك كاملة لصاحب المشروع.</p>
+  </div>
+  <div class="grid">
+    <div class="card reveal" style="--glow:#00e5ff">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.4 2.5 13.6 0 16M12 4c-2.5 2.4-2.5 13.6 0 16"/></svg></div>
+      <h3>فحص DNS <span class="pill ok">مبني ومتجرَّب</span></h3>
+      <p>عميل DNS مكتوب على UDP من الصفر: A, AAAA, MX, NS, TXT, CAA. اختبار حقيقي على example.com: A = 172.66.147.243 و104.20.23.154، AAAA = 2606:4700:10::ac42:93f3، NS = hera/elliott.ns.cloudflare.com.</p>
+      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">std-lib فقط</span><span class="tag">domain</span></div>
+    </div>
+    <div class="card reveal" style="--glow:#00ff88">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/><path d="M12 14v2"/></svg></div>
+      <h3>شهادة TLS <span class="pill ok">مبني ومتجرَّب</span></h3>
+      <p>المُصدر، الأسماء (SAN)، مدة الصلاحية، البروتوكول والتشفير. اختبار حقيقي على example.com: TLSv1.3، TLS_AES_256_GCM_SHA384، المُصدر Cloudflare TLS Issuing ECC CA 3، باقي 54 يوم.</p>
+      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">std-lib فقط</span><span class="tag">domain</span></div>
+    </div>
+    <div class="card reveal" style="--glow:#00e5ff">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13"/></svg></div>
+      <h3>هيدرات الأمان <span class="pill ok">مبني ومتجرَّب</span></h3>
+      <p>فحص HSTS وCSP ومنع التأطير وسياسة المُحيل وغيرها. اختبار حقيقي على github.com: 5 هيدرات موجودة، الناقص هو permissions-policy. وعلى example.com: الستة كلهم ناقصين.</p>
+      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">std-lib فقط</span><span class="tag">url</span></div>
+    </div>
+    <div class="card reveal" style="--glow:#00ff88">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M8 9h8M8 13h5M8 17h3"/></svg></div>
+      <h3>Whois <span class="pill ok">مبني ومتجرَّب</span></h3>
+      <p>عميل بروتوكول whois على المنفذ 43 مع تتبّع سيرفر الـ TLD تلقائيًا. اختبار حقيقي على example.com: مسجّل 1995-08-14، ينتهي 2027-08-13، السيرفر whois.verisign-grs.com، 56 سطر بيانات.</p>
+      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">std-lib فقط</span><span class="tag">domain</span></div>
+    </div>
+    <div class="card reveal" style="--glow:#00e5ff">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8l7-5 7 5"/><circle cx="12" cy="16" r="3"/></svg></div>
+      <h3>RDAP <span class="pill ok">مبني ومتجرَّب</span></h3>
+      <p>بيانات التسجيل والحالة وأسماء السيرفرات من rdap.org — مجاني ومن غير مفتاح. اختبار حقيقي على example.com: الحالة clientTransferProhibited، والسيرفرات ELLIOTT وHERA على Cloudflare.</p>
+      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">std-lib فقط</span><span class="tag">domain</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="tools" class="alt">
+  <div class="section-header reveal">
+    <div class="section-tag">الفئة التانية</div>
+    <h2 class="section-title">أدوات <span class="g">بترخيصها</span></h2>
+    <p class="section-desc">أدوات مفتوحة ما ينفعش نقل ملكيتها. بتتحط بترخيصها ونسبها، وبتشتغل كأداة خارجية منفصلة — كودها مش موجود في المستودع.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card reveal" style="--glow:#00e5ff">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3"/></svg></div>
+      <h3>Sherlock <span class="pill ok">متاح</span></h3>
+      <p>اسم مستخدم واحد ← بحث في مئات المواقع. اختبار حقيقي: 4 نتائج لاسم johndoe (GitHub، Reddit، Pinterest، Telegram).</p>
+      <div class="tag-list"><span class="tag">MIT</span><span class="tag">خارجي</span><span class="tag">username</span></div>
+    </div>
+    <div class="card reveal" style="--glow:#00ff88">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M15 9l-2.2 5.2L8 16l2.2-5.2z"/></svg></div>
+      <h3>Maigret <span class="pill ok">متاح</span></h3>
+      <p>نفس الفكرة أوسع مع تصنيفات وتقارير. اختبار حقيقي: 73 نتيجة، منها إنستجرام.</p>
+      <div class="tag-list"><span class="tag">MIT</span><span class="tag">خارجي</span><span class="tag">username</span></div>
+    </div>
+    <div class="card reveal" style="--glow:#ff3c5a">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M3 7.5l9 6 9-6"/></svg></div>
+      <h3>Holehe <span class="pill ok">متاح</span> <span class="pill ext">بتحذير</span></h3>
+      <p>بريد إلكتروني ← المواقع المسجّل بيها. اختبار حقيقي: 6 مواقع من 121. له تحذير إجباري قبل التشغيل — انظر قسم الحدود.</p>
+      <div class="tag-list"><span class="tag">GPL-3.0</span><span class="tag">خارجي</span><span class="tag">email</span></div>
+    </div>
+    <div class="card reveal" style="--glow:#00e5ff">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 14.5l5-5"/><path d="M8 11H6.5a3.5 3.5 0 010-7H8"/><path d="M16 13h1.5a3.5 3.5 0 010 7H16"/></svg></div>
+      <h3>user-scanner <span class="pill ok">متاح</span></h3>
+      <p>اسم مستخدم أو إيميل، موديول لكل موقع. اختبار حقيقي: 465 نتيجة — رقم كبير ومحتاج مراجعة بشرية.</p>
+      <div class="tag-list"><span class="tag">MIT</span><span class="tag">خارجي</span><span class="tag">JSON</span></div>
+    </div>
+    <div class="card reveal" style="--glow:#00ff88">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h4M5.5 16c.9-2 6.1-2 7 0"/></svg></div>
+      <h3>WhatsMyName <span class="pill ok">بيانات + فحص داخلي</span></h3>
+      <p>قايمة بيانات مفتوحة، والفحص كود المشروع نفسه. اختبار حقيقي: 3 نتائج من 6 مواقع.</p>
+      <div class="tag-list"><span class="tag">CC BY-SA 4.0</span><span class="tag">ملف بيانات</span></div>
+    </div>
+    <div class="card reveal" style="--glow:#00e5ff">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10.5 18h3"/></svg></div>
+      <h3>PhoneInfoga <span class="pill ok">متاح</span></h3>
+      <p>تحليل رقم تليفون: الدولة، الصيغة، وروابط بحث جاهزة. اختبار حقيقي: 45 رابط على رقم أمريكي تجريبي.</p>
+      <div class="tag-list"><span class="tag">GPL-3.0</span><span class="tag">باينري خارجي</span><span class="tag">phone</span></div>
+    </div>
+    <div class="card reveal" style="--glow:#00ff88">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="11" rx="1"/><path d="M9 8V6a2 2 0 012-2h2a2 2 0 012 2v2"/><path d="M3 13h18"/></svg></div>
+      <h3>OTInstaller <span class="pill ok">متاح</span></h3>
+      <p>مدير لـ66 أداة OSINT مفتوحة. الواجهة بتعرض حالته وقايمته، ومش بتثبت حاجة من غير أمر منك.</p>
+      <div class="tag-list"><span class="tag">Apache-2.0</span><span class="tag">خارجي</span><span class="tag">66 أداة</span></div>
+    </div>
+    <div class="card reveal" style="--glow:#ff3c5a">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.4 6.4l11.2 11.2"/></svg></div>
+      <h3>Blackbird <span class="pill ext">مستبعد</span></h3>
+      <p>رخصته CC BY-NC-SA 4.0 (غير تجاري)، فمفيش أي كود أو بيانات منه في المشروع.</p>
+      <div class="tag-list"><span class="tag">CC BY-NC-SA 4.0</span><span class="tag">غير مدمج</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="offensive">
+  <div class="section-header reveal">
+    <div class="section-tag">الفئة التالتة</div>
+    <h2 class="section-title">أدوات الفحص الهجومي <span class="r">المرخّص</span></h2>
+    <p class="section-desc">أدوات اختبار اختراق احترافية. Nmap وNikto اتجرّبوا على هدف محلي في الساندبوكس (127.0.0.1:9099). sqlmap وHydra متاحين كأدوات خارجية بس مش متجربين هنا، والسبب في التلميح على الكارت.</p>
+  </div>
+  <div class="warnbox reveal" style="margin-bottom:22px">
+    <b>بإذن كتابي من صاحب الهدف فقط.</b> استخدام أدوات الفحص الهجومي على أنظمة مش بتاعتك أو من غير تصريح موقّع
+    مخالف للقانون في مصر وأغلب الدول، وممكن يترتب عليه مسؤولية جنائية. الأداة هنا بتوثّق حالة التشغيل، مش إذن للاستخدام.
+  </div>
+  <div class="grid">
+    <div class="card reveal" style="--glow:#ff3c5a">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18V9M9 18V5M14 18v-6M19 18v-9"/></svg></div>
+      <h3>Nmap <span class="pill ok">متحقَّق</span></h3>
+      <p>فحص المنافذ والخدمات. الرخصة GPL-2.0 → خارجي. اشتغلت فعليًا على هدف محلي في الساندبوكس: <code>nmap -sT -p 9099 -Pn 127.0.0.1</code> → «Host is up»، «9099/tcp open»، في 0.00 ثانية.</p>
+      <div class="tag-list"><span class="tag">GPL-2.0</span><span class="tag">خارجي</span><span class="tag">hosts</span></div>
+    </div>
+    <div class="card reveal" style="--glow:#ff3c5a">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v6c0 4.4-3.4 7.5-8 8-4.6-.5-8-3.6-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h3>Nikto <span class="pill ok">متحقَّق</span></h3>
+      <p>فحص ويب للإعدادات الخطرة. الرخصة GPL-2.0 → خارجي. اشتغلت على الهدف المحلي: Nikto v2.6.1، 8137 طلب، 8 ملاحظات في 5 ثواني (هيدرات أمان ناقصة وX-Content-Type-Options).</p>
+      <div class="tag-list"><span class="tag">GPL-2.0</span><span class="tag">خارجي</span><span class="tag">web</span></div>
+    </div>
+    <div class="card reveal" style="--glow:#ff3c5a">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/></svg></div>
+      <h3>sqlmap <span class="pill wait" title="السبب: أرشيفها الكامل ما استخرجش صح في بيئة الاختبار والموديول thirdparty.six مش بيتحمّل">متاحة كأداة خارجية · مش متجربة هنا</span></h3>
+      <p>كشف ثغرات SQL Injection. الرخصة GPL-2.0 → خارجي. <b>مقدرتش أشغّلها في الساندبوكس:</b> أرشيفها الكامل ما استخرجش صح والموديول thirdparty.six مش بيتحمّل. مسجّلة «لسه بيتحقق» ومش مكتوب عليها شغالة.</p>
+      <div class="tag-list"><span class="tag">GPL-2.0</span><span class="tag">خارجي</span><span class="tag">web</span></div>
+    </div>
+    <div class="card reveal" style="--glow:#ff3c5a">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="3"/><path d="M11 12h9M17 12v3M20 12v2"/></svg></div>
+      <h3>Hydra <span class="pill wait" title="السبب: الباينري محتاج مكتبة libsybdb.so.5 مش متاحة في بيئة الاختبار">متاحة كأداة خارجية · مش متجربة هنا</span></h3>
+      <p>اختبار قوة كلمات المرور على خدمات مرخّصة. الرخصة AGPL-3.0 → خارجي. <b>مقدرتش أشغّلها:</b> الباينري اتجاب لكنه محتاج مكتبة libsybdb.so.5 مش متاحة في الساندبوكس. مسجّلة «لسه بيتحقق».</p>
+      <div class="tag-list"><span class="tag">AGPL-3.0</span><span class="tag">خارجي</span><span class="tag">auth</span></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="interactive" class="alt">
+  <div class="section-header reveal">
+    <div class="section-tag">أدوات تفاعلية</div>
+    <h2 class="section-title">جرّب بنفسك <span class="c">من غير تسجيل</span></h2>
+    <p class="section-desc">تلات أدوات بتشتغل بالكامل في متصفحك: مفيش سيرفر، مفيش حساب، ومفيش أي بيانات بتتبعت لحد.</p>
+  </div>
+  <div class="grid">
+    <a class="card reveal" href="self-assessment.html" style="--glow:#00e5ff;text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4"/><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 16h8"/></svg></div>
+      <h3>تقييم جاهزية شركتك <span class="pill ok">20 سؤال</span></h3>
+      <p>20 سؤال في 5 محاور: الحماية، الهوية والصلاحيات، النسخ الاحتياطي، الوعي، والاستجابة. درجة من 100 + أهم 3 نقاط ضعف + توصيات + تقرير PDF.</p>
+      <div class="tag-list"><span class="tag">5 محاور</span><span class="tag">تقرير PDF</span><span class="tag">محلي</span></div>
+    </a>
+    <a class="card reveal" href="domain-check.html" style="--glow:#00ff88;text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.4 2.5 13.6 0 16M12 4c-2.5 2.4-2.5 13.6 0 16"/></svg></div>
+      <h3>افحص دومينك دلوقتي <span class="pill ok">فحص حقيقي</span></h3>
+      <p>A وMX وSPF وDMARC وDKIM وCAA وNS بفحص مباشر من متصفحك عبر DNS-over-HTTPS، مع درجة من 100 وشرح عربي لكل نتيجة.</p>
+      <div class="tag-list"><span class="tag">DNS-over-HTTPS</span><span class="tag">لايف</span><span class="tag">محلي</span></div>
+    </a>
+    <a class="card reveal" href="policy.html" style="--glow:#00e5ff;text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16H7z"/><path d="M9.5 8h5M9.5 12h5M9.5 16h3"/></svg></div>
+      <h3>مولّد سياسة أمن المعلومات <span class="pill ok">PDF</span></h3>
+      <p>اختار حجم الشركة والقطاع ومستوى الصرامة، وطلّع نص سياسة عربي كامل (10 أقسام) قابل للتعديل والتنزيل PDF أو نص.</p>
+      <div class="tag-list"><span class="tag">10 أقسام</span><span class="tag">قابل للتعديل</span><span class="tag">محلي</span></div>
+    </a>
+  </div>
+</section>
+
+<section id="licenses" class="alt">
+  <div class="section-header reveal">
+    <div class="section-tag">الالتزام القانوني</div>
+    <h2 class="section-title">كل أداة <span class="g">برخصتها</span></h2>
+    <p class="section-desc">النصوص الكاملة في مجلد <code>LICENSES/</code>، وكل أداة ومؤلفها ورابطها في <code>THIRD-PARTY-NOTICES.md</code>.</p>
+  </div>
+  <div class="reveal" style="overflow-x:auto">
+    <table class="lic">
+      <thead><tr><th>الأداة</th><th>الرخصة</th><th>المؤلف</th><th>طريقة الدخول</th><th>المصدر</th></tr></thead>
+      <tbody>
+        <tr><td>Sherlock</td><td>MIT</td><td>Sherlock Project</td><td>خارجي (pip)</td><td><a href="https://github.com/sherlock-project/sherlock" target="_blank" rel="noreferrer">github.com/sherlock-project/sherlock</a></td></tr>
+        <tr><td>Maigret</td><td>MIT</td><td>Soxoj</td><td>خارجي (pip)</td><td><a href="https://github.com/soxoj/maigret" target="_blank" rel="noreferrer">github.com/soxoj/maigret</a></td></tr>
+        <tr><td>Holehe</td><td>GPL-3.0</td><td>megadose</td><td>خارجي (pip)</td><td><a href="https://github.com/megadose/holehe" target="_blank" rel="noreferrer">github.com/megadose/holehe</a></td></tr>
+        <tr><td>PhoneInfoga</td><td>GPL-3.0</td><td>sundowndev</td><td>باينري خارجي</td><td><a href="https://github.com/sundowndev/phoneinfoga" target="_blank" rel="noreferrer">github.com/sundowndev/phoneinfoga</a></td></tr>
+        <tr><td>user-scanner</td><td>MIT</td><td>Kaif (kaifcodec)</td><td>خارجي (pip)</td><td><a href="https://github.com/kaifcodec/user-scanner" target="_blank" rel="noreferrer">github.com/kaifcodec/user-scanner</a></td></tr>
+        <tr><td>OTInstaller</td><td>Apache-2.0</td><td>OTInstaller</td><td>باينري خارجي</td><td><a href="https://github.com/otinstaller/otinstaller" target="_blank" rel="noreferrer">github.com/otinstaller/otinstaller</a></td></tr>
+        <tr><td>قايمة WhatsMyName</td><td>CC BY-SA 4.0</td><td>Micah Hoffman ومساهمون</td><td>ملف بيانات لوحده</td><td><a href="https://github.com/WebBreacher/WhatsMyName" target="_blank" rel="noreferrer">github.com/WebBreacher/WhatsMyName</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="notebox reveal">
+    كود المشروع (الغلاف + الواجهة + أدوات Mr Network + هذه الصفحات) ملك <b>المهندس أحمد حمدي</b> بترخيص <b>Mr Network License 1.0</b>: كل الحقوق محفوظة، والاستخدام شخصي، وممنوع النشر أو إعادة التوزيع من غير إذن كتابي. النص الكامل في <code>LICENSE</code> و<code>LICENSE-AR.md</code>.
+    Holehe وPhoneInfoga برخصة GPL-3.0، وعشان كده كودهم مش موجود في المستودع: بيتثبتوا كأدوات خارجية
+    والغلاف بيناديهم كعمليات منفصلة. قايمة WhatsMyName برخصة CC BY-SA 4.0 وموجودة كملف بيانات لوحده بنسب مؤلفها.
+  </div>
+</section>
+
+<section id="run">
+  <div class="section-header reveal">
+    <div class="section-tag">التشغيل</div>
+    <h2 class="section-title">أمر واحد <span class="c">ويفتح</span></h2>
+    <p class="section-desc">الوحدة مجلد واحد ينقل لأي مشروع. بايثون 3.9+، مفيش أي مكتبة خارجية مطلوبة للغلاف.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal">
+      <h4>١) ثبّت الأدوات اللي محتاجها</h4>
+      <p>كل أداة لوحدها، وكلها مجانية.</p>
+      <code>pip install sherlock-project maigret holehe user-scanner</code>
+    </div>
+    <div class="step reveal">
+      <h4>٢) شغّل الواجهة</h4>
+      <p>بتفتح على 127.0.0.1 بس، مفيش أي حاجة بتطلع بره جهازك.</p>
+      <code>python3 run.py</code>
+    </div>
+    <div class="step reveal">
+      <h4>٣) اختار أداة واكتب القيمة</h4>
+      <p>النتيجة تظهر لايف، وتتصدّر JSON أو CSV بضغطة.</p>
+      <code>python3 run.py doctor</code>
+    </div>
+  </div>
+</section>
+
+<section id="limits" class="alt">
+  <div class="section-header reveal">
+    <div class="section-tag">الحدود</div>
+    <h2 class="section-title">اللي لازم <span class="r">تعرفه</span> قبل ما تستخدم</h2>
+    <p class="section-desc">الأدوات دي passive: بتقرأ صفحات عامة بس. مفيش رسائل، مفيش إشعارات، مفيش تغيير لكلمة سر.</p>
+  </div>
+  <div class="warnbox reveal">
+    <b>تحذير Holehe:</b> الأداة بتتحقق من التسجيل في بعض المواقع عن طريق صفحة «نسيت كلمة السر»،
+    فممكن توصل <b>رسالة إعادة تعيين لصاحب الإيميل</b>. كلمة السر نفسها مش بتتغير.
+    عشان كده الواجهة بتطلب تأكيد صريح قبل تشغيله، والـ CLI محتاج <code>--accept-risk</code>.
+    استخدمه على إيميلك أو بإذن صاحبه.
+  </div>
+  <div class="notebox reveal">
+    <b>OTInstaller</b> بيبعت تقرير استخدام مجهول (من غير أي بيانات عن الهدف أو الملفات)، وبينفع تقفله بـ <code>ot telemetry off</code>.
+  </div>
+  <div class="warnbox reveal">
+    <b>مستبعد نهائيًا:</b> أدوات إغراق الخدمة (DDoS) وإغراق الرسائل والمكالمات وتوليد البرمجيات الضارة — مش موجودة في المشروع ولا بالاسم.
+  </div>
+  <div class="notebox reveal" style="border-color:rgba(0,229,255,.35);background:rgba(0,229,255,.05);color:#cfeaff">
+    <b>حدود النتايج:</b> «موجود» معناها إن الموقع ردّ بنجاح، مش تأكيد إن الحساب لصاحب الاسم ده.
+    بعض المواقع بترجع إيجابيات كاذبة، وبعضها بيحجب الطلبات. النتايج محتاجة مراجعة بشرية دايمًا.
+  </div>
+</section>
+
+
+<section id="contact" class="alt">
+  <div class="section-header reveal">
+    <div class="section-tag">تواصل</div>
+    <h2 class="section-title">تواصل مع <span class="c">Mr Network</span></h2>
+    <p class="section-desc">استفسار عن الأدوات أو خدمة أمن سيبراني؟ كلّمنا مباشرة على واتساب أو الإيميل.</p>
+  </div>
+  <div class="grid">
+    <div class="card reveal" style="--glow:#00ff88">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></div>
+      <h3>واتساب</h3>
+      <p><a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">01008013940</a><br>
+         <a href="https://wa.me/201274011228" target="_blank" rel="noreferrer">01274011228</a></p>
+      <div class="tag-list"><span class="tag">أسرع رد</span></div>
+    </div>
+    <div class="card reveal" style="--glow:#00e5ff">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M3 7.5l9 6 9-6"/></svg></div>
+      <h3>البريد الإلكتروني</h3>
+      <p><a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a><br>
+         <a href="mailto:divelangel2@gmail.com">divelangel2@gmail.com</a></p>
+      <div class="tag-list"><span class="tag">للاستفسارات التفصيلية</span></div>
+    </div>
+    <div class="card reveal" style="--glow:#00e5ff">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/></svg></div>
+      <h3>GitHub</h3>
+      <p><a href="https://github.com/Prince8013" target="_blank" rel="noreferrer">github.com/Prince8013</a></p>
+      <div class="tag-list"><span class="tag">الكود والمشاريع</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="lab.html">المعمل</a>
+    <a href="os.html">أنظمة التشغيل</a>
+    <a href="tools/index.html">كل الأدوات</a>
+    <a href="#own">أدواتنا</a>
+    <a href="#tools">بترخيصها</a>
+    <a href="#offensive">الفحص الهجومي</a>
+    <a href="#interactive">أدوات تفاعلية</a>
+    <a href="self-assessment.html">تقييم الجاهزية</a>
+    <a href="domain-check.html">فحص دومين</a>
+    <a href="policy.html">مولّد سياسة</a>
+    <a href="#licenses">التراخيص</a>
+    <a href="#run">التشغيل</a>
+    <a href="tools.html">الدليل</a>
+    <a href="#limits">الحدود</a>
+    <a href="#contact">تواصل</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: <a href="https://github.com/Prince8013" target="_blank" rel="noreferrer">المهندس أحمد حمدي · Ahmed8013</a><br>
+    واتساب: <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">01008013940</a> ·
+    <a href="https://wa.me/201274011228" target="_blank" rel="noreferrer">01274011228</a> ·
+    بريد: <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a><br>
+    للاستخدام المسؤول على بياناتك أو بموافقة صريحة.
+  </div>
+</footer>
+
+<script src="assets/cyber.js"></script>
+</body>
+</html>

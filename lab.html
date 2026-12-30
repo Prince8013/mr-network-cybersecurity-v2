@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المعمل المباشر — تدريب Red Team و Blue Team — Mr Network</title>
+<meta name="description" content="معمل تدريب أمن سيبراني مباشر: لينكس حقيقي داخل المتصفح (v86) بأهداف محلية ضعيفة عمدًا، ودروس Red Team وBlue Team بأوامر مجربة وشرح عربي.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity/lab.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity/lab.html">
+<meta property="og:title" content="المعمل المباشر — Mr Network">
+<meta property="og:description" content="لينكس حقيقي داخل المتصفح + أهداف محلية + دروس Red/Blue Team بالعربي.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/cyber.css">
+<style>
+.lab-panel{border:1px solid var(--border);background:rgba(6,14,26,.75);margin-bottom:26px}
+.lab-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.lab-bar .stat{font-size:.82rem;color:rgba(200,223,240,.7);display:flex;gap:8px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:#ff3c5a}
+.dot.on{background:var(--green);box-shadow:0 0 10px rgba(0,255,136,.6)}
+.term{background:#000;color:#8dffb0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.45;
+  padding:14px;height:420px;overflow-y:auto;white-space:pre-wrap;word-break:break-word;direction:ltr;text-align:left}
+.term .cursor{display:inline-block;width:8px;height:14px;background:#8dffb0;animation:blink 1s steps(1) infinite;vertical-align:-2px}
+@keyframes blink{50%{opacity:0}}
+.term-input{position:absolute;opacity:0;pointer-events:none}
+.lab-note{font-size:.8rem;color:rgba(200,223,240,.55);padding:10px 16px;border-top:1px solid var(--border)}
+.warn{border:1px solid rgba(255,60,90,.45);background:rgba(255,60,90,.07);padding:16px 18px;margin:18px 0 26px;font-size:.88rem;line-height:1.9}
+.warn b{color:#ff8fa3}
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin:10px 0 26px}
+.track{border:1px solid var(--border);padding:18px;background:rgba(6,14,26,.6)}
+.track h3{color:var(--white);font-size:1rem;margin-bottom:6px}
+.track p{font-size:.84rem;color:rgba(200,223,240,.65)}
+.bar{height:6px;background:rgba(255,255,255,.07);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .3s}
+.track .pct{font-size:.78rem;color:var(--cyan);margin-top:6px;font-family:'Orbitron',sans-serif}
+.lesson{border:1px solid var(--border);background:rgba(6,14,26,.6);margin-bottom:16px}
+.ls-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;padding:16px 18px;border-bottom:1px solid rgba(0,229,255,.08)}
+.ls-unit{font-size:.72rem;color:var(--cyan);letter-spacing:.5px;margin-bottom:4px}
+.ls-head h3{color:var(--white);font-size:1rem;margin:0 0 4px}
+.ls-tool{font-size:.8rem;color:rgba(200,223,240,.6)}
+.ls-check{display:flex;align-items:center;gap:7px;font-size:.8rem;color:var(--green);cursor:pointer;white-space:nowrap}
+.ls-check input{width:16px;height:16px;accent-color:#00ff88}
+.ls-body{padding:14px 18px 20px}
+.ls-body h4{color:var(--cyan);font-size:.82rem;margin:14px 0 6px}
+.ls-body p,.ls-body li{font-size:.87rem;line-height:1.95;color:rgba(225,238,250,.85)}
+.cmd{background:#04101c;border:1px solid var(--border);color:var(--green);padding:10px 12px;font-size:.84rem;overflow-x:auto;margin:6px 0}
+ul.flags{list-style:none;padding:0;margin:6px 0}
+ul.flags li{border-right:2px solid rgba(0,229,255,.3);padding:6px 10px;margin-bottom:6px;background:rgba(0,229,255,.03)}
+ul.flags code{color:var(--cyan);background:transparent;font-size:.84rem}
+ul.errs li{border-right-color:rgba(255,60,90,.4);background:rgba(255,60,90,.03)}
+.done{opacity:.55}
+@media(max-width:640px){.term{height:320px;font-size:12px}.ls-head{flex-direction:column}}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="tools/index.html">الأدوات</a></li>
+    <li><a href="os.html">أنظمة التشغيل</a></li>
+    <li><a href="lab.html">المعمل</a></li>
+    <li><a href="index.html#contact">تواصل</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="#lessons">الدروس</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">المعمل · بيئة حقيقية داخل المتصفح</div>
+    <h1>معمل <span style="color:var(--cyan)">Red Team</span> و <span style="color:var(--green)">Blue Team</span></h1>
+    <p>نظام لينكس حقيقي بيقلع جوه متصفحك بمحاكي v86 مفتوح المصدر، وفيه أهداف محلية ضعيفة عمدًا. كل أمر في الدروس مجرّب جوه البيئة دي فعلًا.</p>
+  </div>
+
+  <div class="warn">
+    <b>قبل ما تبدأ — اقرأ ده:</b> التدريب هنا على أجهزة معزولة محلية فقط. البيئة اللي بتقلع في متصفحك مالهاش كارت شبكة موصول بالإنترنت، وكل الأهداف جوه الجهاز نفسه (127.0.0.1).
+    <br><b>ممنوع</b> توجيه أي أداة على نطاق أو جهاز أو شبكة مش بتاعتك أو من غير إذن كتابي — ده مخالفة قانونية في مصر وفي معظم الدول.
+  </div>
+
+  <div class="lab-panel">
+    <div class="lab-bar">
+      <div class="stat"><span class="dot" id="dot"></span><span id="status">البيئة متوقفة — اضغط ابدأ</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button id="start" class="big">ابدأ البيئة</button>
+        <button id="restart" class="ghost" disabled>إعادة تشغيل</button>
+      </div>
+    </div>
+    <div class="term" id="term" tabindex="0"><span style="color:#6b8ba8">// اضغط «ابدأ البيئة» — التحميل ~16 ميجا مرة واحدة من شبكة توصيل (jsDelivr)، والإقلاع بياخد 15-20 ثانية.</span></div>
+    <input id="tin" class="term-input" autocomplete="off" spellcheck="false">
+    <div class="lab-note">
+      البيئة: Alpine Linux 6.6 (i686) + busybox + curl 8.21 داخل v86 (رخصة BSD-2). الأهداف المحلية: <code>127.0.0.1:8080</code> (بوابة قديمة) و<code>127.0.0.1:9001</code> (خدمة إدارية).
+      اكتب <code>help-lab</code> جوه البيئة تشوف الملخص. الأدوات غير المتاحة جوه المتصفح مكتوب جنبها «اتنفذ على جهازك محليًا».
+    </div>
+  </div>
+
+  <div class="tracks">
+    <div class="track">
+      <h3>Red Team — الفريق الأحمر</h3>
+      <p>استطلاع واكتشاف مسارات وثغرات على الهدف المحلي.</p>
+      <div class="bar"><i id="bar-red"></i></div>
+      <div class="pct" id="pct-red">0%</div>
+    </div>
+    <div class="track">
+      <h3>Blue Team — الفريق الأزرق</h3>
+      <p>تحليل الملفات والسجلات، سلامة البيانات، ومراقبة الخدمات.</p>
+      <div class="bar"><i id="bar-blue"></i></div>
+      <div class="pct" id="pct-blue">0%</div>
+    </div>
+  </div>
+
+  <h2 id="lessons" style="color:var(--white);margin:26px 0 8px;font-size:1.25rem">مسار Red Team</h2>
+  <p style="color:rgba(200,223,240,.6);font-size:.86rem;margin-bottom:14px">اختبار الاختراق الأخلاقي: استطلاع، اكتشاف مسارات، تحقق من الثغرات. كله على الهدف المحلي جوه البيئة.</p>
+  
+<article class="lesson" id="lesson-0" data-track="red">
+  <div class="ls-head">
+    <div>
+      <div class="ls-unit">الاستطلاع (Reconnaissance)</div>
+      <h3>اكتشاف المنافذ المفتوحة على الهدف المحلي</h3>
+      <div class="ls-tool">الأداة: <b>nc (netcat)</b></div>
+    </div>
+    <label class="ls-check"><input type="checkbox" data-lesson="0"><span>خلصته</span></label>
+  </div>
+  <div class="ls-body">
+    <p class="ls-about">netcat أداة شبكات بتفتح اتصال TCP/UDP خام. بنستخدمها هنا لفحص منافذ (port scan) بسيط: بتحاول تتصل بمنفذ، ولو الاتصال نجح يبقى المنفذ مفتوح. بتتستخدم في الاستطلاع الأولي وفي اختبار الاتصال. حدودها القانونية: الفحص مسموح على أجهزتك أو على هدف بإذن كتابي — الفحص على أجهزة غيرك مخالفة قانونية.</p>
+    <h4>التثبيت</h4>
+    <p>موجودة جاهزة في بيئة المعمل: <code>nc<code> جزء من busybox. على جهازك: <code>sudo apt install netcat-openbsd<code> (Debian/Ubuntu) أو <code>sudo dnf install nmap-ncat<code> (Fedora).</p>
+    <h4>الأمر</h4>
+    <pre class="cmd" dir="ltr">nc -zv 127.0.0.1 8080</pre>
+    <h4>شرح كل جزء في الأمر</h4>
+    <ul class="flags"><li><code>nc</code> — اسم الأداة نفسها؛ من غيرها مفيش اتصال.</li><li><code>-z</code> — وضع الفحص (zero-I/O): يفتح الاتصال ويقفله فورًا من غير ما يبعت بيانات. لو شيلتها، nc هيفضل مستني تدخل بيانات بنفسك.</li><li><code>-v</code> — وضع الشرح (verbose): بيطبع نتيجة المحاولة (open / refused). من غيرها مش هتشوف أي رسالة نجاح.</li><li><code>127.0.0.1</code> — عنوان الهدف. هنا الجهاز نفسه (loopback). لو غيّرته لعنوان خارجي هتكون بتفحص جهاز مش بتاعك.</li><li><code>8080</code> — رقم المنفذ المطلوب فحصه.</li></ul>
+    <h4>قراءة الناتج</h4>
+    <p>127.0.0.1 (127.0.0.1:8080) open — معناها إن الاتصال نجح وفي خدمة بتسمع على المنفذ. لو المنفذ مقفول nc بيرجع من غير سطر open (أو بيطبع refused). لو الهدف مش موجود خالص بتظهر رسالة timeout.</p>
+    <h4>التمرين والمخرج المتوقع</h4>
+    <p><b>الخطوات:</b> افحص المنفذين 8080 و9001 والمنفذ 22. اكتب الأوامر التلاتة وسجّل النتيجة.</p>
+    <p><b>المفروض تشوف:</b> 8080 open و9001 open، والمنفذ 22 من غير سطر open (مقفول). ده معناه إن في خدمتين شغالين على الجهاز نفسه.</p>
+    <h4>أخطاء شائعة وحلها</h4>
+    <ul class="flags errs"><li><code>nc: bad address &#x27;127.0.0.1&#x27;</code> — غلطة في كتابة العنوان — راجع الأرقام والنقط.</li><li><code>مفيش أي مخرجات</code> — المنفذ مقفول أو الهدف مش بيرد؛ جرّب تضيف -w 2 عشان تحدد وقت الانتظار.</li></ul>
+  </div>
+</article>
+<article class="lesson" id="lesson-1" data-track="red">
+  <div class="ls-head">
+    <div>
+      <div class="ls-unit">تسريب البيانات (Data Exposure)</div>
+      <h3>قراءة ملف فيه أسرار من خدمة ويب قديمة</h3>
+      <div class="ls-tool">الأداة: <b>curl</b></div>
+    </div>
+    <label class="ls-check"><input type="checkbox" data-lesson="1"><span>خلصته</span></label>
+  </div>
+  <div class="ls-body">
+    <p class="ls-about">curl عميل HTTP بيبعت طلبات ويب من سطر الأوامر. هنا بنستخدمه نجيب مسار موجود على السيرفر من غير ما يظهر في أي لينك. بتتستخدم في اختبار الويب وفي الأتمتة. قانونيًا: على هدفك أو بإذن.</p>
+    <h4>التثبيت</h4>
+    <p>جاهزة في بيئة المعمل: <code>curl<code> (نسخة ثابتة 8.21). على جهازك: <code>sudo apt install curl<code>.</p>
+    <h4>الأمر</h4>
+    <pre class="cmd" dir="ltr">curl -s http://127.0.0.1:8080/.env</pre>
+    <h4>شرح كل جزء في الأمر</h4>
+    <ul class="flags"><li><code>curl</code> — الأداة.</li><li><code>-s</code> — صامت (silent): يخفي شريط التقدم والأخطاء. من غيرها هتلاقي سطور تحميل مخلوطة بالنتيجة.</li><li><code>http://127.0.0.1:8080/.env</code> — العنوان الكامل: http + الهدف المحلي + المسار المطلوب. المسار .env ملف إعدادات بيتسرّب كتير لما يتحط في مجلد الويب بالغلط.</li></ul>
+    <h4>قراءة الناتج</h4>
+    <p>المفروض تشوف متغيرات فيها DB_PASSWORD وAPI_KEY. أي سطر فيه كلمة password أو key أو token معناه سر مكشوف. لو رجعت صفحة 404 يبقى المسار مش موجود (أو السيرفر مخبّيه).</p>
+    <h4>التمرين والمخرج المتوقع</h4>
+    <p><b>الخطوات:</b> اطبع محتوى /.env وحدد الأسرار اللي فيه، وبعدين شوف الهيدرز بـ `curl -sI http://127.0.0.1:8080/` وقول اسم السيرفر وإصداره.</p>
+    <p><b>المفروض تشوف:</b> 5 متغيرات في .env (منها DB_PASSWORD وAPI_KEY)، والهيدرز فيها Server: Apache/2.2.8 (Ubuntu) PHP/5.2.4 — إصدار قديم جدًا وده بحد ذاته نتيجة.</p>
+    <h4>أخطاء شائعة وحلها</h4>
+    <ul class="flags errs"><li><code>curl: (7) Failed to connect</code> — الخدمة مش شغالة — شغّل `help-lab` وشوف الأهداف.</li><li><code>مفيش مخرجات خالص</code> — لأن -o /dev/null أو -s مستخدمة؛ شيلهم عشان تشوف الرد.</li></ul>
+  </div>
+</article>
+<article class="lesson" id="lesson-2" data-track="red">
+  <div class="ls-head">
+    <div>
+      <div class="ls-unit">تحكم الوصول المكسور (Broken Access Control)</div>
+      <h3>الوصول لصفحة إدارة بدون تسجيل دخول</h3>
+      <div class="ls-tool">الأداة: <b>curl + nc</b></div>
+    </div>
+    <label class="ls-check"><input type="checkbox" data-lesson="2"><span>خلصته</span></label>
+  </div>
+  <div class="ls-body">
+    <p class="ls-about">المسار /admin على الهدف مفروض يحتاج تسجيل دخول، لكن السيرفر القديم بيسلّمه لأي حد. الفحص بيتم بطلب واحد. قانونيًا: نفس القاعدة — هدفك أو بإذن.</p>
+    <h4>التثبيت</h4>
+    <p>نفس أدوات الدرس السابق (curl وnc) — مفيش تثبيت جديد.</p>
+    <h4>الأمر</h4>
+    <pre class="cmd" dir="ltr">curl -s http://127.0.0.1:8080/admin</pre>
+    <h4>شرح كل جزء في الأمر</h4>
+    <ul class="flags"><li><code>curl</code> — الأداة.</li><li><code>-s</code> — صامت.</li><li><code>http://127.0.0.1:8080/admin</code> — مسار لوحة الإدارة. جرّب كمان /login و/backup.zip عشان تشوف أي مسارات تانية مفتوحة.</li></ul>
+    <h4>قراءة الناتج</h4>
+    <p>لو رجع محتوى فيه اسم مستخدم أو إيميل إداري من غير ما تسجّل دخول، يبقى ده تحكم وصول مكسور. العلامة الحقيقية: محتوى إداري + مفيش أي كوكي أو توكن اتبعت مع الطلب.</p>
+    <h4>التمرين والمخرج المتوقع</h4>
+    <p><b>الخطوات:</b> اجلب /admin و/backup.zip، وبعدين استخدم nc عشان تشوف البانر بتاع الخدمة التانية: `nc 127.0.0.1 9001`.</p>
+    <p><b>المفروض تشوف:</b> /admin بيرجع لوحة إدارة فيها admin@acme.local، و/backup.zip بيرجع ملف بيبدأ بـ PK، والبانر بيرجع MR-NETWORK-ADMIN-SERVICE v0.1 مع flag: MN{local_lab_only}.</p>
+    <h4>أخطاء شائعة وحلها</h4>
+    <ul class="flags errs"><li><code>الطلب بيفضل معلّق</code> — استخدم Ctrl+C للخروج من nc بعد ما تشوف البانر.</li><li><code>صفحة فاضية</code> — الملف مش موجود؛ جرّب مسار تاني زي /login.</li></ul>
+  </div>
+</article>
+
+  <h2 style="color:var(--white);margin:30px 0 8px;font-size:1.25rem">مسار Blue Team</h2>
+  <p style="color:rgba(200,223,240,.6);font-size:.86rem;margin-bottom:14px">اختبار الاختراق الأخلاقي: استطلاع، اكتشاف مسارات، تحقق من الثغرات. كله على الهدف المحلي جوه البيئة.</p>
+  
+<article class="lesson" id="lesson-0" data-track="red">
+  <div class="ls-head">
+    <div>
+      <div class="ls-unit">الاستطلاع (Reconnaissance)</div>
+      <h3>اكتشاف المنافذ المفتوحة على الهدف المحلي</h3>
+      <div class="ls-tool">الأداة: <b>nc (netcat)</b></div>
+    </div>
+    <label class="ls-check"><input type="checkbox" data-lesson="0"><span>خلصته</span></label>
+  </div>
+  <div class="ls-body">
+    <p class="ls-about">netcat أداة شبكات بتفتح اتصال TCP/UDP خام. بنستخدمها هنا لفحص منافذ (port scan) بسيط: بتحاول تتصل بمنفذ، ولو الاتصال نجح يبقى المنفذ مفتوح. بتتستخدم في الاستطلاع الأولي وفي اختبار الاتصال. حدودها القانونية: الفحص مسموح على أجهزتك أو على هدف بإذن كتابي — الفحص على أجهزة غيرك مخالفة قانونية.</p>
+    <h4>التثبيت</h4>
+    <p>موجودة جاهزة في بيئة المعمل: <code>nc<code> جزء من busybox. على جهازك: <code>sudo apt install netcat-openbsd<code> (Debian/Ubuntu) أو <code>sudo dnf install nmap-ncat<code> (Fedora).</p>
+    <h4>الأمر</h4>
+    <pre class="cmd" dir="ltr">nc -zv 127.0.0.1 8080</pre>
+    <h4>شرح كل جزء في الأمر</h4>
+    <ul class="flags"><li><code>nc</code> — اسم الأداة نفسها؛ من غيرها مفيش اتصال.</li><li><code>-z</code> — وضع الفحص (zero-I/O): يفتح الاتصال ويقفله فورًا من غير ما يبعت بيانات. لو شيلتها، nc هيفضل مستني تدخل بيانات بنفسك.</li><li><code>-v</code> — وضع الشرح (verbose): بيطبع نتيجة المحاولة (open / refused). من غيرها مش هتشوف أي رسالة نجاح.</li><li><code>127.0.0.1</code> — عنوان الهدف. هنا الجهاز نفسه (loopback). لو غيّرته لعنوان خارجي هتكون بتفحص جهاز مش بتاعك.</li><li><code>8080</code> — رقم المنفذ المطلوب فحصه.</li></ul>
+    <h4>قراءة الناتج</h4>
+    <p>127.0.0.1 (127.0.0.1:8080) open — معناها إن الاتصال نجح وفي خدمة بتسمع على المنفذ. لو المنفذ مقفول nc بيرجع من غير سطر open (أو بيطبع refused). لو الهدف مش موجود خالص بتظهر رسالة timeout.</p>
+    <h4>التمرين والمخرج المتوقع</h4>
+    <p><b>الخطوات:</b> افحص المنفذين 8080 و9001 والمنفذ 22. اكتب الأوامر التلاتة وسجّل النتيجة.</p>
+    <p><b>المفروض تشوف:</b> 8080 open و9001 open، والمنفذ 22 من غير سطر open (مقفول). ده معناه إن في خدمتين شغالين على الجهاز نفسه.</p>
+    <h4>أخطاء شائعة وحلها</h4>
+    <ul class="flags errs"><li><code>nc: bad address &#x27;127.0.0.1&#x27;</code> — غلطة في كتابة العنوان — راجع الأرقام والنقط.</li><li><code>مفيش أي مخرجات</code> — المنفذ مقفول أو الهدف مش بيرد؛ جرّب تضيف -w 2 عشان تحدد وقت الانتظار.</li></ul>
+  </div>
+</article>
+<article class="lesson" id="lesson-1" data-track="red">
+  <div class="ls-head">
+    <div>
+      <div class="ls-unit">تسريب البيانات (Data Exposure)</div>
+      <h3>قراءة ملف فيه أسرار من خدمة ويب قديمة</h3>
+      <div class="ls-tool">الأداة: <b>curl</b></div>
+    </div>
+    <label class="ls-check"><input type="checkbox" data-lesson="1"><span>خلصته</span></label>
+  </div>
+  <div class="ls-body">
+    <p class="ls-about">curl عميل HTTP بيبعت طلبات ويب من سطر الأوامر. هنا بنستخدمه نجيب مسار موجود على السيرفر من غير ما يظهر في أي لينك. بتتستخدم في اختبار الويب وفي الأتمتة. قانونيًا: على هدفك أو بإذن.</p>
+    <h4>التثبيت</h4>
+    <p>جاهزة في بيئة المعمل: <code>curl<code> (نسخة ثابتة 8.21). على جهازك: <code>sudo apt install curl<code>.</p>
+    <h4>الأمر</h4>
+    <pre class="cmd" dir="ltr">curl -s http://127.0.0.1:8080/.env</pre>
+    <h4>شرح كل جزء في الأمر</h4>
+    <ul class="flags"><li><code>curl</code> — الأداة.</li><li><code>-s</code> — صامت (silent): يخفي شريط التقدم والأخطاء. من غيرها هتلاقي سطور تحميل مخلوطة بالنتيجة.</li><li><code>http://127.0.0.1:8080/.env</code> — العنوان الكامل: http + الهدف المحلي + المسار المطلوب. المسار .env ملف إعدادات بيتسرّب كتير لما يتحط في مجلد الويب بالغلط.</li></ul>
+    <h4>قراءة الناتج</h4>
+    <p>المفروض تشوف متغيرات فيها DB_PASSWORD وAPI_KEY. أي سطر فيه كلمة password أو key أو token معناه سر مكشوف. لو رجعت صفحة 404 يبقى المسار مش موجود (أو السيرفر مخبّيه).</p>
+    <h4>التمرين والمخرج المتوقع</h4>
+    <p><b>الخطوات:</b> اطبع محتوى /.env وحدد الأسرار اللي فيه، وبعدين شوف الهيدرز بـ `curl -sI http://127.0.0.1:8080/` وقول اسم السيرفر وإصداره.</p>
+    <p><b>المفروض تشوف:</b> 5 متغيرات في .env (منها DB_PASSWORD وAPI_KEY)، والهيدرز فيها Server: Apache/2.2.8 (Ubuntu) PHP/5.2.4 — إصدار قديم جدًا وده بحد ذاته نتيجة.</p>
+    <h4>أخطاء شائعة وحلها</h4>
+    <ul class="flags errs"><li><code>curl: (7) Failed to connect</code> — الخدمة مش شغالة — شغّل `help-lab` وشوف الأهداف.</li><li><code>مفيش مخرجات خالص</code> — لأن -o /dev/null أو -s مستخدمة؛ شيلهم عشان تشوف الرد.</li></ul>
+  </div>
+</article>
+<article class="lesson" id="lesson-2" data-track="red">
+  <div class="ls-head">
+    <div>
+      <div class="ls-unit">تحكم الوصول المكسور (Broken Access Control)</div>
+      <h3>الوصول لصفحة إدارة بدون تسجيل دخول</h3>
+      <div class="ls-tool">الأداة: <b>curl + nc</b></div>
+    </div>
+    <label class="ls-check"><input type="checkbox" data-lesson="2"><span>خلصته</span></label>
+  </div>
+  <div class="ls-body">
+    <p class="ls-about">المسار /admin على الهدف مفروض يحتاج تسجيل دخول، لكن السيرفر القديم بيسلّمه لأي حد. الفحص بيتم بطلب واحد. قانونيًا: نفس القاعدة — هدفك أو بإذن.</p>
+    <h4>التثبيت</h4>
+    <p>نفس أدوات الدرس السابق (curl وnc) — مفيش تثبيت جديد.</p>
+    <h4>الأمر</h4>
+    <pre class="cmd" dir="ltr">curl -s http://127.0.0.1:8080/admin</pre>
+    <h4>شرح كل جزء في الأمر</h4>
+    <ul class="flags"><li><code>curl</code> — الأداة.</li><li><code>-s</code> — صامت.</li><li><code>http://127.0.0.1:8080/admin</code> — مسار لوحة الإدارة. جرّب كمان /login و/backup.zip عشان تشوف أي مسارات تانية مفتوحة.</li></ul>
+    <h4>قراءة الناتج</h4>
+    <p>لو رجع محتوى فيه اسم مستخدم أو إيميل إداري من غير ما تسجّل دخول، يبقى ده تحكم وصول مكسور. العلامة الحقيقية: محتوى إداري + مفيش أي كوكي أو توكن اتبعت مع الطلب.</p>
+    <h4>التمرين والمخرج المتوقع</h4>
+    <p><b>الخطوات:</b> اجلب /admin و/backup.zip، وبعدين استخدم nc عشان تشوف البانر بتاع الخدمة التانية: `nc 127.0.0.1 9001`.</p>
+    <p><b>المفروض تشوف:</b> /admin بيرجع لوحة إدارة فيها admin@acme.local، و/backup.zip بيرجع ملف بيبدأ بـ PK، والبانر بيرجع MR-NETWORK-ADMIN-SERVICE v0.1 مع flag: MN{local_lab_only}.</p>
+    <h4>أخطاء شائعة وحلها</h4>
+    <ul class="flags errs"><li><code>الطلب بيفضل معلّق</code> — استخدم Ctrl+C للخروج من nc بعد ما تشوف البانر.</li><li><code>صفحة فاضية</code> — الملف مش موجود؛ جرّب مسار تاني زي /login.</li></ul>
+  </div>
+</article>
+
+  <div style="margin:26px 0 10px;display:flex;gap:10px;flex-wrap:wrap">
+    <button id="continue" class="big">كمّل من حيث وقفت</button>
+    <button id="reset" class="ghost">تصفير التقدم</button>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">الرئيسية</a>
+    <a href="tools/index.html">كل الأدوات</a>
+    <a href="os.html">أنظمة التشغيل</a>
+    <a href="lab.html">المعمل</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    واتساب: <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">01008013940</a> ·
+    بريد: <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+</footer>
+
+<script src="assets/cyber.js"></script>
+<script>
+(function(){
+  const term = document.getElementById('term');
+  const tin = document.getElementById('tin');
+  const statusEl = document.getElementById('status');
+  const dot = document.getElementById('dot');
+  const btnStart = document.getElementById('start');
+  const btnRestart = document.getElementById('restart');
+  let emu = null, serial = '', started = false, bootStart = 0, ready = false;
+
+  function write(s){ term.textContent += s; term.scrollTop = term.scrollHeight; }
+  function setStatus(t, on){ statusEl.textContent = t; dot.classList.toggle('on', !!on); }
+
+  function loadScript(src){
+    return new Promise((res, rej) => {
+      const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('فشل تحميل ' + src));
+      document.head.appendChild(s);
+    });
+  }
+
+  async function boot(){
+    if (started) return;
+    started = true; ready = false; serial = '';
+    term.textContent = '';
+    setStatus('بيتم تحميل المحاكي والصورة (≈16 ميجا)…', false);
+    btnStart.disabled = true;
+    bootStart = performance.now();
+    try {
+      if (typeof V86 === 'undefined') await loadScript('https://cdn.jsdelivr.net/gh/Prince8013/mr-network-lab-assets@main/libv86.js');
+      setStatus('الصورة اتحملت — جاري الإقلاع…', false);
+      emu = new V86({
+        wasm_path: 'https://cdn.jsdelivr.net/gh/Prince8013/mr-network-lab-assets@main/v86.wasm',
+        memory_size: 128 * 1024 * 1024,
+        vga_memory_size: 2 * 1024 * 1024,
+        bios: { url: 'https://cdn.jsdelivr.net/gh/Prince8013/mr-network-lab-assets@main/seabios.bin' },
+        vga_bios: { url: 'https://cdn.jsdelivr.net/gh/Prince8013/mr-network-lab-assets@main/vgabios.bin' },
+        bzimage: { url: 'https://cdn.jsdelivr.net/gh/Prince8013/mr-network-lab-assets@main/vmlinuz' },
+        initrd: { url: 'https://cdn.jsdelivr.net/gh/Prince8013/mr-network-lab-assets@main/initramfs.cpio.gz' },
+        cmdline: 'console=ttyS0 quiet noapic nolapic acpi=off pci=off',
+        autostart: true,
+        disable_speaker: true
+      });
+      const NL = String.fromCharCode(10), CR = String.fromCharCode(13), BS = String.fromCharCode(8), ESC = String.fromCharCode(27);
+      let cur = '', lines = [], esc = 0, raf = false;
+      function render(){
+        const tail = lines.slice(-400).join(NL);
+        term.textContent = (tail ? tail + NL : '') + cur;
+        term.scrollTop = term.scrollHeight;
+      }
+      emu.add_listener('serial0-output-byte', b => {
+        const c = String.fromCharCode(b);
+        serial += c;
+        if (serial.length > 80000) serial = serial.slice(-80000);
+        if (esc === 1) { esc = (c === '[') ? 2 : 0; return; }
+        if (esc === 2) { if (/[A-Za-z]/.test(c)) esc = 0; return; }
+        if (c === ESC) { esc = 1; return; }
+        if (c === CR) { return; }
+        if (c === NL) { lines.push(cur); cur = ''; if (!raf) { raf = true; requestAnimationFrame(() => { raf = false; render(); }); } return; }
+        if (c === BS) { cur = cur.slice(0, -1); return; }
+        cur += c;
+        if (!raf) { raf = true; requestAnimationFrame(() => { raf = false; render(); }); }
+        if (serial.indexOf('help-lab') !== -1 && !ready) {
+          ready = true;
+          const secs = ((performance.now() - bootStart) / 1000).toFixed(1);
+          setStatus('البيئة جاهزة — الإقلاع ' + secs + ' ثانية', true);
+          btnRestart.disabled = false;
+          tin.focus();
+        }
+      });
+      emu.add_listener('emulator-ready', () => setStatus('المحاكي اشتغل — جاري إقلاع لينكس…', false));
+      term.dataset.line = '';
+    } catch (e) {
+      setStatus('حصل خطأ: ' + e.message, false);
+      write('\n[خطأ] ' + e.message + '\n');
+      started = false; btnStart.disabled = false;
+    }
+  }
+
+  btnStart.addEventListener('click', boot);
+  btnRestart.addEventListener('click', () => {
+    if (emu) { try { emu.destroy(); } catch(e){} }
+    emu = null; started = false; ready = false; btnRestart.disabled = true;
+    boot();
+  });
+
+  term.addEventListener('click', () => { if (ready) tin.focus(); });
+  document.addEventListener('keydown', e => {
+    if (!ready || !emu) return;
+    if (document.activeElement !== tin) { if (e.key.length === 1 || e.key === 'Enter') tin.focus(); else return; }
+    if (e.key === 'Enter') { emu.serial0_send('\n'); e.preventDefault(); }
+    else if (e.key === 'Backspace') { emu.serial0_send('\x7f'); e.preventDefault(); }
+    else if (e.key.length === 1) { emu.serial0_send(e.key); e.preventDefault(); }
+  });
+
+  // ---- تتبع التقدم ----
+  const KEY = 'mn-lab-progress-v1';
+  const boxes = [...document.querySelectorAll('[data-lesson]')];
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){ return {}; } }
+  function save(p){ try { localStorage.setItem(KEY, JSON.stringify(p)); } catch(e){} }
+  function paint(){
+    const p = load();
+    boxes.forEach(b => { b.checked = !!p[b.dataset.lesson]; b.closest('.lesson').classList.toggle('done', b.checked); });
+    ['red','blue'].forEach(t => {
+      const ls = boxes.filter(b => b.closest('.lesson').dataset.track === t);
+      const done = ls.filter(b => b.checked).length;
+      const pct = ls.length ? Math.round(done * 100 / ls.length) : 0;
+      document.getElementById('bar-' + t).style.width = pct + '%';
+      document.getElementById('pct-' + t).textContent = pct + '% (' + done + '/' + ls.length + ')';
+    });
+  }
+  boxes.forEach(b => b.addEventListener('change', () => { const p = load(); p[b.dataset.lesson] = b.checked; save(p); paint(); }));
+  document.getElementById('reset').addEventListener('click', () => { save({}); paint(); });
+  document.getElementById('continue').addEventListener('click', () => {
+    const p = load();
+    const next = boxes.find(b => !p[b.dataset.lesson]);
+    (next ? next.closest('.lesson') : boxes[0].closest('.lesson')).scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

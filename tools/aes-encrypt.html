@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تشفير نص AES-256-GCM — Mr Network Cybersecurity</title>
+<meta name="description" content="تشفير وفك تشفير AES-256-GCM بكلمة سر عبر WebCrypto.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity/tools/aes-encrypt.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity/tools/aes-encrypt.html">
+<meta property="og:title" content="تشفير نص AES-256-GCM — Mr Network">
+<meta property="og:description" content="تشفير وفك تشفير AES-256-GCM بكلمة سر عبر WebCrypto.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/cyber.css">
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">كل الأدوات</a></li>
+    <li><a href="../index.html#own">أدواتنا</a></li>
+    <li><a href="../tools.html">الدليل</a></li>
+    <li><a href="../index.html#contact">تواصل</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">الحماية والتشفير · يعمل في المتصفح بالكامل</div>
+    <h1>تشفير نص AES-256-GCM</h1>
+    <p>تشفير وفك تشفير نص بكلمة سر باستخدام AES-256-GCM مع اشتقاق مفتاح PBKDF2-SHA256 (WebCrypto) — التشفير يحدث في متصفحك فقط.</p>
+  </div>
+
+<div class="form-grid">
+  <div><label class="fl" for="mode">العملية</label>
+    <select id="mode"><option value="enc">تشفير</option><option value="dec">فك التشفير</option></select></div>
+  <div><label class="fl" for="pass">كلمة السر (تُشتق منها المفاتيح عبر PBKDF2)</label>
+    <input type="text" class="f" id="pass" placeholder="كلمة سر قوية" autocomplete="off"></div>
+  <div><label class="fl" for="iter">عدد دورات PBKDF2</label>
+    <select id="iter"><option value="100000">100,000</option><option value="250000" selected>250,000</option><option value="600000">600,000</option></select></div>
+</div>
+<label class="fl" for="text" style="margin-top:14px">النص</label>
+<textarea class="f" id="text" style="min-height:160px" placeholder="النص اللي عايز تشفّره، أو الرسالة المشفّرة (base64)"></textarea>
+<div class="btn-row"><button class="big" id="run">نفّذ</button><button class="ghost" id="cp" disabled>نسخ الناتج</button></div>
+<div id="out" hidden style="margin-top:18px"><div class="chk"><div class="chk-val" id="res" style="white-space:pre-wrap"></div></div><p id="note" class="hint"></p></div>
+
+</main>
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="../index.html">الرئيسية</a>
+    <a href="index.html">كل الأدوات</a>
+    <a href="../self-assessment.html">تقييم الجاهزية</a>
+    <a href="../tools.html">الدليل</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    واتساب: <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">01008013940</a> ·
+    بريد: <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+</footer>
+<script src="../assets/cyber.js"></script>
+<script>
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyOut(t, btn){ navigator.clipboard.writeText(t).then(()=>{ if(btn){const o=btn.textContent; btn.textContent='اتنسخ ✓'; setTimeout(()=>btn.textContent=o,1200);} }); }
+function download(name, text, mime){
+  const b = new Blob([text], {type: mime || 'text/plain;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
+}
+function row(label, value, cls){
+  return '<div class="chk"><div class="chk-head"><span class="chk-name">'+label+'</span>'+(cls?'<span class="st '+cls+'">'+esc(value)+'</span>':'')+'</div>'+
+    (cls?'':'<div class="chk-val">'+esc(value)+'</div>')+'</div>';
+}
+
+const enc = new TextEncoder(), dec = new TextDecoder();
+const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+async function key(pass, salt, iter) {
+  const base = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+
+$('run').onclick = async () => {
+  const pass = $('pass').value, text = $('text').value, iter = +$('iter').value;
+  if (!pass) { alert('اكتب كلمة سر.'); return; }
+  if (!text.trim()) { alert('اكتب نص.'); return; }
+  try {
+    if ($('mode').value === 'enc') {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const k = await key(pass, salt, iter);
+      const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, enc.encode(text));
+      const packed = 'MNAES1:' + iter + ':' + b64(salt) + ':' + b64(iv) + ':' + b64(ct);
+      $('res').textContent = packed;
+      $('note').textContent = 'الصيغة: MNAES1:عدد الدورات:salt:iv:النص المشفّر. محتاجة نفس كلمة السر وعدد الدورات لفك التشفير.';
+    } else {
+      const parts = text.trim().split(':');
+      if (parts.length !== 5 || parts[0] !== 'MNAES1') throw new Error('الصيغة غير معروفة — لازم تبدأ بـ MNAES1');
+      const it = +parts[1], salt = unb64(parts[2]), iv = unb64(parts[3]), ct = unb64(parts[4]);
+      const k = await key(pass, salt, it);
+      const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, k, ct);
+      $('res').textContent = dec.decode(pt);
+      $('note').textContent = 'اتفك بنجاح. لو كلمة السر غلط أو النص اتعدّل، GCM بيرفض الفك.';
+    }
+    $('out').hidden = false; $('cp').disabled = false;
+  } catch (e) {
+    $('res').textContent = 'فشل: ' + e.message;
+    $('note').textContent = 'لو بتفك تشفير: تأكد إن كلمة السر وعدد الدورات والنص زي ما اتشفروا بالظبط.';
+    $('out').hidden = false;
+  }
+};
+$('cp').onclick = (e) => copyOut($('res').textContent, e.target);
+
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مولّد قواعد جدار الحماية — Mr Network Cybersecurity</title>
+<meta name="description" content="توليد قواعد ufw وiptables حسب الخدمات المفتوحة.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity/tools/firewall-rules.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity/tools/firewall-rules.html">
+<meta property="og:title" content="مولّد قواعد جدار الحماية — Mr Network">
+<meta property="og:description" content="توليد قواعد ufw وiptables حسب الخدمات المفتوحة.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/cyber.css">
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">كل الأدوات</a></li>
+    <li><a href="../index.html#own">أدواتنا</a></li>
+    <li><a href="../tools.html">الدليل</a></li>
+    <li><a href="../index.html#contact">تواصل</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">الشبكات · يعمل في المتصفح بالكامل</div>
+    <h1>مولّد قواعد جدار الحماية</h1>
+    <p>توليد أوامر ufw وiptables جاهزة حسب الخدمات المفتوحة وسياسة الاتجاه، مع نسخة قابلة للنسخ والتنفيذ على سيرفر لينكس.</p>
+  </div>
+
+<div class="form-grid">
+  <div><label class="fl" for="ssh">SSH</label><select id="ssh"><option value="22">22 (افتراضي)</option><option value="2222">2222 (مخصص)</option><option value="off">مقفول</option></select></div>
+  <div><label class="fl" for="web">ويب</label><select id="web"><option value="both">80 و443</option><option value="https">443 بس</option><option value="off">مقفول</option></select></div>
+  <div><label class="fl" for="extra">خدمات إضافية (منافذ بفاصلة)</label><input type="text" class="f" id="extra" placeholder="3306, 5432" style="direction:ltr;text-align:left"></div>
+  <div><label class="fl" for="policy">السياسة الافتراضية للداخل</label><select id="policy"><option value="deny">رفض كل حاجة غير مسموحة</option><option value="allow">سماح (مش موصى به)</option></select></div>
+  <div><label class="fl" for="ratelimit">حماية من محاولات SSH المتكررة</label><select id="ratelimit"><option value="yes">مفعّلة (limit)</option><option value="no">عادية</option></select></div>
+</div>
+<div class="btn-row"><button class="big" id="run">ولّد القواعد</button><button class="ghost" id="cpufw">نسخ ufw</button><button class="ghost" id="cpip">نسخ iptables</button></div>
+<div id="out" hidden style="margin-top:18px">
+  <h3 style="color:var(--cyan);margin:0 0 8px;font-size:.95rem">ufw (Ubuntu/Debian)</h3>
+  <pre class="log" id="ufw"></pre>
+  <h3 style="color:var(--cyan);margin:18px 0 8px;font-size:.95rem">iptables</h3>
+  <pre class="log" id="ipt"></pre>
+  <p class="hint">نفّذ الأوامر على السيرفر بتاعك بس. الترتيب مهم — لو قفلت SSH قبل ما تسمح للمنفذ الصح هتقطع الاتصال بنفسك.</p>
+</div>
+
+</main>
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="../index.html">الرئيسية</a>
+    <a href="index.html">كل الأدوات</a>
+    <a href="../self-assessment.html">تقييم الجاهزية</a>
+    <a href="../tools.html">الدليل</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    واتساب: <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">01008013940</a> ·
+    بريد: <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+</footer>
+<script src="../assets/cyber.js"></script>
+<script>
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyOut(t, btn){ navigator.clipboard.writeText(t).then(()=>{ if(btn){const o=btn.textContent; btn.textContent='اتنسخ ✓'; setTimeout(()=>btn.textContent=o,1200);} }); }
+function download(name, text, mime){
+  const b = new Blob([text], {type: mime || 'text/plain;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
+}
+function row(label, value, cls){
+  return '<div class="chk"><div class="chk-head"><span class="chk-name">'+label+'</span>'+(cls?'<span class="st '+cls+'">'+esc(value)+'</span>':'')+'</div>'+
+    (cls?'':'<div class="chk-val">'+esc(value)+'</div>')+'</div>';
+}
+
+$('run').onclick = () => {
+  const ssh = $('ssh').value, web = $('web').value, pol = $('policy').value, rl = $('ratelimit').value;
+  const extra = ($('extra').value || '').split(',').map(s => s.trim()).filter(s => /^\d+$/.test(s));
+  const ufw = ['sudo ufw default ' + (pol === 'deny' ? 'deny' : 'allow') + ' incoming',
+               'sudo ufw default allow outgoing',
+               'sudo ufw default deny routed'];
+  if (ssh !== 'off') ufw.push('sudo ufw ' + (rl === 'yes' ? 'limit' : 'allow') + ' ' + ssh + '/tcp   # SSH');
+  if (web === 'both') ufw.push('sudo ufw allow 80/tcp    # HTTP', 'sudo ufw allow 443/tcp   # HTTPS');
+  if (web === 'https') ufw.push('sudo ufw allow 443/tcp   # HTTPS');
+  extra.forEach(p => ufw.push('sudo ufw allow ' + p + '/tcp   # منفذ إضافي'));
+  ufw.push('sudo ufw logging on', 'sudo ufw enable', 'sudo ufw status verbose');
+  $('ufw').textContent = ufw.join('\n');
+
+  const ipt = ['iptables -F', 'iptables -P INPUT ' + (pol === 'deny' ? 'DROP' : 'ACCEPT'), 'iptables -P FORWARD DROP', 'iptables -P OUTPUT ACCEPT',
+               'iptables -A INPUT -i lo -j ACCEPT',
+               'iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT'];
+  if (ssh !== 'off') {
+    if (rl === 'yes') ipt.push('iptables -A INPUT -p tcp --dport ' + ssh + ' -m conntrack --ctstate NEW -m recent --set',
+                               'iptables -A INPUT -p tcp --dport ' + ssh + ' -m conntrack --ctstate NEW -m recent --update --seconds 60 --hitcount 4 -j DROP',
+                               'iptables -A INPUT -p tcp --dport ' + ssh + ' -j ACCEPT   # SSH');
+    else ipt.push('iptables -A INPUT -p tcp --dport ' + ssh + ' -j ACCEPT   # SSH');
+  }
+  if (web !== 'off') ipt.push('iptables -A INPUT -p tcp --dport 443 -j ACCEPT   # HTTPS');
+  if (web === 'both') ipt.push('iptables -A INPUT -p tcp --dport 80 -j ACCEPT    # HTTP');
+  extra.forEach(p => ipt.push('iptables -A INPUT -p tcp --dport ' + p + ' -j ACCEPT   # منفذ إضافي'));
+  ipt.push('iptables -A INPUT -j DROP', 'iptables-save > /etc/iptables/rules.v4');
+  $('ipt').textContent = ipt.join('\n');
+  $('out').hidden = false;
+};
+$('cpufw').onclick = (e) => copyOut($('ufw').textContent, e.target);
+$('cpip').onclick = (e) => copyOut($('ipt').textContent, e.target);
+
+</script>
+</body>
+</html>

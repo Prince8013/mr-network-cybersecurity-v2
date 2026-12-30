@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فحص جاهزية ISO 27001 — Mr Network Cybersecurity</title>
+<meta name="description" content="استبيان جاهزية ISO 27001:2022 مع نسبة وتقرير PDF.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity/tools/iso27001-readiness.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity/tools/iso27001-readiness.html">
+<meta property="og:title" content="فحص جاهزية ISO 27001 — Mr Network">
+<meta property="og:description" content="استبيان جاهزية ISO 27001:2022 مع نسبة وتقرير PDF.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/cyber.css">
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">كل الأدوات</a></li>
+    <li><a href="../index.html#own">أدواتنا</a></li>
+    <li><a href="../tools.html">الدليل</a></li>
+    <li><a href="../index.html#contact">تواصل</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">الحوكمة والمخاطر · يعمل في المتصفح بالكامل</div>
+    <h1>فحص جاهزية ISO 27001</h1>
+    <p>استبيان 24 ضابطًا موزّعة على محاور ISO/IEC 27001:2022 الأربعة (تنظيمية، بشرية، فيزيائية، تقنية) مع نسبة جاهزية وتقرير PDF بالفجوات.</p>
+  </div>
+
+<p class="hint">قيّم كل ضابط: 0 = غير موجود، 1 = جزئي، 2 = موجود وموثق. الاستبيان مبني على محاور الملحق A من ISO/IEC 27001:2022، وهو تقييم أولي وليس تدقيقًا معتمدًا.</p>
+<div id="quiz"></div>
+<div class="btn-row"><button class="big" id="calc">احسب الجاهزية</button><button class="ghost" id="pdf" disabled>تنزيل تقرير PDF</button></div>
+<div id="out" hidden style="margin-top:18px">
+  <div class="result no-print"><div class="score-wrap">
+    <div class="score-ring" id="ring"><div class="score-in"><b id="score">0</b><span>%</span></div></div>
+    <div class="score-meta"><h3 id="band"></h3><p id="bandDesc"></p></div></div>
+    <div id="themes"></div><div id="gaps"></div></div>
+  <div class="report" id="report">
+    <div class="rep-head"><div><div class="rep-brand">MR NETWORK · CYBERSECURITY</div><div class="rep-sub">تقرير جاهزية ISO/IEC 27001:2022</div></div>
+      <div style="text-align:left"><div class="rep-sub" id="repDate"></div><div class="rep-sub">github.com/Prince8013</div></div></div>
+    <h2>نسبة الجاهزية: <span class="rep-score" id="repScore">0%</span></h2>
+    <p id="repBand"></p>
+    <h3>النتيجة حسب المحور</h3><ul id="repThemes"></ul>
+    <h3>أهم الفجوات</h3><ol id="repGaps"></ol>
+    <div class="rep-foot">إعداد: المهندس أحمد حمدي (Ahmed8013) — Mr Network · واتساب 01008013940 · Ahmed.Hamdi01008013@gmail.com<br>
+    تقييم أولي مبني على إجاباتك، وليس شهادة أو تدقيقًا معتمدًا من جهة مانحة.</div>
+  </div>
+</div>
+
+</main>
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="../index.html">الرئيسية</a>
+    <a href="index.html">كل الأدوات</a>
+    <a href="../self-assessment.html">تقييم الجاهزية</a>
+    <a href="../tools.html">الدليل</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    واتساب: <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">01008013940</a> ·
+    بريد: <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+</footer>
+<script src="../assets/cyber.js"></script>
+<script>
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyOut(t, btn){ navigator.clipboard.writeText(t).then(()=>{ if(btn){const o=btn.textContent; btn.textContent='اتنسخ ✓'; setTimeout(()=>btn.textContent=o,1200);} }); }
+function download(name, text, mime){
+  const b = new Blob([text], {type: mime || 'text/plain;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
+}
+function row(label, value, cls){
+  return '<div class="chk"><div class="chk-head"><span class="chk-name">'+label+'</span>'+(cls?'<span class="st '+cls+'">'+esc(value)+'</span>':'')+'</div>'+
+    (cls?'':'<div class="chk-val">'+esc(value)+'</div>')+'</div>';
+}
+
+const THEMES = [
+  { k: 'org', name: 'ضوابط تنظيمية', items: [
+    'سياسة أمن معلومات معتمدة من الإدارة وموزعة على الجميع',
+    'تحديد الأدوار والمسؤوليات الأمنية بشكل مكتوب',
+    'سجل أصول معلوماتي (أجهزة، أنظمة، بيانات) محدّث',
+    'تقييم مخاطر دوري موثّق ومعالجة للمخاطر العالية',
+    'سياسة واضحة للتعامل مع الموردين ومخاطرهم',
+    'إجراءات للامتثال للمتطلبات القانونية والتعاقدية']},
+  { k: 'people', name: 'ضوابط بشرية', items: [
+    'فحص خلفية أو تحقق قبل التعيين للمناصب الحساسة',
+    'توعية وتدريب أمني دوري موثّق',
+    'إجراء مكتوب لإلغاء الوصول عند انتهاء الخدمة',
+    'التزامات سرية موقّعة من الموظفين والمتعاقدين',
+    'قناة إبلاغ عن الحوادث معروفة للجميع',
+    'إجراء تأديبي معلن لمخالفات السياسة']},
+  { k: 'phys', name: 'ضوابط فيزيائية', items: [
+    'تحكم في الدخول للمقر (بطاقات/سجل زوار)',
+    'حماية الأجهزة من السرقة والتلف (تثبيت/قفل)',
+    'إجراء آمن للتخلص من الأجهزة والوسائط',
+    'حماية كابلات الشبكة ونقاط الاتصال',
+    'سياسة واضحة للعمل من المكتب/عن بُعد',
+    'حماية من انقطاع الكهرباء (UPS/مولد)']},
+  { k: 'tech', name: 'ضوابط تقنية', items: [
+    'إدارة صلاحيات بمبدأ أقل صلاحية ومراجعة دورية',
+    'التحقق متعدد العوامل على الأنظمة الحساسة',
+    'تشفير البيانات أثناء النقل وفي حالة السكون',
+    'نسخ احتياطي منتظم مع اختبار استعادة',
+    'تسجيل الأحداث ومراقبة التنبيهات الأمنية',
+    'إدارة الثغرات والتحديثات بجدول زمني']}
+];
+const answers = {};
+const quiz = $('quiz');
+THEMES.forEach(t => {
+  const box = document.createElement('div');
+  box.className = 'axis';
+  box.innerHTML = '<h3><span>' + t.name + '</span><span class="pill">' + t.items.length + ' ضوابط</span></h3>';
+  t.items.forEach((q, i) => {
+    const key = t.k + i;
+    const d = document.createElement('div');
+    d.className = 'q';
+    d.innerHTML = '<div class="q-title">' + (i + 1) + ') ' + q + '</div><div class="q-opts">' +
+      [[0, 'غير موجود'], [1, 'جزئي'], [2, 'موجود وموثق']].map(([v, l]) =>
+        '<label class="q-opt"><input type="radio" name="' + key + '" value="' + v + '"><span>' + l + '</span></label>').join('') + '</div>';
+    d.querySelectorAll('input').forEach(inp => inp.addEventListener('change', () => {
+      answers[key] = +inp.value;
+      d.querySelectorAll('.q-opt').forEach(l => l.classList.remove('sel'));
+      inp.closest('.q-opt').classList.add('sel');
+    }));
+    box.appendChild(d);
+  });
+  quiz.appendChild(box);
+});
+$('calc').onclick = () => {
+  const total = THEMES.reduce((s, t) => s + t.items.length * 2, 0);
+  let got = 0, missing = 0;
+  THEMES.forEach(t => t.items.forEach((q, i) => {
+    const v = answers[t.k + i];
+    if (v === undefined) { missing++; return; }
+    got += v;
+  }));
+  if (missing) { alert('لسه فاضل ' + missing + ' ضابط ما اتقيّمش.'); return; }
+  const pct = Math.round(got / total * 100);
+  $('score').textContent = pct;
+  const ring = $('ring'); ring.style.setProperty('--pct', pct);
+  const band = pct >= 80 ? ['جاهزية عالية', 'معظم الضوابط موجودة وموثقة. الخطوة الجاية تدقيق داخلي وتوثيق الأدلة.', '#00ff88']
+    : pct >= 55 ? ['جاهزية متوسطة', 'فيه ضوابط أساسية، لكن الفجوات هتمنع أي تدقيق ناجح. ركّز على النواقص الموثقة.', '#00e5ff']
+    : pct >= 30 ? ['جاهزية منخفضة', 'الضوابط جزئية وغير موثقة في الأغلب. ابدأ بسياسة معتمدة وسجل أصول وتقييم مخاطر.', '#ffcf6b']
+    : ['بداية', 'مفيش نظام إدارة أمن معلومات بعد. الطريق يبدأ بحكم إداري وسياسة وتقييم مخاطر.', '#ff3c5a'];
+  ring.style.setProperty('--ring-color', band[2]);
+  $('band').textContent = band[0]; $('bandDesc').textContent = band[1];
+
+  let themesHtml = '', repThemes = '', gaps = [];
+  THEMES.forEach(t => {
+    const g = t.items.reduce((s, q, i) => s + (answers[t.k + i] || 0), 0);
+    const p = Math.round(g / (t.items.length * 2) * 100);
+    const cls = p >= 70 ? 'ok' : p >= 40 ? 'warn' : 'bad';
+    themesHtml += '<div class="chk"><div class="chk-head"><span class="chk-name">' + t.name + '</span><span class="st ' + cls + '">' + p + '%</span></div><div class="bar"><i style="width:' + p + '%"></i></div></div>';
+    repThemes += '<li>' + t.name + ': ' + p + '%</li>';
+    t.items.forEach((q, i) => { if ((answers[t.k + i] || 0) === 0) gaps.push(t.name + ' — ' + q); });
+  });
+  $('themes').innerHTML = themesHtml;
+  $('gaps').innerHTML = '<h3 style="color:var(--cyan);margin:18px 0 8px;font-size:.95rem">الفجوات الحرجة (' + gaps.length + ')</h3>' +
+    (gaps.length ? gaps.slice(0, 8).map(g => '<div class="chk"><p class="exp" style="margin:0">' + esc(g) + '</p></div>').join('') : '<div class="chk"><p class="exp" style="margin:0">مفيش ضابط بدرجة صفر.</p></div>');
+
+  $('repDate').textContent = new Date().toLocaleDateString('ar-EG');
+  $('repScore').textContent = pct + '%';
+  $('repBand').textContent = band[0] + ' — ' + band[1];
+  $('repThemes').innerHTML = repThemes;
+  $('repGaps').innerHTML = gaps.map(g => '<li>' + esc(g) + '</li>').join('') || '<li>لا توجد فجوات بدرجة صفر</li>';
+  $('out').hidden = false; $('pdf').disabled = false;
+  $('out').scrollIntoView({ behavior: 'smooth' });
+};
+$('pdf').onclick = () => window.print();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>افحص دومينك دلوقتي — Mr Network Cybersecurity</title>
+<meta name="description" content="فحص DNS حقيقي من متصفحك عبر DNS-over-HTTPS: A وMX وSPF وDMARC وDKIM وCAA وNS، بدرجة من 100 وشرح عربي لكل نتيجة — من غير سيرفر.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity/domain-check.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity/domain-check.html">
+<meta property="og:title" content="افحص دومينك دلوقتي — Mr Network">
+<meta property="og:description" content="فحص DNS وSPF وDMARC وDKIM من المتصفح مباشرة، بدرجة من 100 وشرح عربي.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/cyber.css">
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+
+<header class="nav">
+  <a class="logo" href="index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html#own">أدواتنا</a></li>
+    <li><a href="index.html#tools">بترخيصها</a></li>
+    <li><a href="index.html#offensive">الفحص الهجومي</a></li>
+    <li><a href="tools.html">الدليل</a></li>
+    <li><a href="index.html#contact">تواصل</a></li>
+    <li><a href="os.html">أنظمة التشغيل</a></li>
+    <li><a href="lab.html">المعمل</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="self-assessment.html">تقييم الجاهزية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">أداة تفاعلية · DNS-over-HTTPS · من غير سيرفر</div>
+    <h1>افحص <span style="color:var(--cyan)">دومينك</span> دلوقتي</h1>
+    <p>الفحص بيتم من متصفحك مباشرة عبر Cloudflare DoH (وبديل تلقائي من Google DNS). مفيش سيرفر بيشتغل، ومفيش أي بيانات بتتخزن.</p>
+  </div>
+
+  <form id="form" class="btn-row no-print" style="margin-top:0">
+    <input type="text" class="f" id="dom" placeholder="example.com" style="max-width:420px" autocomplete="off" spellcheck="false">
+    <button class="big" type="submit">افحص</button>
+    <span id="state" class="state"></span>
+  </form>
+
+  <div id="out" hidden>
+    <div class="result">
+      <div class="score-wrap">
+        <div class="score-ring" id="ring"><div class="score-in"><b id="score">0</b><span>من 100</span></div></div>
+        <div class="score-meta"><h3 id="band"></h3><p id="bandDesc"></p></div>
+      </div>
+      <div id="checks"></div>
+    </div>
+  </div>
+
+  <div class="notebox" style="margin-top:22px">
+    <b>ليه الفحص ده مهم؟</b> لو مفيش SPF وDMARC، أي حد يقدر يبعت إيميلات باسم دومينك (تصيّد وانتحال).
+    ولو مفيش CAA، أي جهة إصدار شهادات تقدر تصدر شهادة لدومينك. ولو مفيش NS سليم، الدومين نفسه ممكن يقع.
+  </div>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="lab.html">المعمل</a>
+    <a href="os.html">أنظمة التشغيل</a>
+    <a href="tools/index.html">كل الأدوات</a>
+    <a href="index.html">الرئيسية</a>
+    <a href="self-assessment.html">تقييم الجاهزية</a>
+    <a href="policy.html">مولّد سياسة</a>
+    <a href="tools.html">الدليل</a>
+  </div>
+  <div class="footer-copy">© 2026 Mr Network — المهندس أحمد حمدي · Ahmed8013</div>
+</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let used = 'cloudflare';
+
+async function doh(name, type) {
+  const urls = [
+    ['cloudflare', 'https://cloudflare-dns.com/dns-query?name=' + encodeURIComponent(name) + '&type=' + type],
+    ['google', 'https://dns.google/resolve?name=' + encodeURIComponent(name) + '&type=' + type]
+  ];
+  let lastErr = null;
+  for (const [who, u] of urls) {
+    try {
+      const r = await fetch(u, { headers: { accept: 'application/dns-json' } });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json();
+      used = who;
+      return j;
+    } catch (e) { lastErr = e; }
+  }
+  throw lastErr || new Error('DoH غير متاح');
+}
+
+function answers(j, type) {
+  return (j.Answer || []).filter(a => a.type === type).map(a => String(a.data).replace(/^"|"$/g, ''));
+}
+
+function chk(name, state, cls, value, exp) {
+  return { name, state, cls, value: value || '', exp };
+}
+
+async function run(domain) {
+  const checks = [];
+  let score = 0;
+
+  const [a, aaaa, ns, mx, txt, dmarc, caa] = await Promise.all([
+    doh(domain, 'A'), doh(domain, 'AAAA'), doh(domain, 'NS'), doh(domain, 'MX'),
+    doh(domain, 'TXT'), doh('_dmarc.' + domain, 'TXT'), doh(domain, 'CAA')
+  ]);
+
+  const A = answers(a, 1), AAAA = answers(aaaa, 28), NS = answers(ns, 2), MX = answers(mx, 15);
+  const TXT = answers(txt, 16), DMARC = answers(dmarc, 16), CAA = answers(caa, 257);
+
+  // A
+  if (A.length) { score += 10; checks.push(chk('سجل A (IPv4)', 'موجود', 'ok', A.slice(0, 4).join(' · '), 'بيحدد السيرفر اللي الدومين بيشاور عليه. لو مش موجود، الموقع مش هيفتح.')); }
+  else checks.push(chk('سجل A (IPv4)', 'ناقص', 'bad', AAAA.length ? 'فيه AAAA بس' : '', 'مفيش سجل A — الموقع مش هيشتغل على IPv4. لو عندك AAAA بس، ده إعداد مش كامل لكل الزوار.'));
+
+  // NS
+  if (NS.length >= 2) { score += 10; checks.push(chk('سجلات NS (سيرفرات الأسماء)', 'سليم', 'ok', NS.join(' · '), 'NS هو اللي بيقول للإنترنت مين مسؤول عن دومينك. لازم اتنين على الأقل من مزودين مختلفين أو نفس المزود بإعداد سليم.')); }
+  else if (NS.length === 1) checks.push(chk('سجلات NS', 'ضعيف', 'warn', NS[0], 'سيرفر أسماء واحد بس = نقطة فشل واحدة. ضيف سيرفر تاني.')); 
+  else checks.push(chk('سجلات NS', 'ناقص', 'bad', '', 'مفيش NS — الدومين مش هيترجم خالص.'));
+
+  // MX
+  if (MX.length) { score += 10; checks.push(chk('سجلات MX (البريد)', 'موجود', 'ok', MX.slice(0, 4).join(' · '), 'MX بيحدد سيرفرات استقبال البريد. لو ناقص، مش هتستقبل إيميل على الدومين.')); }
+  else checks.push(chk('سجلات MX (البريد)', 'ناقص', 'warn', '', 'مفيش MX — لو بتستخدم الدومين في البريد ده خطأ، ولو مش بتستخدمه ده كويس (بيقلل سطح الهجوم).'));
+
+  // SPF
+  const spf = TXT.find(t => t.toLowerCase().startsWith('v=spf1'));
+  if (spf) {
+    const strict = /-all\s*$/i.test(spf) ? 2 : /~all\s*$/i.test(spf) ? 1 : 0;
+    score += strict === 2 ? 20 : strict === 1 ? 14 : 10;
+    checks.push(chk('SPF', strict === 2 ? 'سليم وصارم' : strict === 1 ? 'موجود (soft fail)' : 'موجود بدون إنهاء واضح', strict === 2 ? 'ok' : 'warn', spf,
+      'SPF بيقول للسيرفرات مين مسموح يبعت بريد باسم دومينك. الأحسن ينتهي بـ -all عشان يرفض غير المصرح به.'));
+  } else {
+    checks.push(chk('SPF', 'ناقص', 'bad', '', 'مفيش SPF — أي حد يقدر يبعت إيميل باسم دومينك، والرسائل بتاعتك احتمال أكبر تروح Spam.'));
+  }
+
+  // DMARC
+  const dm = DMARC.find(t => t.toLowerCase().startsWith('v=dmarc1'));
+  if (dm) {
+    const pol = (dm.match(/p\s*=\s*(none|quarantine|reject)/i) || [])[1] || 'none';
+    const pts = pol.toLowerCase() === 'reject' ? 20 : pol.toLowerCase() === 'quarantine' ? 15 : 8;
+    score += pts;
+    checks.push(chk('DMARC', 'موجود (p=' + pol + ')', pol.toLowerCase() === 'none' ? 'warn' : 'ok', dm,
+      pol.toLowerCase() === 'none'
+        ? 'DMARC موجود بس بالمراقبة بس (p=none) — مش بيمنع الانتحال. ارفعه لـ quarantine وبعدها reject.'
+        : 'DMARC بيقول للسيرفرات تعمل إيه في الرسائل المنتحلة. p=' + pol + ' إعداد قوي.'));
+  } else {
+    checks.push(chk('DMARC', 'ناقص', 'bad', '', 'مفيش DMARC — مفيش أي تعليمات للتعامل مع الرسائل المنتحلة، ومفيش تقارير بتوصلك عن محاولات الانتحال.'));
+  }
+
+  // DKIM
+  const selectors = ['default', 'google', 'selector1', 'selector2', 'k1', 'mail', 's1', 'smtp'];
+  let dkim = null;
+  for (const s of selectors) {
+    try {
+      const r = await doh(s + '._domainkey.' + domain, 'TXT');
+      const t = answers(r, 16).find(x => /v=DKIM1|k=rsa|p=/i.test(x));
+      if (t) { dkim = { sel: s, rec: t }; break; }
+    } catch (e) { /* نكمل */ }
+  }
+  if (dkim) {
+    score += 15;
+    checks.push(chk('DKIM', 'موجود (selector: ' + dkim.sel + ')', 'ok', dkim.rec.slice(0, 120), 'DKIM بيوقّع الرسائل بمفتاح خاص، فالمستقبل يقدر يتأكد إنها ما اتعدلتش.'));
+  } else {
+    checks.push(chk('DKIM', 'مش لاقي مفتاح', 'warn', 'جرّبت selectors: ' + selectors.join(', '),
+      'مش معنى ده إن DKIM مش موجود — ممكن يكون على selector تاني مش من الشائعة. راجع إعدادات مزود البريد عندك.'));
+  }
+
+  // CAA
+  if (CAA.length) { score += 15; checks.push(chk('CAA', 'موجود', 'ok', CAA.join(' · '), 'CAA بيحدد مين مسموح له يصدر شهادة SSL لدومينك. من غيره أي CA تقدر تصدر شهادة.')); }
+  else checks.push(chk('CAA', 'ناقص', 'warn', '', 'مفيش CAA — أي جهة إصدار شهادات تقدر تصدر شهادة لدومينك من غير ما تعرف. ضيف CAA وحدد فيه الـ CA بتاعك.'));
+
+  // هيدرات الأمان — محاولة صادقة
+  try {
+    const r = await fetch('https://' + domain + '/', { method: 'GET', mode: 'cors', cache: 'no-store' });
+    const h = ['strict-transport-security', 'content-security-policy', 'x-frame-options', 'x-content-type-options', 'referrer-policy'];
+    const found = h.filter(k => r.headers.get(k));
+    checks.push(chk('هيدرات الأمان (HTTP)', 'متاح جزئيًا', found.length >= 3 ? 'ok' : 'warn',
+      found.length ? found.join(' · ') : 'مفيش هيدرات أمان ظاهرة',
+      'الهيدرات دي بتحمي المتصفح من هجمات شائعة. القراءة من المتصفح بتعتمد على سماح الموقع بـ CORS.'));
+  } catch (e) {
+    checks.push(chk('هيدرات الأمان (HTTP)', 'مش متاح من المتصفح', 'na', '',
+      'الموقع مش بيسمح للمتصفح يقرأ استجابته من دومين تاني (CORS)، فمقدرناش نفحص الهيدرات. الفحص ده محتاج أداة على الجهاز — عندك «هيدرات الأمان» في وحدة الأدوات.'));
+  }
+
+  return { score, checks };
+}
+
+$('form').onsubmit = async (e) => {
+  e.preventDefault();
+  let domain = $('dom').value.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+  if (!domain || !/^[a-z0-9.-]+\.[a-z]{2,}$/.test(domain)) { $('state').textContent = 'اكتب دومين صحيح، مثال: example.com'; return; }
+  $('state').textContent = 'بيفحص...';
+  $('out').hidden = true;
+  try {
+    const { score, checks } = await run(domain);
+    $('score').textContent = score;
+    const ring = $('ring');
+    ring.style.setProperty('--pct', score);
+    const band = score >= 80 ? ['قوية', 'إعدادات DNS والبريد بتاعتك في حالة كويسة.', '#00ff88']
+      : score >= 55 ? ['متوسطة', 'فيه أساس، بس ناقصك حاجات مهمة بتسهّل انتحال دومينك.', '#ffcf6b']
+      : ['ضعيفة', 'دومينك مكشوف لانتحال البريد وإصدار شهادات من غير علمك. ابدأ بـ SPF وDMARC.', '#ff3c5a'];
+    ring.style.setProperty('--ring-color', band[2]);
+    $('band').textContent = 'الحالة: ' + band[0];
+    $('bandDesc').textContent = band[1] + ' (الفحص عبر ' + (used === 'cloudflare' ? 'Cloudflare DoH' : 'Google DNS') + ')';
+    const box = $('checks');
+    box.innerHTML = '';
+    checks.forEach(c => {
+      const d = document.createElement('div');
+      d.className = 'chk';
+      d.innerHTML = '<div class="chk-head"><span class="chk-name">' + c.name + '</span><span class="st ' + c.cls + '">' + c.state + '</span></div>' +
+        (c.value ? '<div class="chk-val">' + c.value + '</div>' : '') +
+        '<p class="exp">' + c.exp + '</p>';
+      box.appendChild(d);
+    });
+    $('out').hidden = false;
+    $('state').textContent = 'خلص.';
+  } catch (err) {
+    $('state').textContent = 'مش متاح: تعذّر الوصول لخدمة DNS من المتصفح (' + err.message + '). جرّب تاني أو استخدم أداة DNS في وحدة الأدوات.';
+  }
+};
+</script>
+</body>
+</html>

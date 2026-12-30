@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معمل الأدوات — Mr Network Cybersecurity</title>
+<meta name="description" content="19 أداة أمن سيبراني تعمل بالكامل في المتصفح: تشفير، تحليل، شبكات، وحوكمة — بدون سيرفر وبدون بيانات وهمية.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity/tools/index.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity/tools/index.html">
+<meta property="og:title" content="معمل الأدوات — 19 أداة أمن سيبراني">
+<meta property="og:description" content="19 أداة تعمل في المتصفح بالكامل، بلا سيرفر ولا API key.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/cyber.css">
+<style>
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.chip{background:transparent;border:1px solid rgba(0,229,255,.25);color:var(--text);font-size:.82rem;
+  padding:7px 14px;cursor:pointer;clip-path:none;font-family:'Cairo',sans-serif;font-weight:600}
+.chip.active{background:rgba(0,229,255,.12);border-color:var(--cyan);color:var(--cyan)}
+.chip:hover{background:rgba(0,229,255,.08);box-shadow:none;transform:none}
+#search{width:100%;background:#04101c;border:1px solid var(--border);color:var(--white);padding:14px 16px;
+  font-family:'Cairo',sans-serif;font-size:.95rem;outline:none}
+#search:focus{border-color:var(--cyan)}
+.toolcard h3{font-size:1rem}
+.count{color:var(--cyan);font-size:.85rem}
+.empty{border:1px dashed rgba(0,229,255,.25);padding:26px;text-align:center;color:rgba(200,223,240,.6)}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="../index.html#own">أدواتنا</a></li>
+    <li><a href="../index.html#tools">بترخيصها</a></li>
+    <li><a href="../tools.html">الدليل</a></li>
+    <li><a href="../index.html#contact">تواصل</a></li>
+    <li><a href="../lab.html">المعمل</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">معمل الأدوات · 19 أداة · كلها محلية</div>
+    <h1>كل <span style="color:var(--cyan)">الأدوات</span> في مكان واحد</h1>
+    <p>كل أداة بتشتغل جوه متصفحك: مفيش سيرفر، مفيش حساب، ومفيش بيانات بتتبعت لأي مكان. أي أداة محتاجة إنترنت مكتوب عليها.</p>
+  </div>
+
+  <input id="search" type="search" placeholder="ابحث باسم الأداة أو الكلمة المفتاحية… (مثال: تشفير، DNS، مخاطر)" autocomplete="off">
+  <div class="chips"><button class="chip active" data-cat="all">الكل (19)</button><button class="chip" data-cat="الحماية والتشفير">الحماية والتشفير (5)</button><button class="chip" data-cat="تحليل وفحص">تحليل وفحص (4)</button><button class="chip" data-cat="الشبكات">الشبكات (4)</button><button class="chip" data-cat="الحوكمة والمخاطر">الحوكمة والمخاطر (6)</button></div>
+  <p class="count" id="count">19 أداة</p>
+
+  <div class="grid" id="grid" style="margin-top:14px">
+    <a class="card toolcard reveal" href="password-generator.html" data-cat="الحماية والتشفير" data-key="مولّد كلمات مرور وقوة الكسر مولّد كلمات مرور آمن مع قياس القوة وزمن الكسر المفترض. password-generator" style="text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0110 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M12 15v2"/></svg></div>
+      <h3>مولّد كلمات مرور وقوة الكسر</h3>
+      <p>مولّد كلمات مرور آمن مع قياس القوة وزمن الكسر المفترض.</p>
+      <div class="tag-list"><span class="tag">الحماية والتشفير</span></div>
+    </a>
+    <a class="card toolcard reveal" href="aes-encrypt.html" data-cat="الحماية والتشفير" data-key="تشفير نص aes-256-gcm تشفير وفك تشفير aes-256-gcm بكلمة سر عبر webcrypto. aes-encrypt" style="text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12h8M12 8v8"/></svg></div>
+      <h3>تشفير نص AES-256-GCM</h3>
+      <p>تشفير وفك تشفير AES-256-GCM بكلمة سر عبر WebCrypto.</p>
+      <div class="tag-list"><span class="tag">الحماية والتشفير</span></div>
+    </a>
+    <a class="card toolcard reveal" href="jwt-inspector.html" data-cat="الحماية والتشفير" data-key="فك jwt وفحص الانتهاء فك توكن jwt وفحص تاريخ الانتهاء والصلاحيات محليًا. jwt-inspector" style="text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v6M12 15v6M6 12H3M21 12h-3"/><circle cx="12" cy="12" r="3"/></svg></div>
+      <h3>فك JWT وفحص الانتهاء</h3>
+      <p>فك توكن JWT وفحص تاريخ الانتهاء والصلاحيات محليًا.</p>
+      <div class="tag-list"><span class="tag">الحماية والتشفير</span></div>
+    </a>
+    <a class="card toolcard reveal" href="encoding.html" data-cat="الحماية والتشفير" data-key="base64 وurl وhex تحويل base64 وurl-encode وhex مع دعم العربية. encoding" style="text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-4 6 4 6M16 6l4 6-4 6"/></svg></div>
+      <h3>Base64 وURL وHex</h3>
+      <p>تحويل Base64 وURL-encode وHex مع دعم العربية.</p>
+      <div class="tag-list"><span class="tag">الحماية والتشفير</span></div>
+    </a>
+    <a class="card toolcard reveal" href="hashing.html" data-cat="الحماية والتشفير" data-key="هاش sha-256 / sha-512 حساب ومقارنة بصمات sha-256 وsha-512. hashing" style="text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3l-2 18M16 3l-2 18"/></svg></div>
+      <h3>هاش SHA-256 / SHA-512</h3>
+      <p>حساب ومقارنة بصمات SHA-256 وSHA-512.</p>
+      <div class="tag-list"><span class="tag">الحماية والتشفير</span></div>
+    </a>
+    <a class="card toolcard reveal" href="secrets-scanner.html" data-cat="تحليل وفحص" data-key="كاشف أسرار مسربة في نص كشف مفاتيح وتوكنات وأرقام بطاقات في نص ملصوق. secrets-scanner" style="text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3"/><path d="M8.5 11h5"/></svg></div>
+      <h3>كاشف أسرار مسربة في نص</h3>
+      <p>كشف مفاتيح وتوكنات وأرقام بطاقات في نص ملصوق.</p>
+      <div class="tag-list"><span class="tag">تحليل وفحص</span></div>
+    </a>
+    <a class="card toolcard reveal" href="email-headers.html" data-cat="تحليل وفحص" data-key="محلّل هيدرز الإيميل تحليل هيدرز الإيميل: spf وdkim وdmarc ورحلة الرسالة. email-headers" style="text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M3 7.5l9 6 9-6"/></svg></div>
+      <h3>محلّل هيدرز الإيميل</h3>
+      <p>تحليل هيدرز الإيميل: SPF وDKIM وDMARC ورحلة الرسالة.</p>
+      <div class="tag-list"><span class="tag">تحليل وفحص</span></div>
+    </a>
+    <a class="card toolcard reveal" href="link-checker.html" data-cat="تحليل وفحص" data-key="كاشف الروابط المشبوهة تحليل رابط لكشف علامات التصيّد: punycode وhomoglyph وخدع النطاق. link-checker" style="text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 10-5.7-5.7L11 7"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 105.7 5.7L13 17"/></svg></div>
+      <h3>كاشف الروابط المشبوهة</h3>
+      <p>تحليل رابط لكشف علامات التصيّد: punycode وhomoglyph وخدع النطاق.</p>
+      <div class="tag-list"><span class="tag">تحليل وفحص</span></div>
+    </a>
+    <a class="card toolcard reveal" href="cidr-calculator.html" data-cat="الشبكات" data-key="حاسبة الشبكات الفرعية cidr حساب شبكة ipv4 من cidr: النطاق والبث والقناع وعدد الهوستات. cidr-calculator" style="text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1"/><rect x="14" y="4" width="7" height="6" rx="1"/><rect x="3" y="14" width="7" height="6" rx="1"/><rect x="14" y="14" width="7" height="6" rx="1"/><path d="M10 7h4M10 17h4"/></svg></div>
+      <h3>حاسبة الشبكات الفرعية CIDR</h3>
+      <p>حساب شبكة IPv4 من CIDR: النطاق والبث والقناع وعدد الهوستات.</p>
+      <div class="tag-list"><span class="tag">الشبكات</span></div>
+    </a>
+    <a class="card toolcard reveal" href="email-dns-records.html" data-cat="الشبكات" data-key="مولّد سجلات spf وdmarc وdkim توليد سجلات spf وdmarc وdkim جاهزة للنسخ. email-dns-records" style="text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v10H4z"/><path d="M4 7l8 6 8-6"/></svg></div>
+      <h3>مولّد سجلات SPF وDMARC وDKIM</h3>
+      <p>توليد سجلات SPF وDMARC وDKIM جاهزة للنسخ.</p>
+      <div class="tag-list"><span class="tag">الشبكات</span></div>
+    </a>
+    <a class="card toolcard reveal" href="firewall-rules.html" data-cat="الشبكات" data-key="مولّد قواعد جدار الحماية توليد قواعد ufw وiptables حسب الخدمات المفتوحة. firewall-rules" style="text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v6c0 4.4-3.4 7.5-8 8-4.6-.5-8-3.6-8-8V7z"/></svg></div>
+      <h3>مولّد قواعد جدار الحماية</h3>
+      <p>توليد قواعد ufw وiptables حسب الخدمات المفتوحة.</p>
+      <div class="tag-list"><span class="tag">الشبكات</span></div>
+    </a>
+    <a class="card toolcard reveal" href="wireguard-config.html" data-cat="الشبكات" data-key="مولّد إعداد wireguard مع qr توليد إعداد wireguard ومفاتيح حقيقية مع كارت qr محلي. wireguard-config" style="text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg></div>
+      <h3>مولّد إعداد WireGuard مع QR</h3>
+      <p>توليد إعداد WireGuard ومفاتيح حقيقية مع كارت QR محلي.</p>
+      <div class="tag-list"><span class="tag">الشبكات</span></div>
+    </a>
+    <a class="card toolcard reveal" href="risk-matrix.html" data-cat="الحوكمة والمخاطر" data-key="حاسبة مصفوفة المخاطر 5×5 تقييم مخاطر 5×5 مع تقرير قابل للتنزيل. risk-matrix" style="text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></div>
+      <h3>حاسبة مصفوفة المخاطر 5×5</h3>
+      <p>تقييم مخاطر 5×5 مع تقرير قابل للتنزيل.</p>
+      <div class="tag-list"><span class="tag">الحوكمة والمخاطر</span></div>
+    </a>
+    <a class="card toolcard reveal" href="cvss-calculator.html" data-cat="الحوكمة والمخاطر" data-key="حاسبة cvss 3.1 حساب درجة cvss 3.1 بالمعادلة الرسمية. cvss-calculator" style="text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8 8 0 1116 0"/><path d="M12 18l4-6"/></svg></div>
+      <h3>حاسبة CVSS 3.1</h3>
+      <p>حساب درجة CVSS 3.1 بالمعادلة الرسمية.</p>
+      <div class="tag-list"><span class="tag">الحوكمة والمخاطر</span></div>
+    </a>
+    <a class="card toolcard reveal" href="privacy-policy.html" data-cat="الحوكمة والمخاطر" data-key="مولّد سياسة خصوصية gdpr توليد سياسة خصوصية عربية بهيكل gdpr قابل للتعديل. privacy-policy" style="text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div>
+      <h3>مولّد سياسة خصوصية GDPR</h3>
+      <p>توليد سياسة خصوصية عربية بهيكل GDPR قابل للتعديل.</p>
+      <div class="tag-list"><span class="tag">الحوكمة والمخاطر</span></div>
+    </a>
+    <a class="card toolcard reveal" href="iso27001-readiness.html" data-cat="الحوكمة والمخاطر" data-key="فحص جاهزية iso 27001 استبيان جاهزية iso 27001:2022 مع نسبة وتقرير pdf. iso27001-readiness" style="text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div>
+      <h3>فحص جاهزية ISO 27001</h3>
+      <p>استبيان جاهزية ISO 27001:2022 مع نسبة وتقرير PDF.</p>
+      <div class="tag-list"><span class="tag">الحوكمة والمخاطر</span></div>
+    </a>
+    <a class="card toolcard reveal" href="../self-assessment.html" data-cat="الحوكمة والمخاطر" data-key="تقييم جاهزية شركتك 20 سؤال في 5 محاور مع درجة وتوصيات وتقرير pdf. self-assessment" style="text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4"/><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 16h8"/></svg></div>
+      <h3>تقييم جاهزية شركتك</h3>
+      <p>20 سؤال في 5 محاور مع درجة وتوصيات وتقرير PDF.</p>
+      <div class="tag-list"><span class="tag">الحوكمة والمخاطر</span></div>
+    </a>
+    <a class="card toolcard reveal" href="../domain-check.html" data-cat="تحليل وفحص" data-key="افحص دومينك دلوقتي فحص dns وspf وdmarc وdkim عبر dns-over-https. domain-check" style="text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.4 2.5 13.6 0 16M12 4c-2.5 2.4-2.5 13.6 0 16"/></svg></div>
+      <h3>افحص دومينك دلوقتي</h3>
+      <p>فحص DNS وSPF وDMARC وDKIM عبر DNS-over-HTTPS.</p>
+      <div class="tag-list"><span class="tag">تحليل وفحص</span></div>
+    </a>
+    <a class="card toolcard reveal" href="../policy.html" data-cat="الحوكمة والمخاطر" data-key="مولّد سياسة أمن المعلومات سياسة أمن معلومات عربية كاملة قابلة للتعديل وpdf. policy" style="text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16H7z"/><path d="M9.5 8h5M9.5 12h5M9.5 16h3"/></svg></div>
+      <h3>مولّد سياسة أمن المعلومات</h3>
+      <p>سياسة أمن معلومات عربية كاملة قابلة للتعديل وPDF.</p>
+      <div class="tag-list"><span class="tag">الحوكمة والمخاطر</span></div>
+    </a>
+  </div>
+  <div class="empty" id="empty" hidden>مفيش أداة مطابقة للبحث. جرّب كلمة تانية أو اختار «الكل».</div>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="../lab.html">المعمل</a>
+    <a href="../index.html">الرئيسية</a>
+    <a href="../self-assessment.html">تقييم الجاهزية</a>
+    <a href="../domain-check.html">فحص دومين</a>
+    <a href="../tools.html">الدليل</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    واتساب: <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">01008013940</a> ·
+    بريد: <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+</footer>
+<script src="../assets/cyber.js"></script>
+<script>
+const cards = [...document.querySelectorAll('.toolcard')];
+const search = document.getElementById('search');
+const countEl = document.getElementById('count');
+const emptyEl = document.getElementById('empty');
+let cat = 'all';
+function apply(){
+  const q = search.value.trim().toLowerCase();
+  let shown = 0;
+  cards.forEach(c => {
+    const okCat = cat === 'all' || c.dataset.cat === cat;
+    const okQ = !q || c.dataset.key.includes(q);
+    const vis = okCat && okQ;
+    c.style.display = vis ? '' : 'none';
+    if (vis) shown++;
+  });
+  countEl.textContent = shown + ' أداة' + (cat === 'all' ? '' : ' في ' + cat);
+  emptyEl.hidden = shown !== 0;
+}
+search.addEventListener('input', apply);
+document.querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', () => {
+  document.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+  ch.classList.add('active'); cat = ch.dataset.cat; apply();
+}));
+apply();
+</script>
+</body>
+</html>

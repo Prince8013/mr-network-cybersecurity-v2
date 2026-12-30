@@ -1,0 +1,49 @@
+Mr Network License 1.0
+======================
+
+Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي) — Mr Network.
+All rights reserved.
+
+Origin and authorship
+---------------------
+Every file in this repository that carries the line "Mr Network License 1.0"
+(the launcher, the interface, the Mr Network tools and these pages) was created
+by Ahmed Hamdi. Credit line: "ابتكار وتنفيذ المهندس أحمد حمدي".
+
+Permissions
+-----------
+1. You may read, run and use this software for personal, educational and
+   internal evaluation purposes, free of charge.
+2. You may quote short excerpts with clear attribution to the author and a link
+   to the original repository.
+
+Restrictions
+------------
+1. You may not publish, redistribute, sublicense, sell, rent or otherwise make
+   this software or a substantial part of it available to third parties without
+   the author's prior written permission.
+2. You may not remove, alter or hide the copyright notices, the license header
+   in any file, or the author's name from the interface.
+3. You may not present this software, its ideas, its design or its tools as your
+   own work, or claim authorship of them.
+4. You may not use the Mr Network name, logo or author's name to endorse a
+   derived product without written permission.
+
+Third-party components
+----------------------
+Third-party tools and data referenced by this project keep their own licenses
+and are not covered by this license. See THIRD-PARTY-NOTICES.md.
+
+No warranty
+-----------
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM, OUT OF
+OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Responsible use
+---------------
+The security tools are meant for testing systems you own or are explicitly
+authorized in writing to test. Using them against systems without permission is
+illegal in Egypt and in most countries and is not permitted by this license.

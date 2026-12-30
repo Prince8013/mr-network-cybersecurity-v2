@@ -1,0 +1,6 @@
+<form id="f" onsubmit="return false">
+  <label class="fl" for="raw">الصق رأس الرسالة كامل (Show original / عرض المصدر) — الهيدرات بس كفاية</label>
+  <textarea class="f" id="raw" style="min-height:220px;direction:ltr;text-align:left" placeholder="Received: from mail.example.net (mail.example.net [45.33.32.156])&#10;Authentication-Results: mx.google.com; spf=pass ...&#10;From: &quot;Support&quot; &lt;support@example.net&gt;&#10;Reply-To: help@example-help.top&#10;Subject: Verify your account"></textarea>
+  <div class="btn-row"><button id="run">حلّل الرسالة</button><button class="ghost" id="dl">تحميل JSON</button></div>
+</form>
+<p class="mn-note">بيقرا نتائج SPF/DKIM/DMARC من هيدر Authentication-Results، ويقارن دومين From مع Return-Path وReply-To، ويرتّب سلسلة الاستلام مع عناوين IP — وكل ده محلي.</p>

@@ -1,0 +1,10 @@
+<form id="f" onsubmit="return false">
+  <div class="mn-inline">
+    <div>
+      <label class="fl" for="domain">النطاق الأساسي</label>
+      <input type="text" class="f" id="domain" value="example.com" placeholder="example.com" style="direction:ltr;text-align:left" autocomplete="off">
+    </div>
+  </div>
+  <div class="btn-row"><button id="run">افحص النطاقات الفرعية</button><button class="ghost" id="dl">تحميل JSON</button></div>
+</form>
+<p class="mn-note">بيفحص أسماء فرعية شائعة (dev، staging، blog، cdn…) عبر DNS-over-HTTPS، وبيشوف CNAME بيشاور على خدمة استضافة معروفة، وهل هدفه لسه موجود. الاسم اللي CNAME بتاعه بيشاور على خدمة مش موجودة = مرشح للاستيلاء عليه.</p>

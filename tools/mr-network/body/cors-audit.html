@@ -1,0 +1,13 @@
+<form id="f" onsubmit="return false">
+  <div class="mn-inline">
+    <div>
+      <label class="fl" for="url">رابط API (اختبار مباشر من متصفحك)</label>
+      <input type="text" class="f" id="url" placeholder="https://api.example.com/data" style="direction:ltr;text-align:left" autocomplete="off">
+    </div>
+  </div>
+  <div class="btn-row"><button id="probe">اختبر من المتصفح</button></div>
+  <label class="fl" for="hdrs" style="margin-top:22px">أو الصق هيدرات الرد (لتحليل كامل لـ CORS)</label>
+  <textarea class="f" id="hdrs" style="min-height:140px;direction:ltr;text-align:left" placeholder="access-control-allow-origin: *&#10;access-control-allow-credentials: true"></textarea>
+  <div class="btn-row"><button id="run">حلّل الهيدرات</button><button class="ghost" id="dl">تحميل JSON</button></div>
+</form>
+<p class="mn-note">الاختبار المباشر بيبعت طلب GET من متصفحك فعلًا: لو رجع بيانات يبقى الدومين ده بيسمح لموقعنا يقرا منه؛ لو اترفض يبقى مش مسموح. المتصفح مش بيوريك سبب الرفض بالتفصيل، عشان كده التحليل الكامل بيجي من الهيدرات الملصوقة.</p>

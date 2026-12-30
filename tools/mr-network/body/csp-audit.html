@@ -1,0 +1,6 @@
+<form id="f" onsubmit="return false">
+  <label class="fl" for="pol">سياسة CSP (قيمة هيدر Content-Security-Policy كاملة)</label>
+  <textarea class="f" id="pol" style="min-height:130px;direction:ltr;text-align:left" placeholder="default-src 'self'; script-src 'self' 'unsafe-inline'; object-src 'none'"></textarea>
+  <div class="btn-row"><button id="run">حلّل السياسة</button><button class="ghost" id="dl">تحميل JSON</button></div>
+</form>
+<p class="mn-note">بيفك التوجيهات، ويقيّم المخاطر: unsafe-inline، unsafe-eval، النجمة، غياب object-src/base-uri/frame-ancestors، والاعتماد على nonce/hash. السياسة بتتفك محليًا.</p>

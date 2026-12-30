@@ -1,0 +1,10 @@
+<form id="f" onsubmit="return false">
+  <div class="mn-inline">
+    <div>
+      <label class="fl" for="addr">عنوان IPv6 (بأي صيغة، مع /البادئة اختياري)</label>
+      <input type="text" class="f" id="addr" value="2001:db8:85a3::8a2e:370:7334/64" placeholder="2001:db8::1/64" style="direction:ltr;text-align:left" autocomplete="off">
+    </div>
+  </div>
+  <div class="btn-row"><button id="run">حلّل العنوان</button><button class="ghost" id="dl">تحميل JSON</button></div>
+</form>
+<p class="mn-note">بيفك العنوان للصيغة الكاملة والمختصرة، ويحدد النوع (عام / محلي / link-local / multicast)، وشبكة البادئة، وعدد عناوين الأجهزة، وصيغة ip6.arpa للـ DNS العكسي، ولو IPv4-mapped بيطلّع العنوان الأصلي.</p>

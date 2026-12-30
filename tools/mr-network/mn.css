@@ -47,6 +47,7 @@
   .mn-kv{grid-template-columns:1fr;gap:2px 0}
   .mn-kv dd{margin-bottom:8px}
   .mn-tbl th,.mn-tbl td{padding:6px 7px;font-size:.76rem}
+  .mn-tbl td.ltr{white-space:nowrap}
   button{padding:11px 18px;font-size:.86rem}
   .mn-panel{padding:14px}
 }

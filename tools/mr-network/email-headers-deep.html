@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتنفيذ المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. الاستخدام الشخصي مسموح؛ النشر أو إعادة التوزيع بإذن كتابي.
+  الأداة دي بتشتغل بالكامل في المتصفح: مفيش سيرفر، ومفيش أي بيانات بتتبعت لأي مكان غير استعلامات DNS العامة اللي بتكتبها بنفسك.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محلل مسار الإيميل — Mr Network Cybersecurity</title>
+<meta name="description" content="يرتّب قفزات تسليم الرسالة زمنيًا ويحسب تأخير كل قفزة وزمن العبور الكلي، ويقرا X-Originating-IP وX-Mailer وX-Spam-Status، ويقارن دومين Message-ID بدومين المرسل.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="محلل مسار الإيميل — Mr Network">
+<meta property="og:description" content="يرتّب قفزات تسليم الرسالة زمنيًا ويحسب تأخير كل قفزة وزمن العبور الكلي، ويقرا X-Originating-IP وX-Mailer وX-Spam-Status، ويقارن دومين Message-ID بدومين المرسل.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="mn.css">
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../tools.html">الدليل</a></li>
+    <li><a href="../../index.html#contact">تواصل</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">أدوات Mr Network · بريد إلكتروني · يعمل بالكامل في المتصفح</div>
+    <h1>محلل مسار الإيميل</h1>
+    <p>المسار هو اللي بيحكي حقيقة الرسالة. الأداة بترتّب القفزات بالوقت، وبتطلع التأخير بين كل قفزة واللي قبلها (قفزة أكتر من 5 دقايق = قايمة انتظار أو إعادة محاولة)، وبتكشف الرسائل المبعوتة بسكربت والتعليم كسبام.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <label class="fl" for="raw">الصق رأس الرسالة كامل (Show original / عرض المصدر)</label>
+  <textarea class="f" id="raw" style="min-height:200px;direction:ltr;text-align:left" placeholder="Received: from mail.example.net ...&#10;From: ...&#10;Date: ..."></textarea>
+  <div class="btn-row"><button id="run">حلّل المسار</button><button class="ghost" id="dl">تحميل JSON</button></div>
+</form>
+<p class="mn-note">بيرتّب قفزات التسليم بالوقت ويحسب تأخير كل قفزة بالثواني، ويقرا X-Originating-IP وX-Mailer وX-Spam-Status، ويقارن دومين Message-ID بدومين المرسل، وبيطلع إجمالي زمن العبور — كله محلي.</p>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتنفيذ المهندس أحمد حمدي. الأداة بتشتغل بالكامل في متصفحك، ومفيش أي بيانات بتتبعت لأي سيرفر تابع لنا.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="../../index.html">الرئيسية</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../tools.html">الدليل</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+  </div>
+  <div class="footer-copy">© 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013</div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="mn.js"></script>
+<script src="mn-lib.js"></script>
+<script src="mn-lib2.js"></script>
+<script src="js/email-headers-deep.js"></script>
+</body>
+</html>

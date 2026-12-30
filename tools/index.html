@@ -10,12 +10,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>معمل الأدوات — Mr Network Cybersecurity</title>
-<meta name="description" content="41 أداة أمن سيبراني تعمل بالكامل في المتصفح: أدوات Mr Network (DNS، شهادات، بريد، ويب، تشفير) + تشفير، تحليل، شبكات، وحوكمة — بدون سيرفر وبدون بيانات وهمية.">
+<meta name="description" content="51 أداة أمن سيبراني تعمل بالكامل في المتصفح: أدوات Mr Network (DNS، شهادات، بريد، ويب، تشفير) + تشفير، تحليل، شبكات، وحوكمة — بدون سيرفر وبدون بيانات وهمية.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity/tools/index.html">
 <link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity/tools/index.html">
-<meta property="og:title" content="معمل الأدوات — 41 أداة أمن سيبراني">
-<meta property="og:description" content="41 أداة تعمل في المتصفح بالكامل، بلا سيرفر ولا API key.">
+<meta property="og:title" content="معمل الأدوات — 51 أداة أمن سيبراني">
+<meta property="og:description" content="51 أداة تعمل في المتصفح بالكامل، بلا سيرفر ولا API key.">
 <meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity/assets/og.png">
@@ -61,14 +61,14 @@
 
 <main class="tool-shell">
   <div class="tool-head">
-    <div class="section-tag">معمل الأدوات · 41 أداة · كلها محلية</div>
+    <div class="section-tag">معمل الأدوات · 51 أداة · كلها محلية</div>
     <h1>كل <span style="color:var(--cyan)">الأدوات</span> في مكان واحد</h1>
     <p>كل أداة بتشتغل جوه متصفحك: مفيش سيرفر، مفيش حساب، ومفيش بيانات بتتبعت لأي مكان. أي أداة محتاجة إنترنت مكتوب عليها.</p>
   </div>
 
   <input id="search" type="search" placeholder="ابحث باسم الأداة أو الكلمة المفتاحية… (مثال: تشفير، DNS، مخاطر)" autocomplete="off">
-  <div class="chips"><button class="chip active" data-cat="أدوات Mr Network">أدوات Mr Network (22)</button><button class="chip" data-cat="all">الكل (41)</button><button class="chip" data-cat="الحماية والتشفير">الحماية والتشفير (5)</button><button class="chip" data-cat="تحليل وفحص">تحليل وفحص (4)</button><button class="chip" data-cat="الشبكات">الشبكات (4)</button><button class="chip" data-cat="الحوكمة والمخاطر">الحوكمة والمخاطر (6)</button></div>
-  <p class="count" id="count">22 أداة في أدوات Mr Network</p>
+  <div class="chips"><button class="chip active" data-cat="أدوات Mr Network">أدوات Mr Network (32)</button><button class="chip" data-cat="all">الكل (51)</button><button class="chip" data-cat="الحماية والتشفير">الحماية والتشفير (5)</button><button class="chip" data-cat="تحليل وفحص">تحليل وفحص (4)</button><button class="chip" data-cat="الشبكات">الشبكات (4)</button><button class="chip" data-cat="الحوكمة والمخاطر">الحوكمة والمخاطر (6)</button></div>
+  <p class="count" id="count">32 أداة في أدوات Mr Network</p>
 
   <div class="grid" id="grid" style="margin-top:14px">
     <a class="card toolcard reveal" href="mr-network/dns-browser.html" data-cat="أدوات Mr Network" data-key="مستعرض سجلات dns مستعرض سجلات dns بكل الأنواع a وaaaa وmx وtxt وns وcaa وsoa مع ttl وتصدير json — استعلام مباشر من متصفحك عبر cloudflare أو google، بدون مفتاح وبدون سيرفر. dns-browser" style="--glow:#00e5ff;text-decoration:none">
@@ -203,7 +203,66 @@
       <p>يحسب كود المصادقة الثنائية من مواصفة RFC 6238 (TOTP/HOTP) بمفتاحك Base32، مع عدّاد تنازلي والأكواد الجاية.</p>
       <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
     </a>
-
+    <a class="card toolcard reveal" href="mr-network/email-headers-deep.html" data-cat="أدوات Mr Network" data-key="محلل مسار الإيميل يرتّب قفزات تسليم الرسالة زمنيًا ويحسب تأخير كل قفزة وزمن العبور الكلي، ويقرا x-originating-ip وx-mailer وx-spam-status، ويقارن دومين message-id بدومين المرسل. email-headers-deep" style="--glow:#00e5ff;text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M3 7.5l9 6 9-6"/></svg></div>
+      <h3>محلل مسار الإيميل <span class="pill ok">مبني ومتجرَّب</span></h3>
+      <p>يرتّب قفزات تسليم الرسالة زمنيًا ويحسب تأخير كل قفزة وزمن العبور الكلي، ويقرا X-Originating-IP وX-Mailer وX-Spam-Status، ويقارن دومين Message-ID بدومين المرسل.</p>
+      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
+    </a>
+    <a class="card toolcard reveal" href="mr-network/ratelimit-inspector.html" data-cat="أدوات Mr Network" data-key="فاحص حدود المعدل يقرا ratelimit-* وx-ratelimit-* وretry-after، ويحسب نسبة استهلاك الحصة ووقت التجديد، ويحذّرك لو الحصة خلصت أو فيه حجب مؤقت. ratelimit-inspector" style="--glow:#00ff88;text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8 8 0 1116 0"/><path d="M12 18l4-6"/></svg></div>
+      <h3>فاحص حدود المعدل <span class="pill ok">مبني ومتجرَّب</span></h3>
+      <p>يقرا RateLimit-* وX-RateLimit-* وRetry-After، ويحسب نسبة استهلاك الحصة ووقت التجديد، ويحذّرك لو الحصة خلصت أو فيه حجب مؤقت.</p>
+      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
+    </a>
+    <a class="card toolcard reveal" href="mr-network/sha-compare.html" data-cat="أدوات Mr Network" data-key="مقارن بصمات الملفات يتحقق من ملف أو نص مقابل بصمة منشورة: يتعرف على الخوارزمية من طول البصمة ويحسب md5 وsha-1 وsha-256 وsha-384 وsha-512 ويقارن. sha-compare" style="--glow:#00e5ff;text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h7l3 3v13H7z"/><path d="M10 12h4M10 16h4"/></svg></div>
+      <h3>مقارن بصمات الملفات <span class="pill ok">مبني ومتجرَّب</span></h3>
+      <p>يتحقق من ملف أو نص مقابل بصمة منشورة: يتعرف على الخوارزمية من طول البصمة ويحسب MD5 وSHA-1 وSHA-256 وSHA-384 وSHA-512 ويقارن.</p>
+      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
+    </a>
+    <a class="card toolcard reveal" href="mr-network/passphrase-generator.html" data-cat="أدوات Mr Network" data-key="مولّد عبارات المرور عبارة مرور من 4–8 كلمات بعشوائية تشفيرية (crypto.getrandomvalues) مع إنتروبيا محسوبة وزمن كسر تقديري — أسهل في الحفظ وأقوى من كلمة قصيرة معقدة. passphrase-generator" style="--glow:#00ff88;text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="3"/><path d="M11 12h9M17 12v3"/></svg></div>
+      <h3>مولّد عبارات المرور <span class="pill ok">مبني ومتجرَّب</span></h3>
+      <p>عبارة مرور من 4–8 كلمات بعشوائية تشفيرية (crypto.getRandomValues) مع إنتروبيا محسوبة وزمن كسر تقديري — أسهل في الحفظ وأقوى من كلمة قصيرة معقدة.</p>
+      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
+    </a>
+    <a class="card toolcard reveal" href="mr-network/vlsm-planner.html" data-cat="أدوات Mr Network" data-key="مخطّط الشبكات الفرعية vlsm من شبكة أساسية وقايمة احتياجات (اسم = عدد أجهزة) يطلّع تقسيم vlsm صحيح: الشبكة والقناع وأول وآخر عنوان والبث والأجهزة المتاحة. vlsm-planner" style="--glow:#00e5ff;text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1"/><rect x="14" y="4" width="7" height="6" rx="1"/><path d="M6.5 10v8M17.5 10v8M6.5 14h11"/></svg></div>
+      <h3>مخطّط الشبكات الفرعية VLSM <span class="pill ok">مبني ومتجرَّب</span></h3>
+      <p>من شبكة أساسية وقايمة احتياجات (اسم = عدد أجهزة) يطلّع تقسيم VLSM صحيح: الشبكة والقناع وأول وآخر عنوان والبث والأجهزة المتاحة.</p>
+      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
+    </a>
+    <a class="card toolcard reveal" href="mr-network/encoding-lab.html" data-cat="أدوات Mr Network" data-key="فك الترميزات المتسلسل يكتشف نوع الترميز تلقائيًا (base64/base64url/hex/url/html entities/unicode escapes) ويفكّه طبقة ورا طبقة، وبيحوّل للنص الأصلي بكل الأنواع. encoding-lab" style="--glow:#00ff88;text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-4 6 4 6M16 6l4 6-4 6"/></svg></div>
+      <h3>فك الترميزات المتسلسل <span class="pill ok">مبني ومتجرَّب</span></h3>
+      <p>يكتشف نوع الترميز تلقائيًا (Base64/Base64URL/Hex/URL/HTML entities/Unicode escapes) ويفكّه طبقة ورا طبقة، وبيحوّل للنص الأصلي بكل الأنواع.</p>
+      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
+    </a>
+    <a class="card toolcard reveal" href="mr-network/spf-flattener.html" data-cat="أدوات Mr Network" data-key="تسطيح سجل spf يجمع كل الـ include في سجل spf واحد مسطّح (ip4/ip6)، ويوريك عدد الاستعلامات قبل وبعد — حل مشكلة «too many dns lookups». spf-flattener" style="--glow:#00e5ff;text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4"/></svg></div>
+      <h3>تسطيح سجل SPF <span class="pill ok">مبني ومتجرَّب</span></h3>
+      <p>يجمع كل الـ include في سجل SPF واحد مسطّح (ip4/ip6)، ويوريك عدد الاستعلامات قبل وبعد — حل مشكلة «too many DNS lookups».</p>
+      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
+    </a>
+    <a class="card toolcard reveal" href="mr-network/mail-posture.html" data-cat="أدوات Mr Network" data-key="لوحة جاهزية البريد يفحص mx وspf وdmarc وdkim على المُحدِّدات الشائعة، ويدّي درجة من 100 وأولويات الإصلاح مرتبة. mail-posture" style="--glow:#00ff88;text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v6c0 4.4-3.4 7.5-8 8-4.6-.5-8-3.6-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h3>لوحة جاهزية البريد <span class="pill ok">مبني ومتجرَّب</span></h3>
+      <p>يفحص MX وSPF وDMARC وDKIM على المُحدِّدات الشائعة، ويدّي درجة من 100 وأولويات الإصلاح مرتبة.</p>
+      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
+    </a>
+    <a class="card toolcard reveal" href="mr-network/csp-builder.html" data-cat="أدوات Mr Network" data-key="مولّد سياسة csp يبني سياسة csp جاهزة من اختياراتك (سكربتات، ستايل، صور، إطارات) بالشكل الصح، ويقيّمها بنفس محرك التحليل، ويحذّرك من unsafe-inline. csp-builder" style="--glow:#00e5ff;text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v6c0 4.4-3.4 7.5-8 8-4.6-.5-8-3.6-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h3>مولّد سياسة CSP <span class="pill ok">مبني ومتجرَّب</span></h3>
+      <p>يبني سياسة CSP جاهزة من اختياراتك (سكربتات، ستايل، صور، إطارات) بالشكل الصح، ويقيّمها بنفس محرك التحليل، ويحذّرك من unsafe-inline.</p>
+      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
+    </a>
+    <a class="card toolcard reveal" href="mr-network/dns-propagation.html" data-cat="أدوات Mr Network" data-key="فحص انتشار dns يسأل نفس السجل من أكتر من مُحلِّل عام (cloudflare وgoogle) ويقارن الردود وttl وزمن الاستجابة ليكشف فروق الانتشار. dns-propagation" style="--glow:#00ff88;text-decoration:none">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.4 2.5 13.6 0 16M12 4c-2.5 2.4-2.5 13.6 0 16"/></svg></div>
+      <h3>فحص انتشار DNS <span class="pill ok">مبني ومتجرَّب</span></h3>
+      <p>يسأل نفس السجل من أكتر من مُحلِّل عام (Cloudflare وGoogle) ويقارن الردود وTTL وزمن الاستجابة ليكشف فروق الانتشار.</p>
+      <div class="tag-list"><span class="tag">Mr Network License</span><span class="tag">جوه المتصفح</span><span class="tag">بدون سيرفر</span></div>
+    </a>
     <a class="card toolcard reveal" href="password-generator.html" data-cat="الحماية والتشفير" data-key="مولّد كلمات مرور وقوة الكسر مولّد كلمات مرور آمن مع قياس القوة وزمن الكسر المفترض. password-generator" style="text-decoration:none">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0110 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M12 15v2"/></svg></div>
       <h3>مولّد كلمات مرور وقوة الكسر</h3>

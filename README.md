@@ -71,14 +71,14 @@
 
 | الأداة | بتعمل إيه | الشارة |
 |---|---|---|
-| [مستعرض سجلات DNS](https://mr-network-lab.surge.sh/tools/mr-network/dns-browser.html) | كل أنواع السجلات (A/AAAA/MX/TXT/NS/CAA/SOA) باستعلام مباشر عبر DNS-over-HTTPS. | **Mr Network** |
-| [فحص DNSSEC](https://mr-network-lab.surge.sh/tools/mr-network/dnssec-audit.html) | هل النطاق موقّع فعلًا؟ DS وDNSKEY وAD flag من المُحلِّل. | **Mr Network** |
-| [فحص انتشار DNS](https://mr-network-lab.surge.sh/tools/mr-network/dns-propagation.html) | نفس السجل من Cloudflare وGoogle مع مقارنة القيم والـ TTL. | **Mr Network** |
-| [صائد النطاقات المشابهة](https://mr-network-lab.surge.sh/tools/mr-network/typosquat-hunter.html) | يولّد بدائل نطاقك ويفحصها ليكشف المسجّل منها. | **Mr Network** |
-| [كشف الاستيلاء على النطاقات الفرعية](https://mr-network-lab.surge.sh/tools/mr-network/subdomain-takeover.html) | أسماء فرعية شائعة وCNAME على خدمات استضافة قابلة للاستيلاء. | **Mr Network** |
+| [مستعرض سجلات DNS](https://mr-network-lab.surge.sh/tools/mr-network/dns-browser.html) | كل أنواع السجلات (A/AAAA/MX/TXT/NS/CAA/SOA) باستعلام مباشر عبر DNS-over-HTTPS. | **Mr&nbsp;Network** |
+| [فحص DNSSEC](https://mr-network-lab.surge.sh/tools/mr-network/dnssec-audit.html) | هل النطاق موقّع فعلًا؟ DS وDNSKEY وAD flag من المُحلِّل. | **Mr&nbsp;Network** |
+| [فحص انتشار DNS](https://mr-network-lab.surge.sh/tools/mr-network/dns-propagation.html) | نفس السجل من Cloudflare وGoogle مع مقارنة القيم والـ TTL. | **Mr&nbsp;Network** |
+| [صائد النطاقات المشابهة](https://mr-network-lab.surge.sh/tools/mr-network/typosquat-hunter.html) | يولّد بدائل نطاقك ويفحصها ليكشف المسجّل منها. | **Mr&nbsp;Network** |
+| [كشف الاستيلاء على النطاقات الفرعية](https://mr-network-lab.surge.sh/tools/mr-network/subdomain-takeover.html) | أسماء فرعية شائعة وCNAME على خدمات استضافة قابلة للاستيلاء. | **Mr&nbsp;Network** |
 | [افحص دومينك دلوقتي](https://mr-network-lab.surge.sh/domain-check.html) | فحص شامل لـ A وMX وSPF وDMARC وDKIM وCAA بدرجة من 100. | مفتوح |
-| [فحص عمر وثقة النطاق](https://mr-network-lab.surge.sh/tools/mr-network/domain-age.html) | تاريخ التسجيل والانتهاء والمسجّل من RDAP مع حكم: خطر عالي ولا حذر ولا مطمئن. | **Mr Network** |
-| [كاشف النطاقات الفرعية من الشهادات](https://mr-network-lab.surge.sh/tools/mr-network/crt-subdomains.html) | كل اسم ظهر في شهادات TLS لنطاقك عبر crt.sh — بحد أقصى ٢٠٠ اسم. | **Mr Network** |
+| [فحص عمر وثقة النطاق](https://mr-network-lab.surge.sh/tools/mr-network/domain-age.html) | تاريخ التسجيل والانتهاء والمسجّل من RDAP مع حكم: خطر عالي ولا حذر ولا مطمئن. | **Mr&nbsp;Network** |
+| [كاشف النطاقات الفرعية من الشهادات](https://mr-network-lab.surge.sh/tools/mr-network/crt-subdomains.html) | كل اسم ظهر في شهادات TLS لنطاقك عبر crt.sh — بحد أقصى ٢٠٠ اسم. | **Mr&nbsp;Network** |
 
 ### البريد الإلكتروني (9 أداة)
 
@@ -86,13 +86,13 @@ SPF وDMARC وDKIM وتحليل الرسائل وجاهزية بريد نطاق�
 
 | الأداة | بتعمل إيه | الشارة |
 |---|---|---|
-| [فحص SPF](https://mr-network-lab.surge.sh/tools/mr-network/spf-audit.html) | يفك السجل ويتبع include ويعدّ الاستعلامات مقابل حد الـ10. | **Mr Network** |
-| [فحص DMARC](https://mr-network-lab.surge.sh/tools/mr-network/dmarc-audit.html) | كل وسوم السياسة مع درجة وحرف وتفسير كل ملاحظة. | **Mr Network** |
-| [فحص مفتاح DKIM](https://mr-network-lab.surge.sh/tools/mr-network/dkim-audit.html) | يقرا المفتاح ويحسب حجمه الحقيقي ويكشف المفتاح الملغي. | **Mr Network** |
-| [تحليل إيميل مشبوه](https://mr-network-lab.surge.sh/tools/mr-network/email-auth.html) | SPF وDKIM وDMARC ومقارنة From وReturn-Path وReply-To. | **Mr Network** |
-| [محلل مسار الإيميل](https://mr-network-lab.surge.sh/tools/mr-network/email-headers-deep.html) | قفزات التسليم بالوقت وتأخير كل قفزة وزمن العبور الكلي. | **Mr Network** |
-| [تسطيح سجل SPF](https://mr-network-lab.surge.sh/tools/mr-network/spf-flattener.html) | يجمع الـ include في سجل واحد مسطّح بدل مشكلة «too many lookups». | **Mr Network** |
-| [لوحة جاهزية البريد](https://mr-network-lab.surge.sh/tools/mr-network/mail-posture.html) | درجة من 100 لـ MX وSPF وDMARC وDKIM مع أولويات الإصلاح. | **Mr Network** |
+| [فحص SPF](https://mr-network-lab.surge.sh/tools/mr-network/spf-audit.html) | يفك السجل ويتبع include ويعدّ الاستعلامات مقابل حد الـ10. | **Mr&nbsp;Network** |
+| [فحص DMARC](https://mr-network-lab.surge.sh/tools/mr-network/dmarc-audit.html) | كل وسوم السياسة مع درجة وحرف وتفسير كل ملاحظة. | **Mr&nbsp;Network** |
+| [فحص مفتاح DKIM](https://mr-network-lab.surge.sh/tools/mr-network/dkim-audit.html) | يقرا المفتاح ويحسب حجمه الحقيقي ويكشف المفتاح الملغي. | **Mr&nbsp;Network** |
+| [تحليل إيميل مشبوه](https://mr-network-lab.surge.sh/tools/mr-network/email-auth.html) | SPF وDKIM وDMARC ومقارنة From وReturn-Path وReply-To. | **Mr&nbsp;Network** |
+| [محلل مسار الإيميل](https://mr-network-lab.surge.sh/tools/mr-network/email-headers-deep.html) | قفزات التسليم بالوقت وتأخير كل قفزة وزمن العبور الكلي. | **Mr&nbsp;Network** |
+| [تسطيح سجل SPF](https://mr-network-lab.surge.sh/tools/mr-network/spf-flattener.html) | يجمع الـ include في سجل واحد مسطّح بدل مشكلة «too many lookups». | **Mr&nbsp;Network** |
+| [لوحة جاهزية البريد](https://mr-network-lab.surge.sh/tools/mr-network/mail-posture.html) | درجة من 100 لـ MX وSPF وDMARC وDKIM مع أولويات الإصلاح. | **Mr&nbsp;Network** |
 | [محلّل هيدرز الإيميل](https://mr-network-lab.surge.sh/tools/email-headers.html) | تحليل هيدرات الرسالة ورحلة التسليم بالعربي. | مفتوح |
 | [مولّد سجلات SPF وDMARC وDKIM](https://mr-network-lab.surge.sh/tools/email-dns-records.html) | سجلات جاهزة للنسخ من إعدادات بسيطة. | مفتوح |
 
@@ -102,17 +102,17 @@ SPF وDMARC وDKIM وتحليل الرسائل وجاهزية بريد نطاق�
 
 | الأداة | بتعمل إيه | الشارة |
 |---|---|---|
-| [تدقيق هيدرات الأمان](https://mr-network-lab.surge.sh/tools/mr-network/headers-audit.html) | 9 هيدرات أمان بدرجة من 100 وسبب كل واحد. | **Mr Network** |
-| [تحليل سياسة CSP](https://mr-network-lab.surge.sh/tools/mr-network/csp-audit.html) | يفك التوجيهات ويقيّم unsafe-inline والناقص بالخطورة. | **Mr Network** |
-| [مولّد سياسة CSP](https://mr-network-lab.surge.sh/tools/mr-network/csp-builder.html) | سياسة جاهزة بالشكل الصح مع تقييم فوري وتحذيرات. | **Mr Network** |
-| [تدقيق الكوكيز](https://mr-network-lab.surge.sh/tools/mr-network/cookie-audit.html) | Secure وHttpOnly وSameSite وقواعد __Host- لكل كوكي. | **Mr Network** |
-| [تدقيق CORS](https://mr-network-lab.surge.sh/tools/mr-network/cors-audit.html) | اختبار مباشر من المتصفح + تحليل هيدرات الوصول. | **Mr Network** |
-| [تحليل سلسلة التحويل](https://mr-network-lab.surge.sh/tools/mr-network/redirect-chain.html) | الخطوات بأكوادها ويكشف الهبوط لـ HTTP والحلقات. | **Mr Network** |
-| [كشف التقنيات](https://mr-network-lab.surge.sh/tools/mr-network/tech-detect.html) | السيرفر وCMS والأطر من الهيدرات وكود الصفحة. | **Mr Network** |
+| [تدقيق هيدرات الأمان](https://mr-network-lab.surge.sh/tools/mr-network/headers-audit.html) | 9 هيدرات أمان بدرجة من 100 وسبب كل واحد. | **Mr&nbsp;Network** |
+| [تحليل سياسة CSP](https://mr-network-lab.surge.sh/tools/mr-network/csp-audit.html) | يفك التوجيهات ويقيّم unsafe-inline والناقص بالخطورة. | **Mr&nbsp;Network** |
+| [مولّد سياسة CSP](https://mr-network-lab.surge.sh/tools/mr-network/csp-builder.html) | سياسة جاهزة بالشكل الصح مع تقييم فوري وتحذيرات. | **Mr&nbsp;Network** |
+| [تدقيق الكوكيز](https://mr-network-lab.surge.sh/tools/mr-network/cookie-audit.html) | Secure وHttpOnly وSameSite وقواعد __Host- لكل كوكي. | **Mr&nbsp;Network** |
+| [تدقيق CORS](https://mr-network-lab.surge.sh/tools/mr-network/cors-audit.html) | اختبار مباشر من المتصفح + تحليل هيدرات الوصول. | **Mr&nbsp;Network** |
+| [تحليل سلسلة التحويل](https://mr-network-lab.surge.sh/tools/mr-network/redirect-chain.html) | الخطوات بأكوادها ويكشف الهبوط لـ HTTP والحلقات. | **Mr&nbsp;Network** |
+| [كشف التقنيات](https://mr-network-lab.surge.sh/tools/mr-network/tech-detect.html) | السيرفر وCMS والأطر من الهيدرات وكود الصفحة. | **Mr&nbsp;Network** |
 | [كاشف الروابط المشبوهة](https://mr-network-lab.surge.sh/tools/link-checker.html) | علامات التصيّد: punycode وhomoglyph وخدع النطاق. | مفتوح |
 | [كاشف أسرار مسربة](https://mr-network-lab.surge.sh/tools/secrets-scanner.html) | مفاتيح وتوكنات وأرقام بطاقات مخبّاة في نص. | مفتوح |
-| [فاحص عنوان .onion](https://mr-network-lab.surge.sh/tools/mr-network/onion-checker.html) | يتحقق من الطول والحروف وبايت النسخة وchecksum بـSHA3-256 — أوفلاين بالكامل. | **Mr Network** |
-| [أرشيف الصفحة](https://mr-network-lab.surge.sh/tools/mr-network/wayback-archive.html) | أول وآخر نسخة من أرشيف الإنترنت وسنين التغطية — والنتيجة جوه الصفحة. | **Mr Network** |
+| [فاحص عنوان .onion](https://mr-network-lab.surge.sh/tools/mr-network/onion-checker.html) | يتحقق من الطول والحروف وبايت النسخة وchecksum بـSHA3-256 — أوفلاين بالكامل. | **Mr&nbsp;Network** |
+| [أرشيف الصفحة](https://mr-network-lab.surge.sh/tools/mr-network/wayback-archive.html) | أول وآخر نسخة من أرشيف الإنترنت وسنين التغطية — والنتيجة جوه الصفحة. | **Mr&nbsp;Network** |
 
 ### التشفير والهوية (16 أداة)
 
@@ -120,22 +120,22 @@ SPF وDMARC وDKIM وتحليل الرسائل وجاهزية بريد نطاق�
 
 | الأداة | بتعمل إيه | الشارة |
 |---|---|---|
-| [فاحص شهادة TLS](https://mr-network-lab.surge.sh/tools/mr-network/cert-inspector.html) | فك X.509 كامل: الأسماء والصلاحية والمفتاح والبصمات. | **Mr Network** |
-| [مقارنة شهادتين](https://mr-network-lab.surge.sh/tools/mr-network/cert-compare.html) | نفس الشهادة؟ تجديد؟ وأي اسم اتشال أو اتضاف. | **Mr Network** |
-| [فاحص وموثّق JWT](https://mr-network-lab.surge.sh/tools/mr-network/jwt-verify.html) | شرح الادعاءات وفحص الصلاحية وتحقق HMAC فعلي. | **Mr Network** |
-| [حاسبة ومُعرّف الهاشات](https://mr-network-lab.surge.sh/tools/mr-network/hash-toolkit.html) | MD5 وSHA-1/256/384/512 وHMAC وتعرّف نوع أي بصمة. | **Mr Network** |
-| [مقارن بصمات الملفات](https://mr-network-lab.surge.sh/tools/mr-network/sha-compare.html) | تحقق من ملف أو نص مقابل بصمة منشورة بأي خوارزمية. | **Mr Network** |
-| [تحليل قوة كلمة المرور](https://mr-network-lab.surge.sh/tools/mr-network/password-analyzer.html) | إنتروبيا حقيقية وكشف أنماط وزمن كسر على 5 سرعات. | **Mr Network** |
-| [مولّد عبارات المرور](https://mr-network-lab.surge.sh/tools/mr-network/passphrase-generator.html) | عبارة من كلمات بعشوائية تشفيرية مع إنتروبيا محسوبة. | **Mr Network** |
-| [مولّد أكواد TOTP](https://mr-network-lab.surge.sh/tools/mr-network/totp-tool.html) | كود المصادقة الثنائية من مواصفة RFC 6238. | **Mr Network** |
+| [فاحص شهادة TLS](https://mr-network-lab.surge.sh/tools/mr-network/cert-inspector.html) | فك X.509 كامل: الأسماء والصلاحية والمفتاح والبصمات. | **Mr&nbsp;Network** |
+| [مقارنة شهادتين](https://mr-network-lab.surge.sh/tools/mr-network/cert-compare.html) | نفس الشهادة؟ تجديد؟ وأي اسم اتشال أو اتضاف. | **Mr&nbsp;Network** |
+| [فاحص وموثّق JWT](https://mr-network-lab.surge.sh/tools/mr-network/jwt-verify.html) | شرح الادعاءات وفحص الصلاحية وتحقق HMAC فعلي. | **Mr&nbsp;Network** |
+| [حاسبة ومُعرّف الهاشات](https://mr-network-lab.surge.sh/tools/mr-network/hash-toolkit.html) | MD5 وSHA-1/256/384/512 وHMAC وتعرّف نوع أي بصمة. | **Mr&nbsp;Network** |
+| [مقارن بصمات الملفات](https://mr-network-lab.surge.sh/tools/mr-network/sha-compare.html) | تحقق من ملف أو نص مقابل بصمة منشورة بأي خوارزمية. | **Mr&nbsp;Network** |
+| [تحليل قوة كلمة المرور](https://mr-network-lab.surge.sh/tools/mr-network/password-analyzer.html) | إنتروبيا حقيقية وكشف أنماط وزمن كسر على 5 سرعات. | **Mr&nbsp;Network** |
+| [مولّد عبارات المرور](https://mr-network-lab.surge.sh/tools/mr-network/passphrase-generator.html) | عبارة من كلمات بعشوائية تشفيرية مع إنتروبيا محسوبة. | **Mr&nbsp;Network** |
+| [مولّد أكواد TOTP](https://mr-network-lab.surge.sh/tools/mr-network/totp-tool.html) | كود المصادقة الثنائية من مواصفة RFC 6238. | **Mr&nbsp;Network** |
 | [مولّد كلمات مرور](https://mr-network-lab.surge.sh/tools/password-generator.html) | كلمة عشوائية مع قياس القوة وزمن الكسر. | مفتوح |
 | [تشفير نص AES-256-GCM](https://mr-network-lab.surge.sh/tools/aes-encrypt.html) | تشفير وفك تشفير بكلمة سر عبر WebCrypto. | مفتوح |
 | [فك JWT وفحص الانتهاء](https://mr-network-lab.surge.sh/tools/jwt-inspector.html) | فك التوكن وفحص تاريخ الانتهاء والصلاحيات. | مفتوح |
 | [هاش SHA-256 / SHA-512](https://mr-network-lab.surge.sh/tools/hashing.html) | حساب ومقارنة بصمات SHA-256 وSHA-512. | مفتوح |
 | [Base64 وURL وHex](https://mr-network-lab.surge.sh/tools/encoding.html) | تحويل سريع بين الترميزات الشائعة. | مفتوح |
-| [فك الترميزات المتسلسل](https://mr-network-lab.surge.sh/tools/mr-network/encoding-lab.html) | يكتشف الترميز ويفك طبقة ورا طبقة لحد النص المقروء. | **Mr Network** |
+| [فك الترميزات المتسلسل](https://mr-network-lab.surge.sh/tools/mr-network/encoding-lab.html) | يكتشف الترميز ويفك طبقة ورا طبقة لحد النص المقروء. | **Mr&nbsp;Network** |
 | [مولّد إعداد WireGuard](https://mr-network-lab.surge.sh/tools/wireguard-config.html) | مفاتيح حقيقية وإعداد كامل وكود QR محلي. | مفتوح |
-| [فاحص كلمة مرور مسربة](https://mr-network-lab.surge.sh/tools/mr-network/leaked-password.html) | هل الكلمة ظهرت في تسريبات؟ ٥ حروف من SHA-1 بس بتطلع والباقي يتقارن محليًا. | **Mr Network** |
+| [فاحص كلمة مرور مسربة](https://mr-network-lab.surge.sh/tools/mr-network/leaked-password.html) | هل الكلمة ظهرت في تسريبات؟ ٥ حروف من SHA-1 بس بتطلع والباقي يتقارن محليًا. | **Mr&nbsp;Network** |
 
 ### الشبكات (5 أداة)
 
@@ -143,9 +143,9 @@ SPF وDMARC وDKIM وتحليل الرسائل وجاهزية بريد نطاق�
 
 | الأداة | بتعمل إيه | الشارة |
 |---|---|---|
-| [حاسبة IPv6](https://mr-network-lab.surge.sh/tools/mr-network/ipv6-toolkit.html) | الصيغة الكاملة والنوع والشبكة وDNS العكسي. | **Mr Network** |
-| [مخطّط الشبكات الفرعية VLSM](https://mr-network-lab.surge.sh/tools/mr-network/vlsm-planner.html) | تقسيم صحيح للشبكة حسب احتياجاتك بالضبط. | **Mr Network** |
-| [فاحص حدود المعدل](https://mr-network-lab.surge.sh/tools/mr-network/ratelimit-inspector.html) | RateLimit-* وRetry-After ونسبة استهلاك الحصة. | **Mr Network** |
+| [حاسبة IPv6](https://mr-network-lab.surge.sh/tools/mr-network/ipv6-toolkit.html) | الصيغة الكاملة والنوع والشبكة وDNS العكسي. | **Mr&nbsp;Network** |
+| [مخطّط الشبكات الفرعية VLSM](https://mr-network-lab.surge.sh/tools/mr-network/vlsm-planner.html) | تقسيم صحيح للشبكة حسب احتياجاتك بالضبط. | **Mr&nbsp;Network** |
+| [فاحص حدود المعدل](https://mr-network-lab.surge.sh/tools/mr-network/ratelimit-inspector.html) | RateLimit-* وRetry-After ونسبة استهلاك الحصة. | **Mr&nbsp;Network** |
 | [حاسبة الشبكات الفرعية CIDR](https://mr-network-lab.surge.sh/tools/cidr-calculator.html) | نطاق IPv4 والبث والقناع وعدد الهوستات. | مفتوح |
 | [مولّد قواعد جدار الحماية](https://mr-network-lab.surge.sh/tools/firewall-rules.html) | قواعد ufw وiptables حسب الخدمات المفتوحة. | مفتوح |
 
@@ -155,15 +155,15 @@ SPF وDMARC وDKIM وتحليل الرسائل وجاهزية بريد نطاق�
 
 | الأداة | بتعمل إيه | الشارة |
 |---|---|---|
-| [مستخرج مؤشرات الاختراق](https://mr-network-lab.surge.sh/tools/mr-network/ioc-extractor.html) | IP وURL وهاش وCVE من أي لوج مع تصدير CSV. | **Mr Network** |
+| [مستخرج مؤشرات الاختراق](https://mr-network-lab.surge.sh/tools/mr-network/ioc-extractor.html) | IP وURL وهاش وCVE من أي لوج مع تصدير CSV. | **Mr&nbsp;Network** |
 | [حاسبة مصفوفة المخاطر 5×5](https://mr-network-lab.surge.sh/tools/risk-matrix.html) | تقييم مخاطر مع تقرير قابل للتنزيل. | مفتوح |
 | [حاسبة CVSS 3.1](https://mr-network-lab.surge.sh/tools/cvss-calculator.html) | درجة الخطورة بالمعادلة الرسمية. | مفتوح |
 | [مولّد سياسة خصوصية GDPR](https://mr-network-lab.surge.sh/tools/privacy-policy.html) | سياسة خصوصية عربية قابلة للتعديل. | مفتوح |
 | [فحص جاهزية ISO 27001](https://mr-network-lab.surge.sh/tools/iso27001-readiness.html) | استبيان جاهزية مع نسبة وتقرير PDF. | مفتوح |
 | [مولّد سياسة أمن المعلومات](https://mr-network-lab.surge.sh/policy.html) | سياسة عربية كاملة قابلة للتعديل وPDF. | مفتوح |
 | [تقييم جاهزية شركتك](https://mr-network-lab.surge.sh/self-assessment.html) | 20 سؤال في 5 محاور مع درجة وتوصيات. | مفتوح |
-| [أداة تمويه المؤشرات](https://mr-network-lab.surge.sh/tools/mr-network/indicator-defang.html) | تحويل اللينكات والآيبيات لـhxxp و[.] و[:] وترجيعها — أوفلاين وبنسخ بزرار. | **Mr Network** |
-| [منظّف بيانات الصور](https://mr-network-lab.surge.sh/tools/mr-network/exif-cleaner.html) | يقرا الـEXIF: مكان GPS والموبايل والتاريخ واسم المستخدم — وينزّل نسخة نضيفة. | **Mr Network** |
+| [أداة تمويه المؤشرات](https://mr-network-lab.surge.sh/tools/mr-network/indicator-defang.html) | تحويل اللينكات والآيبيات لـhxxp و[.] و[:] وترجيعها — أوفلاين وبنسخ بزرار. | **Mr&nbsp;Network** |
+| [منظّف بيانات الصور](https://mr-network-lab.surge.sh/tools/mr-network/exif-cleaner.html) | يقرا الـEXIF: مكان GPS والموبايل والتاريخ واسم المستخدم — وينزّل نسخة نضيفة. | **Mr&nbsp;Network** |
 
 ---
 

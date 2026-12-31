@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محلل ملف pcap — Mr Network Cybersecurity</title>
+<meta name="description" content="افتح ملف التقاط حزم (pcap) واعرف الأجهزة والبروتوكولات والمنافذ وأول وأخر حزمة — من غير Wireshark.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/pcap-analyzer.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/pcap-analyzer.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="محلل ملف pcap — Mr Network Cybersecurity">
+<meta property="og:description" content="افتح ملف التقاط حزم (pcap) واعرف الأجهزة والبروتوكولات والمنافذ وأول وأخر حزمة — من غير Wireshark.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="محلل ملف pcap — Mr Network Cybersecurity">
+<meta name="twitter:description" content="افتح ملف التقاط حزم (pcap) واعرف الأجهزة والبروتوكولات والمنافذ وأول وأخر حزمة — من غير Wireshark.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../search.html">بحث شامل</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">تحليل · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>محلل ملف pcap</h1>
+    <p>افتح ملف التقاط حزم (pcap) واعرف الأجهزة والبروتوكولات والمنافذ وأول وأخر حزمة — من غير Wireshark.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <label class="fl" for="file">ملف pcap</label>
+  <input type="file" id="file" class="f" style="padding:10px" accept=".pcap,.cap,application/vnd.tcpdump.pcap">
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — الملفات بتتقرأ محليًا وعمرها ما بتطلع من جهازك.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+function ip4(b, o) { return b[o] + '.' + b[o + 1] + '.' + b[o + 2] + '.' + b[o + 3]; }
+
+async function run() {
+  var file = $('file').files[0];
+  if (!file) throw new Error('اختار ملف pcap');
+  var b = new Uint8Array(await file.arrayBuffer());
+  if (b.length < 24) throw new Error('الملف أصغر من هيدر pcap');
+  var magic = (b[0] | b[1] << 8 | b[2] << 16 | b[3] << 24) >>> 0;
+  var le = magic === 0xa1b2c3d4, nano = magic === 0xa1b23c4d;
+  if (!le && magic !== 0xd4c3b2a1 && magic !== 0x4d3cb2a1) throw new Error('الملف مش pcap كلاسيكي (ممكن يكون pcapng — حوّله بـeditcap -F pcap)');
+  var dv = new DataView(b.buffer);
+  var link = le ? dv.getUint32(20, true) : dv.getUint32(20, false);
+  var off = 24, n = 0, first = null, last = null;
+  var protos = {}, srcs = {}, dsts = {}, ports = {}, rows = [];
+  while (off + 16 <= b.length && n < 200000) {
+    var ts = le ? dv.getUint32(off, true) : dv.getUint32(off, false);
+    var us = le ? dv.getUint32(off + 4, true) : dv.getUint32(off + 4, false);
+    var incl = le ? dv.getUint32(off + 8, true) : dv.getUint32(off + 8, false);
+    var start = off + 16;
+    if (start + incl > b.length) break;
+    n++;
+    var t = ts + us / (nano ? 1e9 : 1e6);
+    if (first === null) first = t;
+    last = t;
+    var p = start + (link === 1 ? 14 : link === 113 ? 16 : 0);
+    var v = b[p] >> 4, proto = '', src = '', dst = '', sp = 0, dp = 0, info = '';
+    if (v === 4) {
+      var ihl = (b[p] & 15) * 4;
+      proto = b[p + 9];
+      src = ip4(b, p + 12); dst = ip4(b, p + 16);
+      var l4 = p + ihl;
+      if (proto === 6) { sp = dv.getUint16(l4, false); dp = dv.getUint16(l4 + 2, false); info = 'TCP'; }
+      else if (proto === 17) { sp = dv.getUint16(l4, false); dp = dv.getUint16(l4 + 2, false); info = 'UDP'; }
+      else if (proto === 1) info = 'ICMP';
+      else info = 'IPv4 proto ' + proto;
+    } else if (v === 6) {
+      proto = b[p + 6];
+      var hp = '';
+      for (var i = 0; i < 16; i += 2) hp += ((b[p + 8 + i] << 8 | b[p + 9 + i]).toString(16)) + (i < 14 ? ':' : '');
+      src = hp; dst = '…';
+      info = proto === 6 ? 'TCPv6' : proto === 17 ? 'UDPv6' : 'IPv6 proto ' + proto;
+    } else info = 'غير IP (linktype ' + link + ')';
+    var key = info;
+    protos[key] = (protos[key] || 0) + 1;
+    if (src) srcs[src] = (srcs[src] || 0) + 1;
+    if (dst) dsts[dst] = (dsts[dst] || 0) + 1;
+    if (dp) ports[dp] = (ports[dp] || 0) + 1;
+    if (rows.length < 25) rows.push([new Date(t * 1000).toISOString().slice(11, 23), src + (sp ? ':' + sp : ''), dst + (dp ? ':' + dp : ''), info, String(incl)]);
+    off = start + incl;
+  }
+  if (!n) throw new Error('مفيش حزم في الملف');
+  function top(o) { return Object.keys(o).map(function (k) { return [k, o[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 8); }
+  $('out').innerHTML = '<div class="mn-panel"><h3>' + E.esc(file.name) + ' — ' + n + ' حزمة</h3>' +
+    E.kv([['الحجم', E.fmtBytes(file.size)], ['فترة الالتقاط', (last - first).toFixed(3) + ' ثانية'], ['نوع الرابط', String(link)], ['أول حزمة', new Date(first * 1000).toISOString().replace('T', ' ').slice(0, 19)]]) +
+    '<h3 style="margin-top:14px">البروتوكولات</h3>' + E.table(['البروتوكول', 'عدد الحزم'], top(protos)) +
+    '<h3 style="margin-top:14px">أكتر المصادر</h3>' + E.table(['العنوان', 'حزم'], top(srcs)) +
+    '<h3 style="margin-top:14px">أكتر الوجهات</h3>' + E.table(['العنوان', 'حزم'], top(dsts)) +
+    '<h3 style="margin-top:14px">أكتر منافذ الوجهة</h3>' + E.table(['المنفذ', 'حزم'], top(ports)) +
+    '<h3 style="margin-top:14px">أول ' + rows.length + ' حزمة</h3>' + E.table(['الوقت (UTC)', 'المصدر', 'الوجهة', 'النوع', 'بايت'], rows) + '</div>';
+}
+$('file').onchange = E.wrap(null, run);
+E.state('idle');
+</script>
+</body>
+</html>

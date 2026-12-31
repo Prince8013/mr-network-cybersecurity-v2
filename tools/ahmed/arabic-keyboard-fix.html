@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إصلاح لوحة المفاتيح (عربي ↔ إنجليزي) — Mr Network Cybersecurity</title>
+<meta name="description" content="كتبت كلام وطلعت حروف عربية بدل الإنجليزية (أو العكس)؟ حوّل النص بالخريطة الصح للوحة المفاتيح.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/arabic-keyboard-fix.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/arabic-keyboard-fix.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="إصلاح لوحة المفاتيح (عربي ↔ إنجليزي) — Mr Network Cybersecurity">
+<meta property="og:description" content="كتبت كلام وطلعت حروف عربية بدل الإنجليزية (أو العكس)؟ حوّل النص بالخريطة الصح للوحة المفاتيح.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="إصلاح لوحة المفاتيح (عربي ↔ إنجليزي) — Mr Network Cybersecurity">
+<meta name="twitter:description" content="كتبت كلام وطلعت حروف عربية بدل الإنجليزية (أو العكس)؟ حوّل النص بالخريطة الصح للوحة المفاتيح.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../search.html">بحث شامل</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">أدوات يومية · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>إصلاح لوحة المفاتيح (عربي ↔ إنجليزي)</h1>
+    <p>كتبت كلام وطلعت حروف عربية بدل الإنجليزية (أو العكس)؟ حوّل النص بالخريطة الصح للوحة المفاتيح.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <div class="mn-inline">
+    <div><label class="fl" for="dir">الاتجاه</label><select id="dir"><option value="auto">تلقائي</option><option value="ar2en">عربي ← إنجليزي</option><option value="en2ar">إنجليزي ← عربي</option></select></div>
+  </div>
+  <label class="fl" for="txt" style="margin-top:12px">النص</label>
+  <textarea class="f" id="txt" style="min-height:110px">اثممخ هشؤشى</textarea>
+  <div class="btn-row"><button id="run" class="big">حوّل</button><button class="ghost" id="copy" type="button">نسخ</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — الملفات بتتقرأ محليًا وعمرها ما بتطلع من جهازك.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+var PAIRS = [['ض','q'],['ص','w'],['ث','e'],['ق','r'],['ف','t'],['غ','y'],['ع','u'],['ه','i'],['خ','o'],['ح','p'],['ج','['],['د',']'],
+             ['ش','a'],['س','s'],['ي','d'],['ب','f'],['ل','g'],['ا','h'],['ت','j'],['ن','k'],['م','l'],['ك',';'],['ط',"'"],
+             ['ئ','z'],['ء','x'],['ؤ','c'],['ر','v'],['لا','b'],['ى','n'],['ة','m'],['و',','],['ز','.'],['ظ','/'],['ى','n']];
+var ar2en = {}, en2ar = {};
+PAIRS.forEach(function (p) { ar2en[p[0]] = p[1]; en2ar[p[1]] = p[0]; });
+var last = '';
+function conv(t, dir) {
+  if (dir === 'auto') {
+    var ar = (t.match(/[\u0600-\u06FF]/g) || []).length, en = (t.match(/[a-z]/gi) || []).length;
+    dir = ar >= en ? 'ar2en' : 'en2ar';
+  }
+  var map = dir === 'ar2en' ? ar2en : en2ar;
+  var out = '';
+  Array.from(t).forEach(function (c) {
+    var k = c.toLowerCase();
+    out += (map[k] !== undefined ? map[k] : c);
+  });
+  return { text: out, dir: dir };
+}
+function run() {
+  var t = $('txt').value;
+  if (!t) throw new Error('اكتب النص');
+  var r = conv(t, $('dir').value);
+  last = r.text;
+  $('out').innerHTML = '<div class="mn-panel"><h3>الناتج</h3>' +
+    E.kv([['الاتجاه', r.dir === 'ar2en' ? 'عربي ← إنجليزي' : 'إنجليزي ← عربي'], ['عدد الحروف', String(Array.from(t).length)]]) +
+    '<pre class="mn-pre" id="res" style="direction:ltr;text-align:left;font-size:.95rem">' + E.esc(r.text) + '</pre>' +
+    '<p class="mn-note">لو الناتج مش مضبوط، جرّب تغيّر الاتجاه يدويًا — النص المختلط ممكن يخدع الكشف التلقائي.</p></div>';
+}
+$('run').onclick = E.wrap($('run'), run);
+$('copy').onclick = function () { if (last) E.copy(last, $('copy')); };
+E.state('idle');
+</script>
+</body>
+</html>

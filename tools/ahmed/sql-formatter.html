@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تنسيق استعلام SQL — Mr Network Cybersecurity</title>
+<meta name="description" content="نسّق استعلام SQL في سطر واحد أو سطر ملخبط لشكل مقروء، مع كشف بسيط للأخطاء زي الأقواس الناقصة.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/sql-formatter.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/sql-formatter.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="تنسيق استعلام SQL — Mr Network Cybersecurity">
+<meta property="og:description" content="نسّق استعلام SQL في سطر واحد أو سطر ملخبط لشكل مقروء، مع كشف بسيط للأخطاء زي الأقواس الناقصة.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تنسيق استعلام SQL — Mr Network Cybersecurity">
+<meta name="twitter:description" content="نسّق استعلام SQL في سطر واحد أو سطر ملخبط لشكل مقروء، مع كشف بسيط للأخطاء زي الأقواس الناقصة.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../search.html">بحث شامل</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">أدوات يومية · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>تنسيق استعلام SQL</h1>
+    <p>نسّق استعلام SQL في سطر واحد أو سطر ملخبط لشكل مقروء، مع كشف بسيط للأخطاء زي الأقواس الناقصة.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <label class="fl" for="txt">الاستعلام</label>
+  <textarea class="f" id="txt" style="min-height:130px;direction:ltr;text-align:left">select u.id,u.name,count(o.id) as orders from users u left join orders o on o.user_id=u.id where u.active=1 and o.total>100 group by u.id,u.name order by orders desc limit 10;</textarea>
+  <div class="btn-row"><button id="run" class="big">نسّق</button><button class="ghost" id="copy" type="button">نسخ</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — الملفات بتتقرأ محليًا وعمرها ما بتطلع من جهازك.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+var KEY = ['SELECT', 'FROM', 'WHERE', 'INNER JOIN', 'LEFT JOIN', 'RIGHT JOIN', 'FULL JOIN', 'JOIN', 'GROUP BY', 'ORDER BY', 'HAVING', 'LIMIT', 'OFFSET', 'UNION ALL', 'UNION', 'INSERT INTO', 'VALUES', 'UPDATE', 'SET', 'DELETE FROM', 'CREATE TABLE', 'ALTER TABLE', 'DROP TABLE', 'ON', 'AND', 'OR'];
+var outText = '';
+function run() {
+  var sql = $('txt').value.trim();
+  if (!sql) throw new Error('اكتب استعلام');
+  var issues = [];
+  var open = (sql.match(/\(/g) || []).length, close = (sql.match(/\)/g) || []).length;
+  if (open !== close) issues.push('الأقواس مش متوازنة: ' + open + ' فاتحة و' + close + ' قافلة');
+  var sq = (sql.match(/'/g) || []).length;
+  if (sq % 2) issues.push('عدد علامات الاقتباس الفردية فردي — نص مش مقفول');
+  var s = sql.replace(/\s+/g, ' ');
+  KEY.forEach(function (k) {
+    s = s.replace(new RegExp('\\b' + k.replace(/ /g, '\\s+') + '\\b', 'gi'), '\n' + k);
+  });
+  s = s.replace(/\b(select|from|where|and|or|on|as|count|sum|avg|min|max|group|order|by|limit|join|left|right|inner|outer|insert|into|values|update|set|delete)\b/gi, function (m) { return m.toUpperCase(); });
+  s = s.replace(/\n\s*/g, '\n  ').replace(/^\s+/, '');
+  s = s.replace(/,\s*/g, ',\n  ');
+  outText = s.trim();
+  $('out').innerHTML = '<div class="mn-panel"><h3>الاستعلام المنسّق</h3>' +
+    (issues.length ? E.warn('<b>ملاحظات:</b> ' + issues.join(' · ')) : E.note('الأقواس والاقتباسات متوازنة.')) +
+    '<pre class="mn-pre" id="res" style="direction:ltr;text-align:left">' + E.esc(outText) + '</pre>' +
+    E.kv([['عدد الأسطر', String(outText.split('\n').length)], ['الطول', String(outText.length) + ' حرف']]) + '</div>';
+}
+$('run').onclick = E.wrap($('run'), run);
+$('copy').onclick = function () { if (outText) E.copy(outText, $('copy')); };
+E.state('idle');
+</script>
+</body>
+</html>

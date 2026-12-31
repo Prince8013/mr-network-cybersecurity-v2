@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محوّل وحدات — Mr Network Cybersecurity</title>
+<meta name="description" content="حوّل بين وحدات الطول والوزن والحجم والمساحة والسرعة والحرارة والحوسبة — بدقة واضحة.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/unit-converter.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/unit-converter.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="محوّل وحدات — Mr Network Cybersecurity">
+<meta property="og:description" content="حوّل بين وحدات الطول والوزن والحجم والمساحة والسرعة والحرارة والحوسبة — بدقة واضحة.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="محوّل وحدات — Mr Network Cybersecurity">
+<meta name="twitter:description" content="حوّل بين وحدات الطول والوزن والحجم والمساحة والسرعة والحرارة والحوسبة — بدقة واضحة.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../search.html">بحث شامل</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">أدوات يومية · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>محوّل وحدات</h1>
+    <p>حوّل بين وحدات الطول والوزن والحجم والمساحة والسرعة والحرارة والحوسبة — بدقة واضحة.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <div class="mn-inline">
+    <div><label class="fl" for="cat">التصنيف</label><select id="cat"></select></div>
+    <div><label class="fl" for="amt">القيمة</label><input type="text" class="f" id="amt" value="1" inputmode="decimal" style="direction:ltr;text-align:left"></div>
+    <div><label class="fl" for="from">من</label><select id="from"></select></div>
+    <div><label class="fl" for="to">إلى</label><select id="to"></select></div>
+  </div>
+  <div class="btn-row"><button id="run" class="big">حوّل</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — الملفات بتتقرأ محليًا وعمرها ما بتطلع من جهازك.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+var CATS = {
+  'طول': { m: 1, km: 1000, cm: 0.01, mm: 0.001, mi: 1609.344, yd: 0.9144, ft: 0.3048, in: 0.0254, nmi: 1852 },
+  'وزن': { kg: 1, g: 0.001, mg: 0.000001, t: 1000, lb: 0.45359237, oz: 0.028349523125, st: 6.35029318 },
+  'حجم': { L: 1, mL: 0.001, m3: 1000, gal_us: 3.785411784, qt_us: 0.946352946, pt_us: 0.473176473, cup: 0.2365882365, floz_us: 0.0295735295625, gal_uk: 4.54609 },
+  'مساحة': { m2: 1, km2: 1000000, cm2: 0.0001, ha: 10000, ft2: 0.09290304, yd2: 0.83612736, acre: 4046.8564224, feddan: 4200.83 },
+  'سرعة': { mps: 1, kph: 0.2777777778, mph: 0.44704, knot: 0.5144444444, fps: 0.3048 },
+  'بيانات': { B: 1, KB: 1000, MB: 1e6, GB: 1e9, TB: 1e12, KiB: 1024, MiB: 1048576, GiB: 1073741824, TiB: 1099511627776, bit: 0.125 },
+  'ضغط': { Pa: 1, kPa: 1000, MPa: 1e6, bar: 100000, atm: 101325, psi: 6894.757293168, mmHg: 133.322387415 },
+  'حرارة': { C: 1, F: 1, K: 1 }
+};
+var NAMES = { m: 'متر', km: 'كيلومتر', cm: 'سنتيمتر', mm: 'مليمتر', mi: 'ميل', yd: 'يارد', ft: 'قدم', in: 'بوصة', nmi: 'ميل بحري', kg: 'كيلوجرام', g: 'جرام', mg: 'مليجرام', t: 'طن', lb: 'باوند', oz: 'أونصة', st: 'ستون', L: 'لتر', mL: 'مليلتر', m3: 'متر مكعب', gal_us: 'جالون أمريكي', qt_us: 'كوارت', pt_us: 'باينت', cup: 'كوب', floz_us: 'أونصة سائلة', gal_uk: 'جالون بريطاني', m2: 'متر مربع', km2: 'كيلومتر مربع', cm2: 'سنتيمتر مربع', ha: 'هكتار', ft2: 'قدم مربع', yd2: 'يارد مربع', acre: 'فدان إنجليزي', feddan: 'فدان مصري', mps: 'متر/ثانية', kph: 'كم/ساعة', mph: 'ميل/ساعة', knot: 'عقدة', fps: 'قدم/ثانية', B: 'بايت', KB: 'كيلوبايت', MB: 'ميجابايت', GB: 'جيجابايت', TB: 'تيرابايت', KiB: 'كيبي بايت', MiB: 'ميبي بايت', GiB: 'جيبي بايت', TiB: 'تيبي بايت', bit: 'بت', Pa: 'باسكال', kPa: 'كيلوباسكال', MPa: 'ميجاباسكال', bar: 'بار', atm: 'ضغط جوي', psi: 'PSI', mmHg: 'ملم زئبق', C: 'مئوية', F: 'فهرنهايت', K: 'كلفن' };
+$('cat').innerHTML = Object.keys(CATS).map(function (c) { return '<option>' + c + '</option>'; }).join('');
+function fillUnits() {
+  var u = Object.keys(CATS[$('cat').value]);
+  var o = u.map(function (k) { return '<option value="' + k + '">' + (NAMES[k] || k) + ' (' + k + ')</option>'; }).join('');
+  $('from').innerHTML = o; $('to').innerHTML = o;
+  $('from').selectedIndex = 0; $('to').selectedIndex = Math.min(1, u.length - 1);
+}
+function conv(cat, v, f, t) {
+  if (cat === 'حرارة') {
+    var c = f === 'C' ? v : f === 'F' ? (v - 32) * 5 / 9 : v - 273.15;
+    return t === 'C' ? c : t === 'F' ? c * 9 / 5 + 32 : c + 273.15;
+  }
+  var tab = CATS[cat];
+  return v * tab[f] / tab[t];
+}
+function fmtN(n) {
+  if (!isFinite(n)) return '—';
+  var a = Math.abs(n);
+  if (a !== 0 && (a < 1e-6 || a >= 1e12)) return n.toExponential(6);
+  return String(Math.round(n * 1e9) / 1e9);
+}
+function run() {
+  var v = parseFloat(String($('amt').value).replace(/[,\s]/g, ''));
+  if (!isFinite(v)) throw new Error('اكتب قيمة رقمية صحيحة');
+  var cat = $('cat').value, f = $('from').value, t = $('to').value;
+  var out = conv(cat, v, f, t);
+  $('out').innerHTML = '<div class="mn-panel"><h3>' + fmtN(v) + ' ' + (NAMES[f] || f) + ' = ' + fmtN(out) + ' ' + (NAMES[t] || t) + '</h3>' +
+    E.kv([['التصنيف', cat], ['القيمة بالوحدة الأساسية', fmtN(conv(cat, v, f, cat === 'حرارة' ? 'C' : Object.keys(CATS[cat])[0])) + ' ' + (cat === 'حرارة' ? 'C' : Object.keys(CATS[cat])[0])],
+          ['الوحدة المصدر', (NAMES[f] || f) + ' (' + f + ')'], ['الوحدة الهدف', (NAMES[t] || t) + ' (' + t + ')']]) + '</div>';
+}
+$('cat').onchange = function () { fillUnits(); };
+$('run').onclick = E.wrap($('run'), run);
+fillUnits();
+E.state('idle');
+</script>
+</body>
+</html>

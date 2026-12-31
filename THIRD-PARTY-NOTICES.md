@@ -68,3 +68,50 @@ as original work.
 
 Each tool listed in the directory remains the property of its own owner, under
 its own terms. Listing a tool is not a claim of ownership over it.
+
+---
+
+## pdf-lib 1.17.1 — MIT License
+
+Vendored at `assets/vendor/pdf-lib.min.js` and loaded only by the PDF tools
+(`pdf-info`, `pdf-merge`, `pdf-split`). It runs entirely in the browser; no
+document leaves the device.
+
+Copyright (c) 2019 Andrew Dillon
+
+> Permission is hereby granted, free of charge, to any person obtaining a copy
+> of this software and associated documentation files (the "Software"), to deal
+> in the Software without restriction, including without limitation the rights
+> to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+> copies of the Software, and to permit persons to whom the Software is
+> furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all
+> copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+> IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+> FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+> AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+> LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+> OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+> SOFTWARE.
+
+## qrcode-generator — MIT License
+
+Vendored in `assets/vendor/` and loaded only by `qr-generator`. QR encoding is
+done in the browser.
+
+Copyright (c) 2009 Kazuhiko Arase
+
+Released under the MIT License, with the same permission notice text as above.
+
+---
+
+## What the Mr Network lab tools add
+
+The 80 tools under `tools/ahmed/` are original work by Ahmed Hamdi (المهندس أحمد
+حمدي) under the Mr Network License 1.0: the Arabic interface, the logic, the
+validation, the Arabic explanations and every tool page. Third-party libraries
+above are used unmodified and only for encoding/decoding (PDF structure, QR
+symbols). No user data is uploaded by any of them.

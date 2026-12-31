@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بانّي وشارح Cron — Mr Network Cybersecurity</title>
+<meta name="description" content="اكتب تعبير cron وشوف معناه بالعربي، أو اختار الوقت والأداة تكتب التعبير.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/cron-builder.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/cron-builder.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="بانّي وشارح Cron — Mr Network Cybersecurity">
+<meta property="og:description" content="اكتب تعبير cron وشوف معناه بالعربي، أو اختار الوقت والأداة تكتب التعبير.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="بانّي وشارح Cron — Mr Network Cybersecurity">
+<meta name="twitter:description" content="اكتب تعبير cron وشوف معناه بالعربي، أو اختار الوقت والأداة تكتب التعبير.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../search.html">بحث شامل</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">تحليل · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>بانّي وشارح Cron</h1>
+    <p>اكتب تعبير cron وشوف معناه بالعربي، أو اختار الوقت والأداة تكتب التعبير.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <label class="fl" for="mode">الوضع</label>
+  <select id="mode"><option value="explain">شرح تعبير</option><option value="build">بناء تعبير</option></select>
+  <div id="expBox">
+    <label class="fl" for="expr" style="margin-top:10px">تعبير cron</label>
+    <input type="text" class="f" id="expr" value="*/15 9-17 * * 1-5" style="direction:ltr;text-align:left">
+  </div>
+  <div id="bldBox" style="display:none">
+    <div class="mn-inline" style="margin-top:10px">
+      <div><label class="fl" for="min">الدقيقة</label><input type="text" class="f" id="min" value="0" style="direction:ltr;text-align:left"></div>
+      <div><label class="fl" for="hour">الساعة</label><input type="text" class="f" id="hour" value="3" style="direction:ltr;text-align:left"></div>
+      <div><label class="fl" for="dom">يوم الشهر</label><input type="text" class="f" id="dom" value="*" style="direction:ltr;text-align:left"></div>
+      <div><label class="fl" for="mon">الشهر</label><input type="text" class="f" id="mon" value="*" style="direction:ltr;text-align:left"></div>
+      <div><label class="fl" for="dow">يوم الأسبوع</label><input type="text" class="f" id="dow" value="*" style="direction:ltr;text-align:left"></div>
+    </div>
+  </div>
+  <div class="btn-row"><button id="run" class="big">نفّذ</button><button class="ghost" id="copy" type="button">نسخ التعبير</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — الملفات بتتقرأ محليًا وعمرها ما بتطلع من جهازك.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+var DOW = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+var MON = ['', 'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+function parseField(f, lo, hi, name) {
+  var set = {};
+  String(f).split(',').forEach(function (part) {
+    part = part.trim();
+    if (!part) throw new Error('حقل ' + name + ' فيه فاصلة زيادة');
+    var step = 1, range = part;
+    var sl = part.split('/');
+    if (sl.length === 2) { range = sl[0]; step = parseInt(sl[1], 10); if (!(step > 0)) throw new Error('خطوة غير صالحة في ' + name); }
+    var a, b;
+    if (range === '*' || range === '?') { a = lo; b = hi; }
+    else if (range.indexOf('-') > 0) { var p = range.split('-'); a = +p[0]; b = +p[1]; }
+    else { a = +range; b = sl.length === 2 ? hi : +range; }
+    if (!isFinite(a) || !isFinite(b) || a < lo || b > hi || a > b) throw new Error('قيمة خارج المدى في ' + name + ' (' + lo + '-' + hi + ')');
+    for (var v = a; v <= b; v += step) set[v] = 1;
+  });
+  return set;
+}
+function describe(f, kind) {
+  var names = { min: 'دقيقة', hour: 'ساعة', dom: 'يوم الشهر', mon: 'شهر', dow: 'يوم الأسبوع' };
+  if (f === '*' || f === '?') return 'كل ' + names[kind];
+  var m = f.match(/^\*\/(\d+)$/);
+  if (m) return 'كل ' + m[1] + ' ' + names[kind];
+  if (/^\d+-\d+$/.test(f)) return 'من ' + f.split('-')[0] + ' لـ' + f.split('-')[1] + ' (' + names[kind] + ')';
+  if (f.indexOf(',') >= 0) return 'القيم ' + f + ' (' + names[kind] + ')';
+  if (kind === 'dow') return DOW[(+f) % 7] || f;
+  if (kind === 'mon') return MON[+f] || f;
+  return f + ' (' + names[kind] + ')';
+}
+function explain() {
+  var raw = $('expr').value.trim();
+  if (!raw) throw new Error('اكتب تعبير cron');
+  if (/^@/.test(raw)) throw new Error('الصيغ المختصرة زي @daily مش مدعومة — استخدم 5 حقول');
+  var parts = raw.split(/\s+/);
+  if (parts.length !== 5 && parts.length !== 6) throw new Error('cron لازم 5 حقول (دقيقة ساعة يوم شهر يوم-أسبوع) أو 6 بحقل الثواني');
+  var off = parts.length === 6 ? 1 : 0;
+  var sec = off ? parseField(parts[0], 0, 59, 'ثانية') : { 0: 1 };
+  var mi = parseField(parts[off], 0, 59, 'دقيقة');
+  var hr = parseField(parts[off + 1], 0, 23, 'ساعة');
+  var dm = parseField(parts[off + 2], 1, 31, 'يوم الشهر');
+  var mo = parseField(parts[off + 3], 1, 12, 'شهر');
+  var dw = parseField(parts[off + 4], 0, 6, 'يوم الأسبوع');
+  var rows = [['الثواني', parts[0] && off ? parts[0] : '(غير مستخدم)', off ? describe(parts[0], 'min') : '—'],
+              ['الدقيقة', parts[off], describe(parts[off], 'min')], ['الساعة', parts[off + 1], describe(parts[off + 1], 'hour')],
+              ['يوم الشهر', parts[off + 2], describe(parts[off + 2], 'dom')], ['الشهر', parts[off + 3], describe(parts[off + 3], 'mon')],
+              ['يوم الأسبوع', parts[off + 4], describe(parts[off + 4], 'dow')]];
+  var next = [], t = new Date();
+  t.setSeconds(0, 0); t.setMinutes(t.getMinutes() + 1);
+  var guard = 0;
+  while (next.length < 8 && guard < 600000) {
+    guard++;
+    if (mo[t.getMonth() + 1] && dm[t.getDate()] && dw[t.getDay()] && hr[t.getHours()] && mi[t.getMinutes()] && sec[t.getSeconds()]) next.push(new Date(t.getTime()));
+    t = new Date(t.getTime() + (off ? 1000 : 60000));
+  }
+  var rows2 = next.map(function (d) {
+    return [d.toLocaleDateString('en-CA'), d.toLocaleTimeString('en-GB'), DOW[d.getDay()]];
+  });
+  $('out').innerHTML = '<div class="mn-panel"><h3>المعنى</h3>' + E.table(['الحقل', 'القيمة', 'المعنى'], rows) +
+    '<p class="mn-note" style="margin-top:10px">الملخص: ' + E.esc(summary(rows)) + '</p>' +
+    '<h3 style="margin-top:14px">أقرب 8 مواعيد (بتوقيت جهازك)</h3>' + (rows2.length ? E.table(['التاريخ', 'الوقت', 'اليوم'], rows2) : '<p class="mn-warn">مفيش مواعيد مطابقة في المدى القادم — التعبير ممكن يكون مستحيل (زي 31 فبراير).</p>') + '</div>';
+}
+function summary(rows) {
+  return 'الدقيقة: ' + rows[1][2] + ' · الساعة: ' + rows[2][2] + ' · اليوم: ' + rows[3][2] + ' · الشهر: ' + rows[4][2] + ' · الأسبوع: ' + rows[5][2];
+}
+function build() {
+  var e = [$('min').value.trim(), $('hour').value.trim(), $('dom').value.trim(), $('mon').value.trim(), $('dow').value.trim()].join(' ');
+  $('expr').value = e;
+  explain();
+}
+$('mode').onchange = function () {
+  var x = $('mode').value === 'explain';
+  $('expBox').style.display = x ? '' : 'none';
+  $('bldBox').style.display = x ? 'none' : '';
+  $('out').innerHTML = '';
+};
+$('run').onclick = E.wrap($('run'), function () { return $('mode').value === 'explain' ? explain() : build(); });
+$('copy').onclick = function () { E.copy($('expr').value, $('copy')); };
+E.state('idle');
+</script>
+</body>
+</html>

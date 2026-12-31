@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فاحص مفاتيح SSH — Mr Network Cybersecurity</title>
+<meta name="description" content="الصق مفتاح SSH عام واعرف نوعه وطوله وبصمته (fingerprint) — من غير ما تدخل أي سيرفر.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/ssh-key-inspector.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/ssh-key-inspector.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="فاحص مفاتيح SSH — Mr Network Cybersecurity">
+<meta property="og:description" content="الصق مفتاح SSH عام واعرف نوعه وطوله وبصمته (fingerprint) — من غير ما تدخل أي سيرفر.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="فاحص مفاتيح SSH — Mr Network Cybersecurity">
+<meta name="twitter:description" content="الصق مفتاح SSH عام واعرف نوعه وطوله وبصمته (fingerprint) — من غير ما تدخل أي سيرفر.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../search.html">بحث شامل</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">تشفير وترميز · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>فاحص مفاتيح SSH</h1>
+    <p>الصق مفتاح SSH عام واعرف نوعه وطوله وبصمته (fingerprint) — من غير ما تدخل أي سيرفر.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <label class="fl" for="key">المفتاح العام</label>
+  <textarea class="f" id="key" style="min-height:100px;direction:ltr;text-align:left" placeholder="ssh-ed25519 AAAAC3Nza... user@host">ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl ahmed@mr-network</textarea>
+  <div class="btn-row"><button id="run" class="big">افحص</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — الملفات بتتقرأ محليًا وعمرها ما بتطلع من جهازك.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+function b64d(s) {
+  var b = atob(s), u = new Uint8Array(b.length);
+  for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+  return u;
+}
+function hex(u) { return Array.from(u).map(function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
+function md5hex(u) {
+  function rl(n, c) { return (n << c) | (n >>> (32 - c)); }
+  function ad(a, b) { var l = (a & 0xFFFF) + (b & 0xFFFF); return (((a >> 16) + (b >> 16) + (l >> 16)) << 16) | (l & 0xFFFF); }
+  var s = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21];
+  var K = [], i;
+  for (i = 0; i < 64; i++) K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) | 0;
+  var ml = u.length * 8;
+  var withPad = new Uint8Array((((u.length + 8) >> 6) + 1) * 64);
+  withPad.set(u); withPad[u.length] = 0x80;
+  var dv = new DataView(withPad.buffer);
+  dv.setUint32(withPad.length - 8, ml >>> 0, true);
+  dv.setUint32(withPad.length - 4, Math.floor(ml / 4294967296), true);
+  var a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
+  for (var off = 0; off < withPad.length; off += 64) {
+    var M = [];
+    for (i = 0; i < 16; i++) M[i] = dv.getUint32(off + i * 4, true);
+    var A = a0, B = b0, C = c0, D = d0;
+    for (i = 0; i < 64; i++) {
+      var F, g;
+      if (i < 16) { F = (B & C) | (~B & D); g = i; }
+      else if (i < 32) { F = (D & B) | (~D & C); g = (5 * i + 1) % 16; }
+      else if (i < 48) { F = B ^ C ^ D; g = (3 * i + 5) % 16; }
+      else { F = C ^ (B | ~D); g = (7 * i) % 16; }
+      var tmp = D; D = C; C = B;
+      B = ad(B, rl(ad(ad(A, F), ad(K[i], M[g])), s[(i >> 4) * 4 + (i % 4)]));
+      A = tmp;
+    }
+    a0 = ad(a0, A); b0 = ad(b0, B); c0 = ad(c0, C); d0 = ad(d0, D);
+  }
+  var out = new Uint8Array(16), odv = new DataView(out.buffer);
+  odv.setUint32(0, a0, true); odv.setUint32(4, b0, true); odv.setUint32(8, c0, true); odv.setUint32(12, d0, true);
+  return hex(out);
+}
+var TYPES = { 'ssh-rsa': 'RSA', 'ssh-ed25519': 'Ed25519', 'ecdsa-sha2-nistp256': 'ECDSA P-256', 'ecdsa-sha2-nistp384': 'ECDSA P-384', 'ecdsa-sha2-nistp521': 'ECDSA P-521', 'ssh-dss': 'DSA (قديم ومرفوض)' };
+function run() {
+  var raw = $('key').value.trim();
+  if (!raw) throw new Error('الصق مفتاح عام');
+  if (/BEGIN [A-Z ]*PRIVATE KEY/.test(raw)) throw new Error('ده مفتاح خاص! ممنوع لصق المفتاح الخاص في أي أداة — اقفل الرسالة وامسحه، واستخدم الملف .pub بس.');
+  var line = raw.split('\n').map(function (l) { return l.trim(); }).filter(function (l) { return l && l.charAt(0) !== '#'; })[0] || '';
+  var parts = line.split(/\s+/);
+  if (parts.length < 2) throw new Error('السطر مش بصيغة "النوع المفتاح التعليق"');
+  var type = parts[0], b64 = parts[1], comment = parts.slice(2).join(' ');
+  if (!/^AAAA/.test(b64)) throw new Error('الجزء التاني مش Base64 لمفتاح OpenSSH (لازم يبدأ بـAAAA)');
+  var blob;
+  try { blob = b64d(b64); } catch (e) { throw new Error('Base64 غير صالح في المفتاح'); }
+  var dv = new DataView(blob.buffer), p = 0;
+  function str() { var n = dv.getUint32(p); p += 4; var s = new TextDecoder().decode(blob.subarray(p, p + n)); p += n; return s; }
+  var innerType;
+  try { innerType = str(); } catch (e) { throw new Error('بنية المفتاح مقطوعة'); }
+  var bits = null;
+  if (innerType === 'ssh-rsa') {
+    p += 4; var eLen = dv.getUint32(p - 4); p += eLen;
+    var mLen = dv.getUint32(p); p += 4; bits = (mLen - (blob[p] === 0 ? 1 : 0)) * 8;
+  } else if (innerType === 'ssh-ed25519') { bits = 256; }
+  else if (innerType.indexOf('ecdsa') === 0) { bits = parseInt(innerType.split('nistp')[1], 10); }
+  var sha = crypto.subtle ? null : null;
+  var notes = [];
+  if (bits !== null && innerType === 'ssh-rsa' && bits < 2048) notes.push('طول RSA ' + bits + ' بت ضعيف — أقل من 2048 مرفوض في معظم الأنظمة الحديثة.');
+  if (innerType === 'ssh-dss') notes.push('DSA مهجور ومرفوض في OpenSSH الحديث.');
+  if (innerType === 'ssh-rsa') notes.push('النوع ssh-rsa معناه RSA بتوقيع SHA-1 — كتير من السيرفرات بترفضه؛ استخدم rsa-sha2-256/512 أو Ed25519.');
+  if (!comment) notes.push('مفيش تعليق في المفتاح — التعليق بيسهّل تعرف المفتاح ده لمين.');
+  if (type !== innerType) notes.push('النوع المكتوب (' + type + ') مش مطابق للنوع داخل المفتاح (' + innerType + ').');
+  var md5 = md5hex(blob);
+  var md5fmt = 'MD5:' + (md5.match(/.{2}/g).join(':'));
+  var finalize = function (shaFmt) {
+    $('out').innerHTML = '<div class="mn-panel"><h3>' + E.esc(TYPES[innerType] || innerType) + (bits ? ' · ' + bits + ' بت' : '') + '</h3>' +
+      E.kv([['النوع', innerType], ['الطول', bits ? bits + ' بت' : '(غير محدد)'], ['التعليق', comment || '(لا يوجد)'],
+            ['بصمة SHA-256', shaFmt], ['بصمة MD5', md5fmt], ['حجم المفتاح', blob.length + ' بايت'],
+            ['صيغة authorized_keys', innerType + ' ' + b64]]) +
+      (notes.length ? '<div class="mn-warn"><b>ملاحظات:</b><ul>' + notes.map(function (n) { return '<li>' + E.esc(n) + '</li>'; }).join('') + '</ul></div>' : '<p class="mn-ok">المفتاح سليم وبالنوع الحديث.</p>') +
+      '<p class="mn-note">البصمة SHA-256 دي نفس اللي بتطلعها <code>ssh-keygen -lf id.pub</code>.</p></div>';
+  };
+  if (window.crypto && crypto.subtle) {
+    crypto.subtle.digest('SHA-256', blob).then(function (h) {
+      var b = Array.from(new Uint8Array(h)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+      finalize('SHA256:' + btoa(String.fromCharCode.apply(null, new Uint8Array(h))).replace(/=+$/, ''));
+    });
+  } else finalize('(SHA-256 غير متاح في هذا السياق)');
+}
+$('run').onclick = E.wrap($('run'), run);
+E.state('idle');
+</script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محوّل عملات (أسعار ثابتة) — Mr Network Cybersecurity</title>
+<meta name="description" content="حوّل بين العملات بأسعار مرجعية مضمّنة في الصفحة — من غير إنترنت ومن غير أي طلب لخدمة خارجية.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/currency-converter.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/currency-converter.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="محوّل عملات (أسعار ثابتة) — Mr Network Cybersecurity">
+<meta property="og:description" content="حوّل بين العملات بأسعار مرجعية مضمّنة في الصفحة — من غير إنترنت ومن غير أي طلب لخدمة خارجية.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="محوّل عملات (أسعار ثابتة) — Mr Network Cybersecurity">
+<meta name="twitter:description" content="حوّل بين العملات بأسعار مرجعية مضمّنة في الصفحة — من غير إنترنت ومن غير أي طلب لخدمة خارجية.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../search.html">بحث شامل</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">أدوات يومية · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>محوّل عملات (أسعار ثابتة)</h1>
+    <p>حوّل بين العملات بأسعار مرجعية مضمّنة في الصفحة — من غير إنترنت ومن غير أي طلب لخدمة خارجية.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <div class="mn-inline">
+    <div><label class="fl" for="amt">المبلغ</label><input type="text" class="f" id="amt" value="100" inputmode="decimal" style="direction:ltr;text-align:left"></div>
+    <div><label class="fl" for="from">من</label><select id="from"></select></div>
+    <div><label class="fl" for="to">إلى</label><select id="to"></select></div>
+  </div>
+  <div class="btn-row"><button id="run" class="big">حوّل</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — الملفات بتتقرأ محليًا وعمرها ما بتطلع من جهازك.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+// Reference rates against USD, fixed and embedded. NOT live.
+var RATES = { USD: 1, EUR: 0.92, GBP: 0.79, EGP: 47.6, SAR: 3.75, AED: 3.6725, KWD: 0.307, QAR: 3.64, JOD: 0.709, TRY: 34.2, INR: 84.1, JPY: 152.5, CNY: 7.24, CAD: 1.36, AUD: 1.52, CHF: 0.885, SEK: 10.5, NOK: 10.7, DKK: 6.87, RUB: 92.5, ZAR: 18.2, BRL: 5.15, MXN: 17.1, NGN: 1580, KES: 129, PKR: 278, BDT: 119, IDR: 15850, MYR: 4.45, SGD: 1.34, KRW: 1350, HKD: 7.78, TWD: 32.3, THB: 34.6, ILS: 3.72, MAD: 9.85, TND: 3.11, DZD: 134, IQD: 1310, LYD: 4.85, SDG: 601, YER: 250, OMR: 0.3845, BHD: 0.376, LBP: 89500, SYP: 13000 };
+var NAMES = { USD: 'دولار أمريكي', EUR: 'يورو', GBP: 'جنيه إسترليني', EGP: 'جنيه مصري', SAR: 'ريال سعودي', AED: 'درهم إماراتي', KWD: 'دينار كويتي', QAR: 'ريال قطري', JOD: 'دينار أردني', TRY: 'ليرة تركية', INR: 'روبية هندية', JPY: 'ين ياباني', CNY: 'يوان صيني', CAD: 'دولار كندي', AUD: 'دولار أسترالي', CHF: 'فرنك سويسري', SEK: 'كرونة سويدية', NOK: 'كرونة نرويجية', DKK: 'كرونة دنماركية', RUB: 'روبل روسي', ZAR: 'راند جنوب أفريقي', BRL: 'ريال برازيلي', MXN: 'بيزو مكسيكي', NGN: 'نايرا نيجيري', KES: 'شلن كيني', PKR: 'روبية باكستانية', BDT: 'تاكا بنغلاديشية', IDR: 'روبية إندونيسية', MYR: 'رينغيت ماليزي', SGD: 'دولار سنغافوري', KRW: 'وون كوري', HKD: 'دولار هونغ كونغ', TWD: 'دولار تايواني', THB: 'بات تايلاندي', ILS: 'شيكل', MAD: 'درهم مغربي', TND: 'دينار تونسي', DZD: 'دينار جزائري', IQD: 'دينار عراقي', LYD: 'دينار ليبي', SDG: 'جنيه سوداني', YER: 'ريال يمني', OMR: 'ريال عماني', BHD: 'دينار بحريني', LBP: 'ليرة لبنانية', SYP: 'ليرة سورية' };
+var REF_DATE = '2026-12-31';
+function opts() {
+  var ks = Object.keys(RATES).sort();
+  return ks.map(function (k) { return '<option value="' + k + '">' + k + ' — ' + (NAMES[k] || '') + '</option>'; }).join('');
+}
+$('from').innerHTML = opts(); $('to').innerHTML = opts();
+$('from').value = 'USD'; $('to').value = 'EGP';
+function fmtN(n) {
+  if (Math.abs(n) >= 1000) return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  return String(Math.round(n * 1e6) / 1e6);
+}
+function run() {
+  var a = parseFloat(String($('amt').value).replace(/[,\s]/g, ''));
+  if (!isFinite(a)) throw new Error('اكتب مبلغ صحيح');
+  var f = $('from').value, t = $('to').value;
+  var usd = a / RATES[f], out = usd * RATES[t];
+  var unit = (1 / RATES[f]) * RATES[t];
+  $('out').innerHTML = '<div class="mn-panel"><h3>' + fmtN(a) + ' ' + f + ' = ' + fmtN(out) + ' ' + t + '</h3>' +
+    E.kv([
+      ['سعر الوحدة', '1 ' + f + ' = ' + fmtN(unit) + ' ' + t],
+      ['عكسيًا', '1 ' + t + ' = ' + fmtN(1 / unit) + ' ' + f],
+      ['المصدر', 'جدول أسعار مرجعية ثابت مضمّن في الصفحة'],
+      ['تاريخ الجدول', REF_DATE]
+    ]) +
+    '<p class="mn-warn"><b>تنبيه مهم:</b> الأسعار دي ثابتة ومش لحظية ومش أسعار بنك أو صرافة — للاستخدام التقديري فقط. للسعر الفعلي ارجع لبنكك أو مصدر السوق الرسمي.</p></div>';
+}
+$('run').onclick = E.wrap($('run'), run);
+E.state('idle');
+</script>
+</body>
+</html>

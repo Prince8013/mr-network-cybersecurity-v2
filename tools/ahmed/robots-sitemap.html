@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فحص robots.txt وsitemap — Mr Network Cybersecurity</title>
+<meta name="description" content="الصق محتوى robots.txt أو sitemap.xml والأداة تفحصه: القواعد، الأخطاء، عدد الروابط، والتحذيرات.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/robots-sitemap.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/robots-sitemap.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="فحص robots.txt وsitemap — Mr Network Cybersecurity">
+<meta property="og:description" content="الصق محتوى robots.txt أو sitemap.xml والأداة تفحصه: القواعد، الأخطاء، عدد الروابط، والتحذيرات.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="فحص robots.txt وsitemap — Mr Network Cybersecurity">
+<meta name="twitter:description" content="الصق محتوى robots.txt أو sitemap.xml والأداة تفحصه: القواعد، الأخطاء، عدد الروابط، والتحذيرات.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../search.html">بحث شامل</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">تحليل · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>فحص robots.txt وsitemap</h1>
+    <p>الصق محتوى robots.txt أو sitemap.xml والأداة تفحصه: القواعد، الأخطاء، عدد الروابط، والتحذيرات.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <div class="mn-inline">
+    <div><label class="fl" for="kind">النوع</label><select id="kind"><option value="robots">robots.txt</option><option value="sitemap">sitemap.xml</option></select></div>
+  </div>
+  <label class="fl" for="txt" style="margin-top:12px">المحتوى</label>
+  <textarea class="f" id="txt" style="min-height:150px;direction:ltr;text-align:left">User-agent: *
+Disallow: /admin
+Allow: /admin/public
+Disallow: /cart
+Sitemap: https://example.com/sitemap.xml
+Crawl-delay: 2</textarea>
+  <div class="btn-row"><button id="run" class="big">افحص</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — الملفات بتتقرأ محليًا وعمرها ما بتطلع من جهازك.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+function checkRobots(txt) {
+  var lines = txt.split('\n'), rows = [], errs = [], groups = 0, disallowAll = false, sitemaps = [];
+  lines.forEach(function (raw, i) {
+    var l = raw.replace(/#.*$/, '').trim();
+    if (!l) return;
+    var m = l.match(/^([A-Za-z-]+)\s*:\s*(.*)$/);
+    if (!m) { errs.push('سطر ' + (i + 1) + ': صيغة غير مفهومة — «' + raw.trim().slice(0, 40) + '»'); return; }
+    var k = m[1].toLowerCase(), v = m[2].trim();
+    if (k === 'user-agent') { groups++; rows.push(['User-agent', v]); }
+    else if (k === 'disallow') { rows.push(['Disallow', v || '(فراغ = كل حاجة مسموحة)']); if (v === '/') disallowAll = true; }
+    else if (k === 'allow') rows.push(['Allow', v]);
+    else if (k === 'sitemap') { rows.push(['Sitemap', v]); sitemaps.push(v); }
+    else if (k === 'crawl-delay') rows.push(['Crawl-delay', v]);
+    else rows.push([m[1], v]);
+  });
+  if (disallowAll) errs.push('Disallow: / مع User-agent: * بيقفل الموقع كله على محركات البحث — تأكد إن ده مقصود.');
+  if (!sitemaps.length) errs.push('مفيش سطر Sitemap — مستحسن تضيف لينك الـsitemap.');
+  return { rows: rows, errs: errs, groups: groups, sitemaps: sitemaps.length };
+}
+function checkSitemap(txt) {
+  var doc = new DOMParser().parseFromString(txt, 'application/xml');
+  if (doc.querySelector('parsererror')) throw new Error('XML غير صالح — راجع الصيغة');
+  var urls = Array.from(doc.querySelectorAll('url > loc')).map(function (n) { return n.textContent.trim(); });
+  var urlsets = Array.from(doc.querySelectorAll('sitemap > loc')).map(function (n) { return n.textContent.trim(); });
+  var all = urls.concat(urlsets);
+  if (!all.length) throw new Error('مفيش <loc> في الملف — ده مش sitemap صالح');
+  var seen = {}, dups = 0, http = 0;
+  all.forEach(function (u) { if (seen[u]) dups++; seen[u] = 1; if (/^http:\/\//i.test(u)) http++; });
+  var rows = all.slice(0, 20).map(function (u, i) { return [String(i + 1), u]; });
+  return { count: all.length, dups: dups, http: http, rows: rows };
+}
+function run() {
+  var kind = $('kind').value, txt = $('txt').value;
+  if (!txt.trim()) throw new Error('الصق المحتوى');
+  if (kind === 'robots') {
+    var r = checkRobots(txt);
+    $('out').innerHTML = '<div class="mn-panel"><h3>robots.txt</h3>' +
+      E.kv([['عدد مجموعات User-agent', String(r.groups)], ['عدد القواعد', String(r.rows.length)], ['سطور Sitemap', String(r.sitemaps)]]) +
+      E.table(['التوجيه', 'القيمة'], r.rows) +
+      (r.errs.length ? E.warn('<b>ملاحظات:</b><ul style="padding-inline-start:18px">' + r.errs.map(function (e) { return '<li>' + E.esc(e) + '</li>'; }).join('') + '</ul>') : E.note('مفيش أخطاء شكلية في الملف.')) + '</div>';
+  } else {
+    var s = checkSitemap(txt);
+    $('out').innerHTML = '<div class="mn-panel"><h3>sitemap.xml</h3>' +
+      E.kv([['عدد الروابط', String(s.count)], ['روابط مكررة', String(s.dups)], ['روابط بـHTTP', String(s.http)], ['حد جوجل', s.count > 50000 ? 'تعديت حد 50 ألف رابط — قسّم لملفات' : 'داخل الحد']]) +
+      E.table(['#', 'الرابط'], s.rows) + (s.count > 20 ? '<p class="mn-note">معروض أول 20 رابط.</p>' : '') +
+      (s.http ? E.warn('فيه ' + s.http + ' رابط بـHTTP — يفضل HTTPS.') : '') + '</div>';
+  }
+}
+$('run').onclick = E.wrap($('run'), run);
+E.state('idle');
+</script>
+</body>
+</html>

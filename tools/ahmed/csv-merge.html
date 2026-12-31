@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دمج ملفات CSV — Mr Network Cybersecurity</title>
+<meta name="description" content="دمج ملفين CSV أو أكثر في ملف واحد، مع مطابقة الأعمدة بالاسم مش بالترتيب.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/csv-merge.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/csv-merge.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="دمج ملفات CSV — Mr Network Cybersecurity">
+<meta property="og:description" content="دمج ملفين CSV أو أكثر في ملف واحد، مع مطابقة الأعمدة بالاسم مش بالترتيب.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="دمج ملفات CSV — Mr Network Cybersecurity">
+<meta name="twitter:description" content="دمج ملفين CSV أو أكثر في ملف واحد، مع مطابقة الأعمدة بالاسم مش بالترتيب.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../search.html">بحث شامل</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">نصوص ومستندات · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>دمج ملفات CSV</h1>
+    <p>دمج ملفين CSV أو أكثر في ملف واحد، مع مطابقة الأعمدة بالاسم مش بالترتيب.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <label class="fl" for="files">ملفات CSV (اختار أكتر من ملف)</label>
+  <input type="file" id="files" class="f" multiple accept=".csv,.txt,text/csv">
+  <div class="mn-inline" style="margin-top:10px">
+    <div><label class="fl" for="mode">التعامل مع الأعمدة المختلفة</label><select id="mode"><option value="union">اتحاد (كل الأعمدة)</option><option value="common">الأعمدة المشتركة فقط</option></select></div>
+  </div>
+  <div class="btn-row"><button id="run" class="big">ادمج</button><button class="ghost" id="copy" type="button">نسخ الناتج</button><button class="ghost" id="dl" type="button">تنزيل CSV</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — الملفات بتتقرأ محليًا وعمرها ما بتطلع من جهازك.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+var last = '';
+function detect(text) {
+  var first = text.split('\n')[0] || '';
+  var cands = [',', ';', '\t', '|'];
+  var best = ',', bestN = 0;
+  cands.forEach(function (c) { var n = first.split(c).length; if (n > bestN) { bestN = n; best = c; } });
+  return best;
+}
+function parse(text, sep) {
+  text = text.replace(/\r/g, '');
+  var rows = [], row = [], cur = '', q = false;
+  for (var i = 0; i < text.length; i++) {
+    var c = text[i];
+    if (q) {
+      if (c === '"' && text[i + 1] === '"') { cur += '"'; i++; }
+      else if (c === '"') q = false;
+      else cur += c;
+    } else {
+      if (c === '"') q = true;
+      else if (c === sep) { row.push(cur); cur = ''; }
+      else if (c === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+      else cur += c;
+    }
+  }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  return rows.filter(function (r) { return r.some(function (c) { return String(c).trim() !== ''; }); });
+}
+function quote(v, sep) {
+  var s = String(v == null ? '' : v);
+  return /["\n\r]|^$/.test(s) || s.indexOf(sep) >= 0 ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function run() {
+  var files = Array.from($('files').files || []);
+  if (!files.length) throw new Error('اختار ملف CSV واحد على الأقل');
+  var mode = $('mode').value;
+  return Promise.all(files.map(function (f) { return f.text().then(function (t) { return { name: f.name, text: t }; }); })).then(function (arr) {
+    var parsed = arr.map(function (a) {
+      var sep = detect(a.text);
+      var rows = parse(a.text, sep);
+      return { name: a.name, sep: sep, head: rows[0] || [], body: rows.slice(1) };
+    }).filter(function (p) { return p.head.length; });
+    if (!parsed.length) throw new Error('مفيش ملف فيه صف عناوين صالح');
+    var allCols = [], seen = {};
+    parsed.forEach(function (p) { p.head.forEach(function (h) { h = h.trim(); if (!seen[h]) { seen[h] = 1; allCols.push(h); } }); });
+    var cols = allCols;
+    if (mode === 'common') {
+      cols = allCols.filter(function (h) { return parsed.every(function (p) { return p.head.map(function (x) { return x.trim(); }).indexOf(h) >= 0; }); });
+      if (!cols.length) throw new Error('مفيش أعمدة مشتركة بين كل الملفات');
+    }
+    var sepOut = ',';
+    var lines = [cols.map(function (c) { return quote(c, sepOut); }).join(sepOut)];
+    var perFile = [];
+    parsed.forEach(function (p) {
+      var idx = {}; p.head.forEach(function (h, i) { idx[h.trim()] = i; });
+      var n = 0;
+      p.body.forEach(function (r) {
+        if (!r.some(function (c) { return String(c).trim() !== ''; })) return;
+        lines.push(cols.map(function (c) { return quote(idx[c] === undefined ? '' : r[idx[c]], sepOut); }).join(sepOut));
+        n++;
+      });
+      perFile.push([p.name, String(n), p.head.map(function (h) { return h.trim(); }).join(', ')]);
+    });
+    last = lines.join('\n');
+    var missing = parsed.map(function (p) {
+      var have = p.head.map(function (h) { return h.trim(); });
+      return p.name + ': ' + (allCols.filter(function (c) { return have.indexOf(c) < 0; }).join(', ') || 'مفيش');
+    });
+    $('out').innerHTML = '<div class="mn-panel"><h3>' + (lines.length - 1) + ' صف مدموج في ' + cols.length + ' عمود</h3>' +
+      E.table(['الملف', 'عدد الصفوف', 'أعمدته'], perFile) +
+      '<h3 style="margin-top:14px">أعمدة ناقصة في كل ملف</h3><ul class="mn-list">' + missing.map(function (m) { return '<li>' + E.esc(m) + '</li>'; }).join('') + '</ul>' +
+      '<h3 style="margin-top:14px">أول 15 سطر من الناتج</h3><pre class="mn-pre" style="max-height:220px">' + E.esc(lines.slice(0, 15).join('\n')) + '</pre></div>';
+  });
+}
+$('run').onclick = E.wrap($('run'), run);
+$('copy').onclick = function () { if (last) E.copy(last, $('copy')); };
+$('dl').onclick = function () {
+  if (!last) { $('out').innerHTML = '<p class="mn-warn">ادمج الأول.</p>'; return; }
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([last], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'merged.csv'; a.click();
+};
+E.state('idle');
+</script>
+</body>
+</html>

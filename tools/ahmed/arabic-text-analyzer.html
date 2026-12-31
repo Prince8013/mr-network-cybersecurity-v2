@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محلل النص العربي — Mr Network Cybersecurity</title>
+<meta name="description" content="حلّل نص عربي: عدد الحروف والكلمات، نسبة العربية، أكثر الكلمات تكرارًا، والأخطاء الشائعة (همزات وتاء مربوطة).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/arabic-text-analyzer.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/arabic-text-analyzer.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="محلل النص العربي — Mr Network Cybersecurity">
+<meta property="og:description" content="حلّل نص عربي: عدد الحروف والكلمات، نسبة العربية، أكثر الكلمات تكرارًا، والأخطاء الشائعة (همزات وتاء مربوطة).">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="محلل النص العربي — Mr Network Cybersecurity">
+<meta name="twitter:description" content="حلّل نص عربي: عدد الحروف والكلمات، نسبة العربية، أكثر الكلمات تكرارًا، والأخطاء الشائعة (همزات وتاء مربوطة).">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../search.html">بحث شامل</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">أدوات يومية · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>محلل النص العربي</h1>
+    <p>حلّل نص عربي: عدد الحروف والكلمات، نسبة العربية، أكثر الكلمات تكرارًا، والأخطاء الشائعة (همزات وتاء مربوطة).</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <label class="fl" for="txt">النص</label>
+  <textarea class="f" id="txt" style="min-height:150px">شركة Mr Network بتقدم خدمات أمن المعلومات والبرمجيات. الشركة بتعمل في مصر ومنطقة الخليج، وعندها فريق متخصص في اختبار الاختراق والحماية.</textarea>
+  <div class="btn-row"><button id="run" class="big">حلّل</button><button class="ghost" id="digits" type="button">تحويل الأرقام (هندية ↔ عربية)</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — الملفات بتتقرأ محليًا وعمرها ما بتطلع من جهازك.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+var STOP = 'من في على إلى عن أن إن ما لا هو هي هم كان كانت هذا هذه ذلك التي الذي مع أو ثم قد كل بعض غير بين عند لكن إذا حتى'.split(' ');
+function run() {
+  var t = $('txt').value;
+  if (!t.trim()) throw new Error('اكتب نص');
+  var chars = Array.from(t);
+  var letters = chars.filter(function (c) { return /[\u0600-\u06FF]/.test(c); });
+  var latin = chars.filter(function (c) { return /[A-Za-z]/.test(c); });
+  var digits = chars.filter(function (c) { return /[0-9٠-٩]/.test(c); });
+  var words = t.trim().split(/\s+/).filter(Boolean);
+  var arWords = words.filter(function (w) { return /[\u0600-\u06FF]/.test(w); });
+  var sentences = t.split(/[.!?؟\n]+/).filter(function (s) { return s.trim(); });
+  var freq = {};
+  words.forEach(function (w) {
+    var k = w.replace(/[^\u0600-\u06FFA-Za-z0-9]/g, '');
+    if (!k || STOP.indexOf(k) >= 0 || k.length < 3) return;
+    freq[k] = (freq[k] || 0) + 1;
+  });
+  var top = Object.keys(freq).map(function (k) { return [k, freq[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 15);
+  var notes = [];
+  var hamzaA = (t.match(/[اأإآ]/g) || []).length;
+  if (/[إأ]/.test(t)) notes.push('فيه همزات (إ/أ) — راجعها، أحيانًا الصح «ا» أو العكس.');
+  if (/ة\b|ه\b/.test(t)) notes.push('فيه تاء مربوطة (ة) وهاء (ه) في آخر الكلمات — من أشهر أخطاء الكتابة العربية.');
+  if (/\s{2,}/.test(t)) notes.push('فيه مسافات مزدوجة (' + (t.match(/\s{2,}/g) || []).length + ' موضع).');
+  if (/[\u064B-\u0652]/.test(t)) notes.push('فيه تشكيل — تأكد إنه متسق مع باقي النص.');
+  if (!notes.length) notes.push('مفيش ملاحظات شكلية واضحة.');
+  var avg = words.length ? Math.round(words.join('').length / words.length * 10) / 10 : 0;
+  $('out').innerHTML = '<div class="mn-panel"><h3>إحصائيات</h3>' + E.kv([
+    ['الحروف', String(chars.length)],
+    ['الحروف العربية', String(letters.length) + ' (' + Math.round(letters.length / Math.max(1, chars.length) * 100) + '%)'],
+    ['الحروف اللاتينية', String(latin.length)],
+    ['الأرقام', String(digits.length)],
+    ['الكلمات', String(words.length) + ' (عربية: ' + arWords.length + ')'],
+    ['الجمل', String(sentences.length)],
+    ['متوسط طول الكلمة', avg + ' حرف']
+  ]) + '</div>' +
+  '<div class="mn-panel"><h3>أكثر الكلمات تكرارًا</h3>' + (top.length ? E.table(['الكلمة', 'التكرار'], top) : E.note('مفيش كلمات متكررة كفاية.')) + '</div>' +
+  '<div class="mn-panel"><h3>ملاحظات</h3><ul class="flags">' + notes.map(function (n) { return '<li>' + E.esc(n) + '</li>'; }).join('') + '</ul></div>';
+}
+$('run').onclick = E.wrap($('run'), run);
+$('digits').onclick = function () {
+  var t = $('txt').value;
+  var hasHindi = /[٠-٩]/.test(t);
+  var out = hasHindi ? t.replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); })
+                     : t.replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+  $('txt').value = out;
+  $('run').click();
+};
+E.state('idle');
+</script>
+</body>
+</html>

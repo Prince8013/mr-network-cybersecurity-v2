@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة أيام العمل — Mr Network Cybersecurity</title>
+<meta name="description" content="احسب عدد أيام العمل بين تاريخين (بدون الجمعة والسبت افتراضيًا)، مع إضافة أيام عمل لتاريخ.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/business-days.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/business-days.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="حاسبة أيام العمل — Mr Network Cybersecurity">
+<meta property="og:description" content="احسب عدد أيام العمل بين تاريخين (بدون الجمعة والسبت افتراضيًا)، مع إضافة أيام عمل لتاريخ.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="حاسبة أيام العمل — Mr Network Cybersecurity">
+<meta name="twitter:description" content="احسب عدد أيام العمل بين تاريخين (بدون الجمعة والسبت افتراضيًا)، مع إضافة أيام عمل لتاريخ.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../search.html">بحث شامل</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">أدوات يومية · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>حاسبة أيام العمل</h1>
+    <p>احسب عدد أيام العمل بين تاريخين (بدون الجمعة والسبت افتراضيًا)، مع إضافة أيام عمل لتاريخ.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <div class="mn-inline">
+    <div><label class="fl" for="from">من تاريخ</label><input type="text" class="f" id="from" value="2026-12-31" style="direction:ltr;text-align:left"></div>
+    <div><label class="fl" for="to">إلى تاريخ</label><input type="text" class="f" id="to" value="2027-01-15" style="direction:ltr;text-align:left"></div>
+    <div><label class="fl" for="weekend">أيام الراحة</label><select id="weekend"><option value="5,6">الجمعة والسبت</option><option value="0,6">الأحد والسبت</option><option value="5">الجمعة بس</option><option value="6">السبت بس</option></select></div>
+    <div><label class="fl" for="add">أضف أيام عمل (اختياري)</label><input type="text" class="f" id="add" placeholder="10" inputmode="numeric" style="direction:ltr;text-align:left"></div>
+  </div>
+  <label class="fl" for="holidays" style="margin-top:10px">أعياد (سطر لكل تاريخ YYYY-MM-DD)</label>
+  <textarea class="f" id="holidays" style="min-height:70px;direction:ltr;text-align:left"></textarea>
+  <div class="btn-row"><button id="run" class="big">احسب</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — الملفات بتتقرأ محليًا وعمرها ما بتطلع من جهازك.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+var D = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+function pd(s) {
+  var m = String(s).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (!m) throw new Error('تاريخ غير صالح: ' + s);
+  var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  if (d.getUTCMonth() !== +m[2] - 1) throw new Error('تاريخ غير موجود: ' + s);
+  return d;
+}
+function key(d) { return d.toISOString().slice(0, 10); }
+function run() {
+  var a = pd($('from').value), b = pd($('to').value);
+  if (b < a) { var t = a; a = b; b = t; }
+  var we = $('weekend').value.split(',').map(Number);
+  var hol = {};
+  $('holidays').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean).forEach(function (s) { hol[key(pd(s))] = 1; });
+  var total = 0, work = 0, skippedWeekend = 0, skippedHoliday = 0;
+  var cur = new Date(a.getTime());
+  while (cur <= b) {
+    total++;
+    if (we.indexOf(cur.getUTCDay()) >= 0) skippedWeekend++;
+    else if (hol[key(cur)]) skippedHoliday++;
+    else work++;
+    cur = new Date(cur.getTime() + 86400000);
+  }
+  var rows = [
+    ['من', key(a) + ' (' + D[a.getUTCDay()] + ')'],
+    ['إلى', key(b) + ' (' + D[b.getUTCDay()] + ')'],
+    ['إجمالي الأيام', String(total)],
+    ['أيام عمل', String(work)],
+    ['أيام راحة (استُبعدت)', String(skippedWeekend)],
+    ['أعياد (استُبعدت)', String(skippedHoliday)]
+  ];
+  var addN = parseInt($('add').value, 10);
+  if (addN > 0) {
+    var c = new Date(b.getTime()), added = 0;
+    while (added < addN) {
+      c = new Date(c.getTime() + 86400000);
+      if (we.indexOf(c.getUTCDay()) < 0 && !hol[key(c)]) added++;
+    }
+    rows.push(['بعد ' + addN + ' يوم عمل من النهاية', key(c) + ' (' + D[c.getUTCDay()] + ')']);
+  }
+  $('out').innerHTML = '<div class="mn-panel"><h3>' + work + ' يوم عمل</h3>' + E.kv(rows) + '</div>';
+}
+$('run').onclick = E.wrap($('run'), run);
+E.state('idle');
+</script>
+</body>
+</html>

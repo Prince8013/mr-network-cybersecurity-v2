@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بانّي الروابط (URL Builder) — Mr Network Cybersecurity</title>
+<meta name="description" content="ركّب رابط طويل بمعاملات مرتبة ومشفّرة صح، أو فكّك رابط موجود لجدول واضح.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/url-builder.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/url-builder.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="بانّي الروابط (URL Builder) — Mr Network Cybersecurity">
+<meta property="og:description" content="ركّب رابط طويل بمعاملات مرتبة ومشفّرة صح، أو فكّك رابط موجود لجدول واضح.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="بانّي الروابط (URL Builder) — Mr Network Cybersecurity">
+<meta name="twitter:description" content="ركّب رابط طويل بمعاملات مرتبة ومشفّرة صح، أو فكّك رابط موجود لجدول واضح.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../search.html">بحث شامل</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">شبكات · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>بانّي الروابط (URL Builder)</h1>
+    <p>ركّب رابط طويل بمعاملات مرتبة ومشفّرة صح، أو فكّك رابط موجود لجدول واضح.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <label class="fl" for="mode">الوضع</label>
+  <select id="mode"><option value="build">بناء رابط</option><option value="parse">تحليل رابط</option></select>
+  <div id="buildBox">
+    <label class="fl" for="base" style="margin-top:10px">الأساس</label>
+    <input type="text" class="f" id="base" value="https://example.com/search" style="direction:ltr;text-align:left">
+    <label class="fl" for="params" style="margin-top:10px">المعاملات (سطر لكل واحدة: key=value)</label>
+    <textarea class="f" id="params" style="min-height:90px;direction:ltr;text-align:left">q=network security
+page=2
+lang=ar</textarea>
+  </div>
+  <div id="parseBox" style="display:none">
+    <label class="fl" for="url" style="margin-top:10px">الرابط</label>
+    <input type="text" class="f" id="url" style="direction:ltr;text-align:left" value="https://example.com/path?a=1&a=2&next=https://evil.test">
+  </div>
+  <div class="btn-row"><button id="run" class="big">نفّذ</button><button class="ghost" id="copy" type="button">نسخ الناتج</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — الملفات بتتقرأ محليًا وعمرها ما بتطلع من جهازك.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+var last = '';
+function build() {
+  var base = $('base').value.trim();
+  if (!/^https?:\/\//i.test(base)) throw new Error('الأساس لازم يبدأ بـhttp:// أو https://');
+  var lines = $('params').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+  var sp = new URLSearchParams();
+  var pairs = [];
+  lines.forEach(function (L) {
+    var i = L.indexOf('=');
+    if (i < 0) throw new Error('السطر مش بصيغة key=value: ' + L);
+    var k = L.slice(0, i).trim(), v = L.slice(i + 1).trim();
+    if (!k) throw new Error('مفتاح فاضي في سطر');
+    sp.append(k, v); pairs.push([k, v]);
+  });
+  var u = base.split('?')[0];
+  var qs = sp.toString();
+  var full = qs ? u + '?' + qs : u;
+  last = full;
+  var rows = pairs.map(function (p) { return [p[0], p[1], encodeURIComponent(p[0]) + '=' + encodeURIComponent(p[1])]; });
+  $('out').innerHTML = '<div class="mn-panel"><h3>الرابط</h3><pre class="mn-pre" id="res" style="word-break:break-all">' + E.esc(full) + '</pre>' +
+    '<p class="mn-note">الطول: ' + full.length + ' حرف · عدد المعاملات: ' + pairs.length + '</p>' +
+    (rows.length ? '<h3 style="margin-top:12px">المعاملات</h3>' + E.table(['المفتاح', 'القيمة', 'المشفّر'], rows) : '') + '</div>';
+}
+function parse() {
+  var raw = $('url').value.trim();
+  if (!raw) throw new Error('الصق رابط');
+  if (!/^https?:\/\//i.test(raw)) raw = 'https://' + raw;
+  var u;
+  try { u = new URL(raw); } catch (e) { throw new Error('رابط غير صالح'); }
+  var rows = [], counts = {}, notes = [];
+  u.searchParams.forEach(function (v, k) {
+    rows.push([k, v, v.length > 80 ? v.slice(0, 80) + '…' : v]);
+    counts[k] = (counts[k] || 0) + 1;
+  });
+  Object.keys(counts).forEach(function (k) { if (counts[k] > 1) notes.push('المعامل "' + k + '" مكرّر ' + counts[k] + ' مرات — بعض السيرفرات بتاخد آخر قيمة وبعضها أول قيمة.'); });
+  ['next', 'url', 'redirect', 'return', 'returnUrl', 'continue', 'dest', 'target', 'goto', 'redir'].forEach(function (k) {
+    if (u.searchParams.has(k)) notes.push('المعامل "' + k + '" بيوجّه لرابط تاني — ممكن يكون open redirect لو الموقع مش بيفلتر.');
+  });
+  if (u.username || u.password) notes.push('الرابط فيه بيانات دخول (user:pass) — علامة خطر واضحة.');
+  if (u.protocol === 'http:') notes.push('الرابط http مش https — البيانات ماشية غير مشفّرة.');
+  last = u.toString();
+  $('out').innerHTML = '<div class="mn-panel"><h3>تحليل الرابط</h3>' + E.kv([
+    ['Scheme', u.protocol.replace(':', '')], ['Host', u.hostname], ['Port', u.port || '(افتراضي)'],
+    ['Path', u.pathname], ['عدد المعاملات', String(rows.length)], ['Fragment', u.hash || '(لا يوجد)'],
+    ['النطاق الأعلى', u.hostname.split('.').slice(-2).join('.')]
+  ]) + (rows.length ? '<h3 style="margin-top:12px">المعاملات</h3>' + E.table(['المفتاح', 'القيمة', 'مختصر'], rows) : '<p class="mn-note">مفيش معاملات استعلام في الرابط.</p>') +
+    (notes.length ? '<div class="mn-warn"><b>ملاحظات أمنية:</b><ul>' + notes.map(function (n) { return '<li>' + E.esc(n) + '</li>'; }).join('') + '</ul></div>' : '<p class="mn-ok">مفيش علامات شكلية مريبة في الرابط.</p>') + '</div>';
+}
+function run() { return $('mode').value === 'build' ? build() : parse(); }
+$('mode').onchange = function () {
+  var b = $('mode').value === 'build';
+  $('buildBox').style.display = b ? '' : 'none';
+  $('parseBox').style.display = b ? 'none' : '';
+  $('out').innerHTML = '';
+};
+$('run').onclick = E.wrap($('run'), run);
+$('copy').onclick = function () { if (last) E.copy(last, $('copy')); };
+E.state('idle');
+</script>
+</body>
+</html>

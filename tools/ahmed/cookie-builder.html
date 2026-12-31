@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بانّي وتفكيك الكوكيز — Mr Network Cybersecurity</title>
+<meta name="description" content="اكتب Set-Cookie صح (Secure, HttpOnly, SameSite) أو حلّل كوكي موجود واعرف مستوى أمانه.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/cookie-builder.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/cookie-builder.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="بانّي وتفكيك الكوكيز — Mr Network Cybersecurity">
+<meta property="og:description" content="اكتب Set-Cookie صح (Secure, HttpOnly, SameSite) أو حلّل كوكي موجود واعرف مستوى أمانه.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="بانّي وتفكيك الكوكيز — Mr Network Cybersecurity">
+<meta name="twitter:description" content="اكتب Set-Cookie صح (Secure, HttpOnly, SameSite) أو حلّل كوكي موجود واعرف مستوى أمانه.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../search.html">بحث شامل</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">شبكات · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>بانّي وتفكيك الكوكيز</h1>
+    <p>اكتب Set-Cookie صح (Secure, HttpOnly, SameSite) أو حلّل كوكي موجود واعرف مستوى أمانه.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <label class="fl" for="mode">الوضع</label>
+  <select id="mode"><option value="build">بناء Set-Cookie</option><option value="parse">تحليل Set-Cookie</option></select>
+  <div id="buildBox">
+    <div class="mn-inline" style="margin-top:10px">
+      <div><label class="fl" for="name">الاسم</label><input type="text" class="f" id="name" value="session" style="direction:ltr;text-align:left"></div>
+      <div><label class="fl" for="val">القيمة</label><input type="text" class="f" id="val" value="abc123" style="direction:ltr;text-align:left"></div>
+      <div><label class="fl" for="path">Path</label><input type="text" class="f" id="path" value="/" style="direction:ltr;text-align:left"></div>
+      <div><label class="fl" for="maxage">Max-Age (ثواني)</label><input type="text" class="f" id="maxage" value="3600" inputmode="numeric" style="direction:ltr;text-align:left"></div>
+      <div><label class="fl" for="ss">SameSite</label><select id="ss"><option>Strict</option><option selected>Lax</option><option>None</option></select></div>
+    </div>
+    <div class="mn-inline" style="margin-top:8px">
+      <div><label class="fl"><input type="checkbox" id="secure" checked> Secure</label></div>
+      <div><label class="fl"><input type="checkbox" id="http" checked> HttpOnly</label></div>
+      <div><label class="fl"><input type="checkbox" id="partition"> Partitioned</label></div>
+    </div>
+  </div>
+  <div id="parseBox" style="display:none">
+    <label class="fl" for="raw" style="margin-top:10px">سطر Set-Cookie</label>
+    <input type="text" class="f" id="raw" value="session=abc123; Path=/; Max-Age=3600; SameSite=None" style="direction:ltr;text-align:left">
+  </div>
+  <div class="btn-row"><button id="run" class="big">نفّذ</button><button class="ghost" id="copy" type="button">نسخ</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — الملفات بتتقرأ محليًا وعمرها ما بتطلع من جهازك.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+var last = '';
+function build() {
+  var n = $('name').value.trim(), v = $('val').value;
+  if (!n) throw new Error('اكتب اسم الكوكي');
+  if (/[=;,\s]/.test(n)) throw new Error('اسم الكوكي مش مسموح فيه = ; , أو مسافات');
+  var parts = [n + '=' + v];
+  if ($('path').value.trim()) parts.push('Path=' + $('path').value.trim());
+  var ma = parseInt($('maxage').value, 10);
+  var warns = [];
+  if (!isNaN(ma)) {
+    parts.push('Max-Age=' + ma);
+    parts.push('Expires=' + new Date(Date.now() + ma * 1000).toUTCString());
+  }
+  var ss = $('ss').value;
+  if ($('secure').checked) parts.push('Secure');
+  if ($('http').checked) parts.push('HttpOnly');
+  parts.push('SameSite=' + ss);
+  if ($('partition').checked) parts.push('Partitioned');
+  if (ss === 'None' && !$('secure').checked) warns.push('SameSite=None لازم Secure، وإلا المتصفح بيرفض الكوكي.');
+  if (!$('secure').checked) warns.push('من غير Secure الكوكي بيتبعت على http ويقدر حد يسرقه على شبكة مفتوحة.');
+  if (!$('http').checked) warns.push('من غير HttpOnly، أي XSS يقدر يقرأ الكوكي بجافاسكربت.');
+  last = parts.join('; ');
+  $('out').innerHTML = '<div class="mn-panel"><h3>Set-Cookie</h3><pre class="mn-pre" id="res" style="word-break:break-all">' + E.esc(last) + '</pre>' +
+    (warns.length ? '<div class="mn-warn"><b>تحذيرات:</b><ul>' + warns.map(function (w) { return '<li>' + E.esc(w) + '</li>'; }).join('') + '</ul></div>' : '<p class="mn-ok">الإعدادات مطابقة لأفضل الممارسات الأساسية.</p>') + '</div>';
+}
+function parse() {
+  var raw = $('raw').value.trim().replace(/^set-cookie:\s*/i, '');
+  if (!raw) throw new Error('الصق سطر Set-Cookie');
+  var segs = raw.split(';').map(function (s) { return s.trim(); }).filter(Boolean);
+  var first = segs.shift() || '';
+  var i = first.indexOf('=');
+  if (i < 0) throw new Error('السطر مش بصيغة name=value');
+  var name = first.slice(0, i), val = first.slice(i + 1);
+  var attrs = {}, flags = [];
+  segs.forEach(function (s) {
+    var j = s.indexOf('=');
+    if (j < 0) flags.push(s);
+    else attrs[s.slice(0, j).trim().toLowerCase()] = s.slice(j + 1).trim();
+  });
+  var low = flags.map(function (f) { return f.toLowerCase(); });
+  var has = function (n) { return low.indexOf(n) >= 0; };
+  var ss = attrs['samesite'] || '(غير محدد)';
+  var notes = [];
+  if (!has('secure')) notes.push('مفيش Secure — الكوكي بيتبعت على http.');
+  if (!has('httponly')) notes.push('مفيش HttpOnly — جافاسكربت تقدر تقرأه (خطر XSS).');
+  if (!attrs['samesite']) notes.push('مفيش SameSite — المتصفح بيعامله كـLax في كروم لكن مش كل المتصفحات.');
+  if (String(ss).toLowerCase() === 'none' && !has('secure')) notes.push('SameSite=None بدون Secure = المتصفح بيرفضه.');
+  if (attrs['max-age'] === undefined && attrs['expires'] === undefined) notes.push('مفيش Max-Age ولا Expires — كوكي جلسة بيتشال بقفل المتصفح.');
+  if (attrs['domain'] && String(attrs['domain']).replace(/^\./, '').split('.').length <= 2) notes.push('Domain واسع ("' + attrs['domain'] + '") — ممكن يتبعت لسبردومينات مش محتاجاها.');
+  if (!attrs['path']) notes.push('مفيش Path — المتصفح بيستخدم مسار الصفحة الحالية كافتراضي.');
+  var score = 4 - Math.min(4, notes.length);
+  last = raw;
+  $('out').innerHTML = '<div class="mn-panel"><h3>' + E.esc(name) + '</h3>' +
+    E.kv([['القيمة', val.length > 40 ? val.slice(0, 40) + '…' : val], ['Secure', has('secure') ? 'نعم' : 'لا'], ['HttpOnly', has('httponly') ? 'نعم' : 'لا'],
+          ['SameSite', ss], ['Path', attrs['path'] || '(افتراضي)'], ['Domain', attrs['domain'] || '(الحالي)'],
+          ['Max-Age', attrs['max-age'] || '(لا يوجد)'], ['Expires', attrs['expires'] || '(لا يوجد)'], ['تقييم شكلي', score + '/4']]) +
+    (notes.length ? '<div class="mn-warn"><b>نواقص:</b><ul>' + notes.map(function (n) { return '<li>' + E.esc(n) + '</li>'; }).join('') + '</ul></div>' : '<p class="mn-ok">كل الخصائص الأساسية موجودة.</p>') + '</div>';
+}
+$('mode').onchange = function () {
+  var b = $('mode').value === 'build';
+  $('buildBox').style.display = b ? '' : 'none';
+  $('parseBox').style.display = b ? 'none' : '';
+  $('out').innerHTML = '';
+};
+$('run').onclick = E.wrap($('run'), function () { return $('mode').value === 'build' ? build() : parse(); });
+$('copy').onclick = function () { if (last) E.copy(last, $('copy')); };
+E.state('idle');
+</script>
+</body>
+</html>

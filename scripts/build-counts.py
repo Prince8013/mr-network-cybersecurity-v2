@@ -46,7 +46,7 @@ def count_lab():
 
 def count_eng():
     d = os.path.join(ROOT, 'tools', 'ahmed')
-    return len([f for f in os.listdir(d) if f.endswith('.html') and f != 'index.html'])
+    return len([f for f in os.listdir(d) if f.endswith('.html') and f not in ('index.html', '_selftest.html')])
 
 def main():
     d = count_directory()

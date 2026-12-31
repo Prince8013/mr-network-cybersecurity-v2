@@ -74,7 +74,8 @@ ul.errs li{border-right-color:rgba(255,60,90,.4);background:rgba(255,60,90,.03)}
     <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
   </a>
   <nav><ul>
-    <li><a href="tools/ahmed/index.html">أدوات المهندس</a></li>
+    <li><a href="search.html">بحث شامل</a></li>
+      <li><a href="tools/ahmed/index.html">أدوات المهندس</a></li>
     <li><a href="tools/index.html">الأدوات</a></li>
       <li><a href="directory.html">الدليل الشامل</a></li>
     <li><a href="os.html">أنظمة التشغيل</a></li>
@@ -462,9 +463,10 @@ ul.errs li{border-right-color:rgba(255,60,90,.4);background:rgba(255,60,90,.03)}
 
 
 
+
   <h2 id="tools-track" style="color:var(--white);margin:36px 0 8px;font-size:1.25rem">مسار أدوات المهندس</h2>
   <p style="color:rgba(200,223,240,.6);font-size:.86rem;margin-bottom:14px">
-    ١٢ درس عملي بيغطّي ٤٩ أداة من <a href="tools/ahmed/index.html">أدوات المهندس</a>. كل درس حالة حقيقية بخطوات ولينك مباشر لكل أداة — كله في المتصفح، مفيش تثبيت ومفيش حساب.
+    ١٨ درس عملي بيغطّي ٨٠ أداة من <a href="tools/ahmed/index.html">أدوات المهندس</a>. كل درس حالة حقيقية بخطوات ولينك مباشر لكل أداة — كله في المتصفح، مفيش تثبيت ومفيش حساب.
   </p>
   <div class="notebox" style="margin-bottom:18px">التركيز هنا على الاستخدام المهني: على أصولك أو أصول عميل طلب منك الفحص كتابةً. الأدوات نفسها مش بتخزّن أي بيانات، والأدوات اللي بتسأل خدمة عامة مكتوب في صفحتها اسم الخدمة.</div>
 <article class="lesson" id="tool-lesson-0" data-track="tools">
@@ -731,10 +733,142 @@ ul.errs li{border-right-color:rgba(255,60,90,.4);background:rgba(255,60,90,.03)}
     <p class="mn-note">الدرس ده كله في المتصفح — مفيش تثبيت ومفيش حساب. الأدوات بتشتغل على بياناتك أو على بيانات تجريبية بتكتبها بنفسك.</p>
   </div>
 </article>
+<article class="lesson" id="tool-lesson-12" data-track="tools">
+  <div class="ls-head">
+    <div>
+      <div class="ls-unit">مستندات</div>
+      <h3>تقارير PDF: تجميع وتقسيم وتفقيط عربي</h3>
+      <div class="ls-tool">الأدوات: <b><a href="tools/ahmed/pdf-info.html">بيانات ملف PDF</a> · <a href="tools/ahmed/pdf-merge.html">دمج ملفات PDF</a> · <a href="tools/ahmed/pdf-split.html">تقطيع صفحات PDF</a> · <a href="tools/ahmed/tafqeet.html">تفقيط المبالغ بالعربي</a> · <a href="tools/ahmed/markdown-preview.html">معاينة Markdown</a></b></div>
+    </div>
+    <label class="ls-check"><input type="checkbox" data-lesson="t12"><span>خلصته</span></label>
+  </div>
+  <div class="ls-body">
+    <p class="ls-about">الشغل الحقيقي فيه تقارير بتتجمّع وبتتقسم ومبالغها بتتكتب بالحروف. الدرس ده بيمشي على دورة مستند كاملة جوه المتصفح، من غير أي رفع لسيرفر.</p>
+    <h4>الحالة العملية</h4>
+    <p>محاسب عايز يجمّع 3 فواتير PDF في ملف واحد للعميل، ويطلع منه نسخة فيها صفحة الملخص بس، ويكتب المبلغ بالحروف في التقرير.</p>
+    <h4>الخطوات (كل لينك بيفتح الأداة جاهزة)</h4>
+    <ol class="flags"><li>افحص كل ملف بـ<a href="tools/ahmed/pdf-info.html">بيانات ملف PDF</a> الأول: عدد الصفحات، الحجم، وهل الملف مشفّر أو تالف — ملف مشفّر مش هيتجمع.</li><li>جمّع الملفات بـ<a href="tools/ahmed/pdf-merge.html">دمج ملفات PDF</a> بالترتيب الصح، ونزّل الملف المدموج وشوف حجمه وعدد صفحاته.</li><li>لو العميل عايز صفحة واحدة بس، <a href="tools/ahmed/pdf-split.html">تقطيع صفحات PDF</a> بيطلعلك المدى اللي تحدده كملف مستقل.</li><li>اكتب المبلغ بالحروف العربي بـ<a href="tools/ahmed/tafqeet.html">تفقيط المبالغ بالعربي</a> (مثال 1450.75 جنيه) وحطه في التقرير — التفقيط اليدوي مصدر أخطاء في العقود.</li><li>لو التقرير نصي، اكتبه Markdown في <a href="tools/ahmed/markdown-preview.html">معاينة Markdown</a> وخد HTML الناتج وحطه في القالب.</li></ol>
+    <h4>المخرج المتوقع</h4>
+    <p>ملف PDF واحد مرتّب، ونسخة مختصرة، ومبلغ مكتوب بالحروف — كله جاهز للإرسال.</p>
+    <h4>أخطاء شائعة</h4>
+    <ul class="flags errs"><li>تجمّع ملفات مشفّرة وتستنى إنها تفتح.</li><li>تكتب المبلغ بالحروف بإيدك من غير مراجعة؛ التفقيط الآلي أسرع وأدق.</li></ul>
+    <p class="mn-note">الدرس ده كله في المتصفح — مفيش تثبيت ومفيش حساب. الأدوات بتشتغل على بياناتك أو على بيانات تجريبية بتكتبها بنفسك.</p>
+  </div>
+</article>
+<article class="lesson" id="tool-lesson-13" data-track="tools">
+  <div class="ls-head">
+    <div>
+      <div class="ls-unit">الشبكة</div>
+      <h3>راجع طلبات موقعك وكوكيزه قبل النشر</h3>
+      <div class="ls-tool">الأدوات: <b><a href="tools/ahmed/pcap-analyzer.html">محلل ملف pcap</a> · <a href="tools/ahmed/http-request-builder.html">مولّد طلبات HTTP</a> · <a href="tools/ahmed/robots-sitemap.html">فحص robots.txt وsitemap</a> · <a href="tools/ahmed/html-link-extractor.html">استخراج روابط من HTML</a> · <a href="tools/ahmed/url-builder.html">بانّي الروابط (URL Builder)</a> · <a href="tools/ahmed/cookie-builder.html">بانّي وتفكيك الكوكيز</a></b></div>
+    </div>
+    <label class="ls-check"><input type="checkbox" data-lesson="t13"><span>خلصته</span></label>
+  </div>
+  <div class="ls-body">
+    <p class="ls-about">قبل ما تنشر موقع، محتاج تعرف إيه اللي بيتبعت فعلًا: الطلبات، الكوكيز، والروابط. الدرس ده بيمشي على الستة بالترتيب.</p>
+    <h4>الحالة العملية</h4>
+    <p>موقع جديد خلص تطويره، وعايز مراجعة سريعة: هل الكوكيز آمنة، هل robots.txt صح، وهل فيه روابط مكسورة.</p>
+    <h4>الخطوات (كل لينك بيفتح الأداة جاهزة)</h4>
+    <ol class="flags"><li>افحص كوكي الجلسة بـ<a href="tools/ahmed/cookie-builder.html">بانّي وتفكيك الكوكيز</a> في وضع التحليل: لازم Secure وHttpOnly وSameSite. أي واحدة ناقصة = ثغرة محتملة.</li><li>ابنِ طلب API بـ<a href="tools/ahmed/http-request-builder.html">مولّد طلبات HTTP</a> واختبره قبل ما تكتب الكود — بيطلعلك curl جاهز تلصقه في التيرمنال.</li><li>افحص robots.txt وsitemap.xml بـ<a href="tools/ahmed/robots-sitemap.html">فحص robots.txt وsitemap</a>: هل بتمنع مسارات حساسة، وهل السايت ماب بيشاور على صفحات موجودة.</li><li>اسحب كل روابط صفحة بـ<a href="tools/ahmed/html-link-extractor.html">استخراج روابط من HTML</a> وشوف الخارجي والداخلي وعدد الدومينات — ده أسرع فحص لروابط مكسورة أو مشبوهة.</li><li>لو لقيت رابط بمعاملات مكرّرة أو redirect مفتوح، فككه بـ<a href="tools/ahmed/url-builder.html">بانّي الروابط (URL Builder)</a> وأعد بناءه نضيف.</li><li>لو عندك ملف pcap من الشبكة، <a href="tools/ahmed/pcap-analyzer.html">محلل ملف pcap</a> بيطلعلك الأجهزة والبروتوكولات وأكتر الأهداف اتصالًا — من غير Wireshark.</li></ol>
+    <h4>المخرج المتوقع</h4>
+    <p>قائمة ملاحظات قابلة للتنفيذ: كوكي ناقص، سايت ماب غلط، روابط مكسورة، وطلب API متحقّق منه.</p>
+    <h4>أخطاء شائعة</h4>
+    <ul class="flags errs"><li>تختبر الـAPI من المتصفح وتفترض إنه شغال من السيرفر.</li><li>تنشر قبل ما تراجع SameSite على كوكي الجلسة.</li></ul>
+    <p class="mn-note">الدرس ده كله في المتصفح — مفيش تثبيت ومفيش حساب. الأدوات بتشتغل على بياناتك أو على بيانات تجريبية بتكتبها بنفسك.</p>
+  </div>
+</article>
+<article class="lesson" id="tool-lesson-14" data-track="tools">
+  <div class="ls-head">
+    <div>
+      <div class="ls-unit">بيانات</div>
+      <h3>قارن وتحقق من ملفات الإعدادات</h3>
+      <div class="ls-tool">الأدوات: <b><a href="tools/ahmed/json-diff.html">مقارنة JSON هيكليًا</a> · <a href="tools/ahmed/json-schema.html">توليد JSON Schema من عيّنة</a> · <a href="tools/ahmed/json-to-yaml.html">تحويل JSON ↔ YAML</a> · <a href="tools/ahmed/xml-formatter.html">منسّق XML</a> · <a href="tools/ahmed/sql-formatter.html">تنسيق استعلام SQL</a></b></div>
+    </div>
+    <label class="ls-check"><input type="checkbox" data-lesson="t14"><span>خلصته</span></label>
+  </div>
+  <div class="ls-body">
+    <p class="ls-about">ملفات الإعدادات بتتكسر بصمت. الدرس ده بيوريك تقارن نسختين، تتحقق من الشكل، وتحوّل بين الصيغ من غير ما تخسر بنية.</p>
+    <h4>الحالة العملية</h4>
+    <p>زميل عدّل ملف إعدادات JSON في الريبو، والـdeploy فشل ومش واضح إيه اللي اتغير.</p>
+    <h4>الخطوات (كل لينك بيفتح الأداة جاهزة)</h4>
+    <ol class="flags"><li>افتح <a href="tools/ahmed/json-diff.html">مقارنة JSON هيكليًا</a> بالنسختين (قبل وبعد): بيوريك المسارات اللي اتغيرت بالاسم وبالقيمة، مش نص ملخبط.</li><li>لو الملف المفروض يطابق schema، افحصه بـ<a href="tools/ahmed/json-schema.html">توليد JSON Schema من عيّنة</a>: الحقول الناقصة والأنواع الغلط بتظهر قبل النشر.</li><li>لو البنية سليمة بس الملف اتكسّر في العرض، حوّله لـYAML بـ<a href="tools/ahmed/json-to-yaml.html">تحويل JSON ↔ YAML</a> وارجع تاني — الفرق بيبان أسرع.</li><li>لـXML (SOAP أو config قديم) استخدم <a href="tools/ahmed/xml-formatter.html">منسّق XML</a>: بينسّق ويقولك الوسوم مش متوازنة فين.</li><li>للاستعلامات الطويلة، <a href="tools/ahmed/sql-formatter.html">تنسيق استعلام SQL</a> بيرتّب SQL في شكل مقروء قبل ما تراجعه.</li></ol>
+    <h4>المخرج المتوقع</h4>
+    <p>الفرق بين النسختين واضح، والملف مطابق للـschema، والصيغة مقروءة قبل أي نشر.</p>
+    <h4>أخطاء شائعة</h4>
+    <ul class="flags errs"><li>تعتمد على diff نصي عادي في ملف مضغوط سطر واحد.</li><li>تحوّل YAML فيه anchors وتفترض إن التحويل صح — الأداة بتحذّرك.</li></ul>
+    <p class="mn-note">الدرس ده كله في المتصفح — مفيش تثبيت ومفيش حساب. الأدوات بتشتغل على بياناتك أو على بيانات تجريبية بتكتبها بنفسك.</p>
+  </div>
+</article>
+<article class="lesson" id="tool-lesson-15" data-track="tools">
+  <div class="ls-head">
+    <div>
+      <div class="ls-unit">جداول</div>
+      <h3>نضّف جداول CSV وقارنها قبل التحليل</h3>
+      <div class="ls-tool">الأدوات: <b><a href="tools/ahmed/csv-filter.html">فلترة وترتيب CSV</a> · <a href="tools/ahmed/csv-merge.html">دمج ملفات CSV</a> · <a href="tools/ahmed/table-compare.html">مقارنة جدولين بمفتاح</a> · <a href="tools/ahmed/business-days.html">حاسبة أيام العمل</a> · <a href="tools/ahmed/currency-converter.html">محوّل عملات (أسعار ثابتة)</a> · <a href="tools/ahmed/unit-converter.html">محوّل وحدات</a></b></div>
+    </div>
+    <label class="ls-check"><input type="checkbox" data-lesson="t15"><span>خلصته</span></label>
+  </div>
+  <div class="ls-body">
+    <p class="ls-about">ملفات CSV هي أكثر حاجة بتوصل من العملاء. الدرس ده بيمشي على التنضيف والدمج والمقارنة، وبعدها حسابات العمل.</p>
+    <h4>الحالة العملية</h4>
+    <p>عميل بعت تقرير مبيعات على 3 ملفات CSV، وعايز مقارنة مع الشهر اللي فات ومواعيد تسليم بأيام العمل.</p>
+    <h4>الخطوات (كل لينك بيفتح الأداة جاهزة)</h4>
+    <ol class="flags"><li>فلتر الصفوف اللي تهمك بـ<a href="tools/ahmed/csv-filter.html">فلترة وترتيب CSV</a> (مثلًا صفوف فرع القاهرة بس) قبل أي دمج.</li><li>ادمج الملفات بـ<a href="tools/ahmed/csv-merge.html">دمج ملفات CSV</a> — الأعمدة بتتطابق بالاسم مش بالترتيب، فاختار «اتحاد» لو الأعمدة مختلفة.</li><li>قارن الشهرين بـ<a href="tools/ahmed/table-compare.html">مقارنة جدولين بمفتاح</a>: الصفوف اللي اتغيرت واللي اتزادت واللي اختفت.</li><li>احسب مهلة التسليم بأيام العمل بـ<a href="tools/ahmed/business-days.html">حاسبة أيام العمل</a> (بدون جمعة وسبت وأعياد) بدل ما تحسب أيام تقويم.</li><li>لو الفاتورة بعملة تانية، حوّلها بـ<a href="tools/ahmed/currency-converter.html">محوّل عملات (أسعار ثابتة)</a> — وخُد بالك إن الأسعار ثابتة ومش لحظية.</li><li>لو المقاسات بوحدات مختلفة، <a href="tools/ahmed/unit-converter.html">محوّل وحدات</a> بيوحّدها (كيلو/باوند، متر/قدم، ميجا/جيجا).</li></ol>
+    <h4>المخرج المتوقع</h4>
+    <p>جدول واحد نضيف، مقارنة شهر بشهر، ومواعيد ومبالغ محسوبة صح — جاهزة للتقرير.</p>
+    <h4>أخطاء شائعة</h4>
+    <ul class="flags errs"><li>تدمج ملفات بأعمدة بترتيب مختلف وتفترض إن الترتيب واحد.</li><li>تستخدم سعر صرف ثابت في عرض رسمي من غير تنبيه إنه تقديري.</li></ul>
+    <p class="mn-note">الدرس ده كله في المتصفح — مفيش تثبيت ومفيش حساب. الأدوات بتشتغل على بياناتك أو على بيانات تجريبية بتكتبها بنفسك.</p>
+  </div>
+</article>
+<article class="lesson" id="tool-lesson-16" data-track="tools">
+  <div class="ls-head">
+    <div>
+      <div class="ls-unit">عربي</div>
+      <h3>اتأكد إن المحتوى العربي مقروء ومظبوط</h3>
+      <div class="ls-tool">الأدوات: <b><a href="tools/ahmed/arabic-keyboard-fix.html">إصلاح لوحة المفاتيح (عربي ↔ إنجليزي)</a> · <a href="tools/ahmed/arabic-text-analyzer.html">محلل النص العربي</a> · <a href="tools/ahmed/hijri-converter.html">تحويل التاريخ الهجري والميلادي</a> · <a href="tools/ahmed/cron-builder.html">بانّي وشارح Cron</a> · <a href="tools/ahmed/timer-stopwatch.html">مؤقّت وساعة إيقاف</a></b></div>
+    </div>
+    <label class="ls-check"><input type="checkbox" data-lesson="t16"><span>خلصته</span></label>
+  </div>
+  <div class="ls-body">
+    <p class="ls-about">المحتوى العربي بيتكسر بأشكال مش واضحة: لوحة مفاتيح مقلوبة، حروف مختلطة، وتواريخ هجرية. الدرس ده بيمشي على الأربعة.</p>
+    <h4>الحالة العملية</h4>
+    <p>مقال عربي جاهز للنشر، وفيه مقتطف كود اتكتب بلوحة مفاتيح عربي، وتاريخ هجري لازم يتحول.</p>
+    <h4>الخطوات (كل لينك بيفتح الأداة جاهزة)</h4>
+    <ol class="flags"><li>لو لقيت نص زي «اثممخ» في مكان كود، <a href="tools/ahmed/arabic-keyboard-fix.html">إصلاح لوحة المفاتيح (عربي ↔ إنجليزي)</a> بيرجّعه «hello» بالخريطة الصح.</li><li>افحص النص كله بـ<a href="tools/ahmed/arabic-text-analyzer.html">محلل النص العربي</a>: نسبة الحروف العربية مقابل اللاتينية، وكشف الحروف المخفية والمسافات الغريبة.</li><li>حوّل التاريخ الهجري لميلادي (والعكس) بـ<a href="tools/ahmed/hijri-converter.html">تحويل التاريخ الهجري والميلادي</a> قبل ما تنشره — الحساب أم القرى أو جدولي، والأداة بتقول أي طريقة.</li><li>لما تجدول نشر المقال، <a href="tools/ahmed/cron-builder.html">بانّي وشارح Cron</a> بيشرح التعبير بالعربي ويوريك أقرب 8 مواعيد فعلية بتوقيتك.</li><li>ولو بتحضّر عرض تقديمي بوقت محدد، <a href="tools/ahmed/timer-stopwatch.html">مؤقّت وساعة إيقاف</a> بيقيس ويتنبّه صوتيًا عند انتهاء الوقت.</li></ol>
+    <h4>المخرج المتوقع</h4>
+    <p>مقال عربي نضيف: كود صحيح، حروف مفهومة، تاريخ مضبوط، وجدول نشر متأكد منه.</p>
+    <h4>أخطاء شائعة</h4>
+    <ul class="flags errs"><li>تصلّح النص العربي يدوي حرف حرف بدل التحويل بالخريطة.</li><li>تحسب التاريخ الهجري بطرح 11 يوم كل سنة — غلط بيتراكم.</li></ul>
+    <p class="mn-note">الدرس ده كله في المتصفح — مفيش تثبيت ومفيش حساب. الأدوات بتشتغل على بياناتك أو على بيانات تجريبية بتكتبها بنفسك.</p>
+  </div>
+</article>
+<article class="lesson" id="tool-lesson-17" data-track="tools">
+  <div class="ls-head">
+    <div>
+      <div class="ls-unit">هوية ونشر</div>
+      <h3>أمّن مفاتيحك وجهّز صورك للنشر</h3>
+      <div class="ls-tool">الأدوات: <b><a href="tools/ahmed/ssh-key-inspector.html">فاحص مفاتيح SSH</a> · <a href="tools/ahmed/file-to-base64.html">ملف ← Base64 (والعكس)</a> · <a href="tools/ahmed/color-contrast.html">فحص تباين الألوان (WCAG)</a> · <a href="tools/ahmed/image-watermark.html">علامة مائية على الصور</a></b></div>
+    </div>
+    <label class="ls-check"><input type="checkbox" data-lesson="t17"><span>خلصته</span></label>
+  </div>
+  <div class="ls-body">
+    <p class="ls-about">قبل ما تحط مفتاح SSH على سيرفر أو تنشر صورة، فيه خطوات صغيرة بتمنع مشاكل كبيرة. الدرس ده بيمشي على الأربعة.</p>
+    <h4>الحالة العملية</h4>
+    <p>عضو فريق جديد محتاج يضيف مفتاحه على السيرفر، ويجهّز صورة فريق بعلامة مائية، ويتأكد إن ألوان الموقع مقروءة.</p>
+    <h4>الخطوات (كل لينك بيفتح الأداة جاهزة)</h4>
+    <ol class="flags"><li>افحص مفتاحه العام بـ<a href="tools/ahmed/ssh-key-inspector.html">فاحص مفاتيح SSH</a>: النوع والطول والبصمة. مفتاح RSA أقل من 2048 بت أو DSA مرفوض فورًا.</li><li>لو المفتاح محتاج يتبعت كنص (مثلًا في تكت)، <a href="tools/ahmed/file-to-base64.html">ملف ← Base64 (والعكس)</a> بيحوّل الملف ويطلع البصمة SHA-256 للمراجعة.</li><li>قبل نشر صورة الفريق، حط علامة مائية بـ<a href="tools/ahmed/image-watermark.html">علامة مائية على الصور</a> — الاسم أو حقوق النشر، مع تحديد المكان والشفافية.</li><li>وأخيرًا، اتأكد إن نص الصفحة مقروء: <a href="tools/ahmed/color-contrast.html">فحص تباين الألوان (WCAG)</a> بيحسب نسبة التباين ويقولك لو بتعدّي WCAG AA أو لأ، ويقترح درجة بديلة.</li></ol>
+    <h4>المخرج المتوقع</h4>
+    <p>مفتاح سليم، ملفات جاهزة للنشر، وصورة بعلامة مائية، وألوان موقع بتعدّي معايير الوصول.</p>
+    <h4>أخطاء شائعة</h4>
+    <ul class="flags errs"><li>تلصق مفتاح خاص في أي أداة أو شات — الأداة بتحذّرك لو حاولت.</li><li>تختار ألوان بالذوق من غير فحص التباين فتطلع غير مقروءة على الموبايل.</li></ul>
+    <p class="mn-note">الدرس ده كله في المتصفح — مفيش تثبيت ومفيش حساب. الأدوات بتشتغل على بياناتك أو على بيانات تجريبية بتكتبها بنفسك.</p>
+  </div>
+</article>
 
-  <h2 id="tools-map" style="color:var(--white);margin:34px 0 8px;font-size:1.25rem">خريطة التغطية — ٤٩ أداة و١٢ درس</h2>
+  <h2 id="tools-map" style="color:var(--white);margin:34px 0 8px;font-size:1.25rem">خريطة التغطية — ٨٠ أداة و١٨ درس</h2>
   <p style="color:rgba(200,223,240,.6);font-size:.86rem;margin-bottom:12px">كل أداة في قسم أدوات المهندس ودرسها. الجدول ده بيتولّد آليًا من البيانات، فأي أداة جديدة بتظهر هنا تلقائيًا.</p>
-  <div class="mn-scroll"><table class="lic"><thead><tr><th>الأداة</th><th>الدروس</th></tr></thead><tbody><tr><td><a href="tools/ahmed/age-calculator.html">حاسبة العمر والتواريخ</a></td><td><a href="#tool-lesson-11">درس ١٢</a></td></tr><tr><td><a href="tools/ahmed/base-converter.html">محوّل أنظمة العدّ</a></td><td><a href="#tool-lesson-11">درس ١٢</a></td></tr><tr><td><a href="tools/ahmed/base32-base58.html">ترميز Base32 وBase58 وفك الإسكيب</a></td><td><a href="#tool-lesson-6">درس ٧</a></td></tr><tr><td><a href="tools/ahmed/cidr-overlap.html">دمج وتداخل شبكات CIDR</a></td><td><a href="#tool-lesson-7">درس ٨</a></td></tr><tr><td><a href="tools/ahmed/classical-ciphers.html">الشفرات الكلاسيكية (قيصر وفيجينير ومورس)</a></td><td><a href="#tool-lesson-6">درس ٧</a></td></tr><tr><td><a href="tools/ahmed/cron-explainer.html">شارح تعبيرات cron</a></td><td><a href="#tool-lesson-7">درس ٨</a></td></tr><tr><td><a href="tools/ahmed/csv-json.html">تحويل CSV وJSON في الاتجاهين</a></td><td><a href="#tool-lesson-10">درس ١١</a></td></tr><tr><td><a href="tools/ahmed/cve-lookup.html">فحص ثغرة CVE من NVD مع KEV</a></td><td><a href="#tool-lesson-2">درس ٣</a></td></tr><tr><td><a href="tools/ahmed/dhcp-calculator.html">حاسبة نطاق DHCP</a></td><td><a href="#tool-lesson-7">درس ٨</a></td></tr><tr><td><a href="tools/ahmed/dkim-key-generator.html">مولّد مفاتيح DKIM للبريد</a></td><td><a href="#tool-lesson-1">درس ٢</a></td></tr><tr><td><a href="tools/ahmed/dns-zone-parser.html">محلل ملف منطقة DNS</a></td><td><a href="#tool-lesson-10">درس ١١</a></td></tr><tr><td><a href="tools/ahmed/domain-availability.html">فحص تسجيل الدومين من RDAP</a></td><td><a href="#tool-lesson-0">درس ١</a></td></tr><tr><td><a href="tools/ahmed/email-validity.html">فحص صلاحية إيميل قبل الإرسال</a></td><td><a href="#tool-lesson-1">درس ٢</a></td></tr><tr><td><a href="tools/ahmed/file-entropy.html">قياس عشوائية الملف (Entropy)</a></td><td><a href="#tool-lesson-3">درس ٤</a></td></tr><tr><td><a href="tools/ahmed/file-type.html">كشف نوع الملف من بايتاته</a></td><td><a href="#tool-lesson-3">درس ٤</a></td></tr><tr><td><a href="tools/ahmed/github-osint.html">ملف حساب GitHub العام</a></td><td><a href="#tool-lesson-0">درس ١</a></td></tr><tr><td><a href="tools/ahmed/hashcat-rules.html">مولّد قواعد hashcat</a></td><td><a href="#tool-lesson-9">درس ١٠</a></td></tr><tr><td><a href="tools/ahmed/http-status.html">مرجع أكواد حالة HTTP</a></td><td><a href="#tool-lesson-7">درس ٨</a></td></tr><tr><td><a href="tools/ahmed/iban-validator.html">مدقّق IBAN الدولي</a></td><td><a href="#tool-lesson-8">درس ٩</a></td></tr><tr><td><a href="tools/ahmed/image-base64.html">صورة إلى Base64 وData URI</a></td><td><a href="#tool-lesson-4">درس ٥</a></td></tr><tr><td><a href="tools/ahmed/image-compress.html">ضغط الصور وتصغيرها</a></td><td><a href="#tool-lesson-4">درس ٥</a></td></tr><tr><td><a href="tools/ahmed/image-convert.html">تحويل صيغ الصور</a></td><td><a href="#tool-lesson-4">درس ٥</a></td></tr><tr><td><a href="tools/ahmed/ip-info.html">معلومات عنوان IP</a></td><td><a href="#tool-lesson-0">درس ١</a></td></tr><tr><td><a href="tools/ahmed/json-tool.html">تنسيق وفحص JSON</a></td><td><a href="#tool-lesson-10">درس ١١</a></td></tr><tr><td><a href="tools/ahmed/key-generator.html">مولّد مفاتيح وأسرار عشوائية</a></td><td><a href="#tool-lesson-8">درس ٩</a></td></tr><tr><td><a href="tools/ahmed/log-analyzer.html">محلل لوجات SSH والويب</a></td><td><a href="#tool-lesson-5">درس ٦</a></td></tr><tr><td><a href="tools/ahmed/mac-oui.html">محلل عنوان MAC ومصنّعه</a></td><td><a href="#tool-lesson-7">درس ٨</a></td></tr><tr><td><a href="tools/ahmed/nmap-generator.html">مولّد أوامر nmap وffuf وnuclei</a></td><td><a href="#tool-lesson-7">درس ٨</a></td></tr><tr><td><a href="tools/ahmed/npm-check.html">فحص حزمة npm قبل التثبيت</a></td><td><a href="#tool-lesson-2">درس ٣</a></td></tr><tr><td><a href="tools/ahmed/office-metadata.html">قراءة بيانات ملفات Office</a></td><td><a href="#tool-lesson-3">درس ٤</a></td></tr><tr><td><a href="tools/ahmed/osv-package.html">فحص ثغرات حزمة برمجية (OSV)</a></td><td><a href="#tool-lesson-2">درس ٣</a></td></tr><tr><td><a href="tools/ahmed/password-policy-builder.html">مولّد سياسة كلمات المرور</a></td><td><a href="#tool-lesson-8">درس ٩</a></td></tr><tr><td><a href="tools/ahmed/percentage-calculator.html">حاسبة النسب والضريبة</a></td><td><a href="#tool-lesson-11">درس ١٢</a></td></tr><tr><td><a href="tools/ahmed/png-chunks.html">فك أجزاء ملف PNG</a></td><td><a href="#tool-lesson-3">درس ٤</a></td></tr><tr><td><a href="tools/ahmed/port-reference.html">مرجع المنافذ وخدماتها</a></td><td><a href="#tool-lesson-7">درس ٨</a></td></tr><tr><td><a href="tools/ahmed/qr-generator.html">مولّد أكواد QR</a></td><td><a href="#tool-lesson-11">درس ١٢</a></td></tr><tr><td><a href="tools/ahmed/regex-tester.html">اختبار التعبيرات النمطية</a></td><td><a href="#tool-lesson-5">درس ٦</a></td></tr><tr><td><a href="tools/ahmed/securitytxt-generator.html">مولّد ملف security.txt</a></td><td><a href="#tool-lesson-1">درس ٢</a></td></tr><tr><td><a href="tools/ahmed/sigma-generator.html">مولّد قاعدة Sigma</a></td><td><a href="#tool-lesson-9">درس ١٠</a></td></tr><tr><td><a href="tools/ahmed/text-diff.html">مقارنة نصين (Diff)</a></td><td><a href="#tool-lesson-10">درس ١١</a></td></tr><tr><td><a href="tools/ahmed/text-tools.html">أدوات النصوص العربية</a></td><td><a href="#tool-lesson-5">درس ٦</a></td></tr><tr><td><a href="tools/ahmed/timestamp-tool.html">محوّل الطوابع الزمنية</a></td><td><a href="#tool-lesson-5">درس ٦</a></td></tr><tr><td><a href="tools/ahmed/unicode-inspector.html">كاشف الحروف المخفية والمتشابهة</a></td><td><a href="#tool-lesson-6">درس ٧</a></td></tr><tr><td><a href="tools/ahmed/url-parser.html">تفكيك وتحليل الروابط</a></td><td><a href="#tool-lesson-6">درس ٧</a></td></tr><tr><td><a href="tools/ahmed/user-agent-parser.html">محلل User-Agent</a></td><td><a href="#tool-lesson-0">درس ١</a></td></tr><tr><td><a href="tools/ahmed/uuid-generator.html">مولّد ومدقّق UUID وULID</a></td><td><a href="#tool-lesson-8">درس ٩</a></td></tr><tr><td><a href="tools/ahmed/wordlist-generator.html">مولّد قوائم كلمات للمراجعة</a></td><td><a href="#tool-lesson-9">درس ١٠</a></td></tr><tr><td><a href="tools/ahmed/yara-generator.html">مولّد قاعدة YARA</a></td><td><a href="#tool-lesson-9">درس ١٠</a></td></tr><tr><td><a href="tools/ahmed/zip-inspect.html">عرض محتويات أرشيف ZIP</a></td><td><a href="#tool-lesson-3">درس ٤</a></td></tr></tbody></table></div>
+  <div class="mn-scroll"><table class="lic"><thead><tr><th>الأداة</th><th>الدروس</th></tr></thead><tbody><tr><td><a href="tools/ahmed/age-calculator.html">حاسبة العمر والتواريخ</a></td><td><a href="#tool-lesson-11">درس ١٢</a></td></tr><tr><td><a href="tools/ahmed/arabic-keyboard-fix.html">إصلاح لوحة المفاتيح (عربي ↔ إنجليزي)</a></td><td><a href="#tool-lesson-16">درس ١٧</a></td></tr><tr><td><a href="tools/ahmed/arabic-text-analyzer.html">محلل النص العربي</a></td><td><a href="#tool-lesson-16">درس ١٧</a></td></tr><tr><td><a href="tools/ahmed/base-converter.html">محوّل أنظمة العدّ</a></td><td><a href="#tool-lesson-11">درس ١٢</a></td></tr><tr><td><a href="tools/ahmed/base32-base58.html">ترميز Base32 وBase58 وفك الإسكيب</a></td><td><a href="#tool-lesson-6">درس ٧</a></td></tr><tr><td><a href="tools/ahmed/business-days.html">حاسبة أيام العمل</a></td><td><a href="#tool-lesson-15">درس ١٦</a></td></tr><tr><td><a href="tools/ahmed/cidr-overlap.html">دمج وتداخل شبكات CIDR</a></td><td><a href="#tool-lesson-7">درس ٨</a></td></tr><tr><td><a href="tools/ahmed/classical-ciphers.html">الشفرات الكلاسيكية (قيصر وفيجينير ومورس)</a></td><td><a href="#tool-lesson-6">درس ٧</a></td></tr><tr><td><a href="tools/ahmed/color-contrast.html">فحص تباين الألوان (WCAG)</a></td><td><a href="#tool-lesson-17">درس ١٨</a></td></tr><tr><td><a href="tools/ahmed/cookie-builder.html">بانّي وتفكيك الكوكيز</a></td><td><a href="#tool-lesson-13">درس ١٤</a></td></tr><tr><td><a href="tools/ahmed/cron-builder.html">بانّي وشارح Cron</a></td><td><a href="#tool-lesson-16">درس ١٧</a></td></tr><tr><td><a href="tools/ahmed/cron-explainer.html">شارح تعبيرات cron</a></td><td><a href="#tool-lesson-7">درس ٨</a></td></tr><tr><td><a href="tools/ahmed/csv-filter.html">فلترة وترتيب CSV</a></td><td><a href="#tool-lesson-15">درس ١٦</a></td></tr><tr><td><a href="tools/ahmed/csv-json.html">تحويل CSV وJSON في الاتجاهين</a></td><td><a href="#tool-lesson-10">درس ١١</a></td></tr><tr><td><a href="tools/ahmed/csv-merge.html">دمج ملفات CSV</a></td><td><a href="#tool-lesson-15">درس ١٦</a></td></tr><tr><td><a href="tools/ahmed/currency-converter.html">محوّل عملات (أسعار ثابتة)</a></td><td><a href="#tool-lesson-15">درس ١٦</a></td></tr><tr><td><a href="tools/ahmed/cve-lookup.html">فحص ثغرة CVE من NVD مع KEV</a></td><td><a href="#tool-lesson-2">درس ٣</a></td></tr><tr><td><a href="tools/ahmed/dhcp-calculator.html">حاسبة نطاق DHCP</a></td><td><a href="#tool-lesson-7">درس ٨</a></td></tr><tr><td><a href="tools/ahmed/dkim-key-generator.html">مولّد مفاتيح DKIM للبريد</a></td><td><a href="#tool-lesson-1">درس ٢</a></td></tr><tr><td><a href="tools/ahmed/dns-zone-parser.html">محلل ملف منطقة DNS</a></td><td><a href="#tool-lesson-10">درس ١١</a></td></tr><tr><td><a href="tools/ahmed/domain-availability.html">فحص تسجيل الدومين من RDAP</a></td><td><a href="#tool-lesson-0">درس ١</a></td></tr><tr><td><a href="tools/ahmed/email-validity.html">فحص صلاحية إيميل قبل الإرسال</a></td><td><a href="#tool-lesson-1">درس ٢</a></td></tr><tr><td><a href="tools/ahmed/file-entropy.html">قياس عشوائية الملف (Entropy)</a></td><td><a href="#tool-lesson-3">درس ٤</a></td></tr><tr><td><a href="tools/ahmed/file-to-base64.html">ملف ← Base64 (والعكس)</a></td><td><a href="#tool-lesson-17">درس ١٨</a></td></tr><tr><td><a href="tools/ahmed/file-type.html">كشف نوع الملف من بايتاته</a></td><td><a href="#tool-lesson-3">درس ٤</a></td></tr><tr><td><a href="tools/ahmed/github-osint.html">ملف حساب GitHub العام</a></td><td><a href="#tool-lesson-0">درس ١</a></td></tr><tr><td><a href="tools/ahmed/hashcat-rules.html">مولّد قواعد hashcat</a></td><td><a href="#tool-lesson-9">درس ١٠</a></td></tr><tr><td><a href="tools/ahmed/hijri-converter.html">تحويل التاريخ الهجري والميلادي</a></td><td><a href="#tool-lesson-16">درس ١٧</a></td></tr><tr><td><a href="tools/ahmed/html-link-extractor.html">استخراج روابط من HTML</a></td><td><a href="#tool-lesson-13">درس ١٤</a></td></tr><tr><td><a href="tools/ahmed/http-request-builder.html">مولّد طلبات HTTP</a></td><td><a href="#tool-lesson-13">درس ١٤</a></td></tr><tr><td><a href="tools/ahmed/http-status.html">مرجع أكواد حالة HTTP</a></td><td><a href="#tool-lesson-7">درس ٨</a></td></tr><tr><td><a href="tools/ahmed/iban-validator.html">مدقّق IBAN الدولي</a></td><td><a href="#tool-lesson-8">درس ٩</a></td></tr><tr><td><a href="tools/ahmed/image-base64.html">صورة إلى Base64 وData URI</a></td><td><a href="#tool-lesson-4">درس ٥</a></td></tr><tr><td><a href="tools/ahmed/image-compress.html">ضغط الصور وتصغيرها</a></td><td><a href="#tool-lesson-4">درس ٥</a></td></tr><tr><td><a href="tools/ahmed/image-convert.html">تحويل صيغ الصور</a></td><td><a href="#tool-lesson-4">درس ٥</a></td></tr><tr><td><a href="tools/ahmed/image-watermark.html">علامة مائية على الصور</a></td><td><a href="#tool-lesson-17">درس ١٨</a></td></tr><tr><td><a href="tools/ahmed/ip-info.html">معلومات عنوان IP</a></td><td><a href="#tool-lesson-0">درس ١</a></td></tr><tr><td><a href="tools/ahmed/json-diff.html">مقارنة JSON هيكليًا</a></td><td><a href="#tool-lesson-14">درس ١٥</a></td></tr><tr><td><a href="tools/ahmed/json-schema.html">توليد JSON Schema من عيّنة</a></td><td><a href="#tool-lesson-14">درس ١٥</a></td></tr><tr><td><a href="tools/ahmed/json-to-yaml.html">تحويل JSON ↔ YAML</a></td><td><a href="#tool-lesson-14">درس ١٥</a></td></tr><tr><td><a href="tools/ahmed/json-tool.html">تنسيق وفحص JSON</a></td><td><a href="#tool-lesson-10">درس ١١</a></td></tr><tr><td><a href="tools/ahmed/key-generator.html">مولّد مفاتيح وأسرار عشوائية</a></td><td><a href="#tool-lesson-8">درس ٩</a></td></tr><tr><td><a href="tools/ahmed/log-analyzer.html">محلل لوجات SSH والويب</a></td><td><a href="#tool-lesson-5">درس ٦</a></td></tr><tr><td><a href="tools/ahmed/mac-oui.html">محلل عنوان MAC ومصنّعه</a></td><td><a href="#tool-lesson-7">درس ٨</a></td></tr><tr><td><a href="tools/ahmed/markdown-preview.html">معاينة Markdown</a></td><td><a href="#tool-lesson-12">درس ١٣</a></td></tr><tr><td><a href="tools/ahmed/nmap-generator.html">مولّد أوامر nmap وffuf وnuclei</a></td><td><a href="#tool-lesson-7">درس ٨</a></td></tr><tr><td><a href="tools/ahmed/npm-check.html">فحص حزمة npm قبل التثبيت</a></td><td><a href="#tool-lesson-2">درس ٣</a></td></tr><tr><td><a href="tools/ahmed/office-metadata.html">قراءة بيانات ملفات Office</a></td><td><a href="#tool-lesson-3">درس ٤</a></td></tr><tr><td><a href="tools/ahmed/osv-package.html">فحص ثغرات حزمة برمجية (OSV)</a></td><td><a href="#tool-lesson-2">درس ٣</a></td></tr><tr><td><a href="tools/ahmed/password-policy-builder.html">مولّد سياسة كلمات المرور</a></td><td><a href="#tool-lesson-8">درس ٩</a></td></tr><tr><td><a href="tools/ahmed/pcap-analyzer.html">محلل ملف pcap</a></td><td><a href="#tool-lesson-13">درس ١٤</a></td></tr><tr><td><a href="tools/ahmed/pdf-info.html">بيانات ملف PDF</a></td><td><a href="#tool-lesson-12">درس ١٣</a></td></tr><tr><td><a href="tools/ahmed/pdf-merge.html">دمج ملفات PDF</a></td><td><a href="#tool-lesson-12">درس ١٣</a></td></tr><tr><td><a href="tools/ahmed/pdf-split.html">تقطيع صفحات PDF</a></td><td><a href="#tool-lesson-12">درس ١٣</a></td></tr><tr><td><a href="tools/ahmed/percentage-calculator.html">حاسبة النسب والضريبة</a></td><td><a href="#tool-lesson-11">درس ١٢</a></td></tr><tr><td><a href="tools/ahmed/png-chunks.html">فك أجزاء ملف PNG</a></td><td><a href="#tool-lesson-3">درس ٤</a></td></tr><tr><td><a href="tools/ahmed/port-reference.html">مرجع المنافذ وخدماتها</a></td><td><a href="#tool-lesson-7">درس ٨</a></td></tr><tr><td><a href="tools/ahmed/qr-generator.html">مولّد أكواد QR</a></td><td><a href="#tool-lesson-11">درس ١٢</a></td></tr><tr><td><a href="tools/ahmed/regex-tester.html">اختبار التعبيرات النمطية</a></td><td><a href="#tool-lesson-5">درس ٦</a></td></tr><tr><td><a href="tools/ahmed/robots-sitemap.html">فحص robots.txt وsitemap</a></td><td><a href="#tool-lesson-13">درس ١٤</a></td></tr><tr><td><a href="tools/ahmed/securitytxt-generator.html">مولّد ملف security.txt</a></td><td><a href="#tool-lesson-1">درس ٢</a></td></tr><tr><td><a href="tools/ahmed/sigma-generator.html">مولّد قاعدة Sigma</a></td><td><a href="#tool-lesson-9">درس ١٠</a></td></tr><tr><td><a href="tools/ahmed/sql-formatter.html">تنسيق استعلام SQL</a></td><td><a href="#tool-lesson-14">درس ١٥</a></td></tr><tr><td><a href="tools/ahmed/ssh-key-inspector.html">فاحص مفاتيح SSH</a></td><td><a href="#tool-lesson-17">درس ١٨</a></td></tr><tr><td><a href="tools/ahmed/table-compare.html">مقارنة جدولين بمفتاح</a></td><td><a href="#tool-lesson-15">درس ١٦</a></td></tr><tr><td><a href="tools/ahmed/tafqeet.html">تفقيط المبالغ بالعربي</a></td><td><a href="#tool-lesson-12">درس ١٣</a></td></tr><tr><td><a href="tools/ahmed/text-diff.html">مقارنة نصين (Diff)</a></td><td><a href="#tool-lesson-10">درس ١١</a></td></tr><tr><td><a href="tools/ahmed/text-tools.html">أدوات النصوص العربية</a></td><td><a href="#tool-lesson-5">درس ٦</a></td></tr><tr><td><a href="tools/ahmed/timer-stopwatch.html">مؤقّت وساعة إيقاف</a></td><td><a href="#tool-lesson-16">درس ١٧</a></td></tr><tr><td><a href="tools/ahmed/timestamp-tool.html">محوّل الطوابع الزمنية</a></td><td><a href="#tool-lesson-5">درس ٦</a></td></tr><tr><td><a href="tools/ahmed/unicode-inspector.html">كاشف الحروف المخفية والمتشابهة</a></td><td><a href="#tool-lesson-6">درس ٧</a></td></tr><tr><td><a href="tools/ahmed/unit-converter.html">محوّل وحدات</a></td><td><a href="#tool-lesson-15">درس ١٦</a></td></tr><tr><td><a href="tools/ahmed/url-builder.html">بانّي الروابط (URL Builder)</a></td><td><a href="#tool-lesson-13">درس ١٤</a></td></tr><tr><td><a href="tools/ahmed/url-parser.html">تفكيك وتحليل الروابط</a></td><td><a href="#tool-lesson-6">درس ٧</a></td></tr><tr><td><a href="tools/ahmed/user-agent-parser.html">محلل User-Agent</a></td><td><a href="#tool-lesson-0">درس ١</a></td></tr><tr><td><a href="tools/ahmed/uuid-generator.html">مولّد ومدقّق UUID وULID</a></td><td><a href="#tool-lesson-8">درس ٩</a></td></tr><tr><td><a href="tools/ahmed/wordlist-generator.html">مولّد قوائم كلمات للمراجعة</a></td><td><a href="#tool-lesson-9">درس ١٠</a></td></tr><tr><td><a href="tools/ahmed/xml-formatter.html">منسّق XML</a></td><td><a href="#tool-lesson-14">درس ١٥</a></td></tr><tr><td><a href="tools/ahmed/yara-generator.html">مولّد قاعدة YARA</a></td><td><a href="#tool-lesson-9">درس ١٠</a></td></tr><tr><td><a href="tools/ahmed/zip-inspect.html">عرض محتويات أرشيف ZIP</a></td><td><a href="#tool-lesson-3">درس ٤</a></td></tr></tbody></table></div>
 
 <footer>
   <div class="footer-logo">MR NETWORK</div>

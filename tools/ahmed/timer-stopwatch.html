@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مؤقّت وساعة إيقاف — Mr Network Cybersecurity</title>
+<meta name="description" content="مؤقّت تنازلي وساعة إيقاف بعدّاد واضح وتنبيه صوتي عند انتهاء الوقت — من غير أي تطبيق.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/timer-stopwatch.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/timer-stopwatch.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="مؤقّت وساعة إيقاف — Mr Network Cybersecurity">
+<meta property="og:description" content="مؤقّت تنازلي وساعة إيقاف بعدّاد واضح وتنبيه صوتي عند انتهاء الوقت — من غير أي تطبيق.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مؤقّت وساعة إيقاف — Mr Network Cybersecurity">
+<meta name="twitter:description" content="مؤقّت تنازلي وساعة إيقاف بعدّاد واضح وتنبيه صوتي عند انتهاء الوقت — من غير أي تطبيق.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../search.html">بحث شامل</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">أدوات يومية · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>مؤقّت وساعة إيقاف</h1>
+    <p>مؤقّت تنازلي وساعة إيقاف بعدّاد واضح وتنبيه صوتي عند انتهاء الوقت — من غير أي تطبيق.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <div class="mn-inline">
+    <div><label class="fl" for="mode">الوضع</label><select id="mode"><option value="down">مؤقّت تنازلي</option><option value="up">ساعة إيقاف</option></select></div>
+    <div><label class="fl" for="mins">دقايق</label><input type="text" class="f" id="mins" value="5" inputmode="numeric" style="direction:ltr;text-align:left"></div>
+    <div><label class="fl" for="secs">ثواني</label><input type="text" class="f" id="secs" value="0" inputmode="numeric" style="direction:ltr;text-align:left"></div>
+  </div>
+  <div class="btn-row"><button id="run" class="big">ابدأ</button><button class="ghost" id="pause" type="button">إيقاف مؤقت</button><button class="ghost" id="lap" type="button">لفة</button><button class="ghost" id="reset" type="button">تصفير</button></div>
+</form>
+<div class="mn-panel" style="text-align:center;margin-top:16px">
+  <div id="clock" style="font-family:Orbitron,monospace;font-size:2.6rem;color:var(--cyan);direction:ltr">00:00</div>
+  <div id="state" class="mn-note">جاهز</div>
+</div>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — الملفات بتتقرأ محليًا وعمرها ما بتطلع من جهازك.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+var running = false, paused = false, endAt = 0, startAt = 0, elapsed = 0, timer = null, laps = [];
+function fmt(ms) {
+  ms = Math.max(0, ms);
+  var s = Math.floor(ms / 1000), m = Math.floor(s / 60), h = Math.floor(m / 60);
+  var out = (h ? h + ':' : '') + ('0' + (m % 60)).slice(-2) + ':' + ('0' + (s % 60)).slice(-2);
+  return out + '.' + String(Math.floor((ms % 1000) / 100));
+}
+function beep() {
+  try {
+    var ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [0, 0.35, 0.7].forEach(function (t) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = 880; o.type = 'sine';
+      g.gain.value = 0.15;
+      o.connect(g); g.connect(ctx.destination);
+      o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.22);
+    });
+  } catch (e) { }
+}
+function tick() {
+  var ms;
+  if ($('mode').value === 'down') ms = endAt - Date.now();
+  else ms = elapsed + (running && !paused ? Date.now() - startAt : 0);
+  $('clock').textContent = fmt(ms);
+  if ($('mode').value === 'down' && ms <= 0 && running) {
+    running = false; clearInterval(timer);
+    $('state').textContent = 'خلص الوقت!';
+    document.title = '⏰ خلص الوقت — Mr Network';
+    beep();
+  }
+}
+function start() {
+  if (running && !paused) return;
+  if ($('mode').value === 'down' && !running) {
+    var ms = (parseInt($('mins').value, 10) || 0) * 60000 + (parseInt($('secs').value, 10) || 0) * 1000;
+    if (ms <= 0) throw new Error('حدد وقت أكبر من صفر');
+    endAt = Date.now() + ms;
+  } else if ($('mode').value === 'up' && !running) {
+    elapsed = 0; startAt = Date.now();
+  } else if (paused) { startAt = Date.now(); }
+  running = true; paused = false;
+  $('state').textContent = 'شغال';
+  clearInterval(timer); timer = setInterval(tick, 100);
+  tick();
+}
+function pause() {
+  if (!running) return;
+  if (!paused) { paused = true; if ($('mode').value === 'up') elapsed += Date.now() - startAt; $('state').textContent = 'متوقف مؤقتًا'; }
+  else { startAt = Date.now(); paused = false; $('state').textContent = 'شغال'; }
+}
+function reset() {
+  running = false; paused = false; laps = []; clearInterval(timer);
+  elapsed = 0; document.title = 'Mr Network Cybersecurity';
+  $('clock').textContent = fmt($('mode').value === 'down' ? (parseInt($('mins').value, 10) || 0) * 60000 : 0);
+  $('state').textContent = 'جاهز';
+  $('out').innerHTML = '';
+}
+function lap() {
+  if ($('mode').value !== 'up' || !running) return;
+  var now = elapsed + (paused ? 0 : Date.now() - startAt);
+  laps.push(now);
+  var rows = laps.map(function (t, i) {
+    var prev = i ? laps[i - 1] : 0;
+    return [String(i + 1), fmt(t), fmt(t - prev)];
+  });
+  $('out').innerHTML = '<div class="mn-panel"><h3>' + laps.length + ' لفة</h3>' + E.table(['#', 'الوقت الكلي', 'اللفة'], rows) + '</div>';
+}
+$('run').onclick = E.wrap($('run'), start);
+$('pause').onclick = function () { pause(); };
+$('lap').onclick = function () { lap(); };
+$('reset').onclick = function () { reset(); };
+$('mode').onchange = function () { reset(); };
+reset();
+E.state('idle');
+</script>
+</body>
+</html>

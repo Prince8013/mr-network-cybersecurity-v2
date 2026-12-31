@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة العمر والتواريخ — Mr Network Cybersecurity</title>
+<meta name="description" content="احسب العمر بالسنين والشهور والأيام، ويوم الميلاد، والعدّ التنازلي لعيد الميلاد الجاي، والفرق بين تاريخين.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/age-calculator.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/age-calculator.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="حاسبة العمر والتواريخ — Mr Network Cybersecurity">
+<meta property="og:description" content="احسب العمر بالسنين والشهور والأيام، ويوم الميلاد، والعدّ التنازلي لعيد الميلاد الجاي، والفرق بين تاريخين.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="حاسبة العمر والتواريخ — Mr Network Cybersecurity">
+<meta name="twitter:description" content="احسب العمر بالسنين والشهور والأيام، ويوم الميلاد، والعدّ التنازلي لعيد الميلاد الجاي، والفرق بين تاريخين.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">أدوات يومية · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>حاسبة العمر والتواريخ</h1>
+    <p>احسب العمر بالسنين والشهور والأيام، ويوم الميلاد، والعدّ التنازلي لعيد الميلاد الجاي، والفرق بين تاريخين.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <div class="mn-inline">
+    <div><label class="fl" for="mode">العملية</label>
+      <select id="mode"><option value="age">عمر من تاريخ ميلاد</option><option value="diff">فرق بين تاريخين</option></select></div>
+    <div><label class="fl" for="d1">التاريخ الأول</label><input type="text" class="f" id="d1" value="1990-05-15" placeholder="YYYY-MM-DD" style="direction:ltr;text-align:left"></div>
+    <div><label class="fl" for="d2">التاريخ التاني (للفرق)</label><input type="text" class="f" id="d2" value="2026-12-31" placeholder="YYYY-MM-DD" style="direction:ltr;text-align:left"></div>
+  </div>
+  <div class="btn-row"><button id="run" class="big">احسب</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — الملفات بتتقرأ محليًا وعمرها ما بتطلع من جهازك.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+var D = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+function pd(s) {
+  var m = String(s).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (!m) throw new Error('التاريخ لازم يكون بالشكل YYYY-MM-DD');
+  var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  if (d.getUTCMonth() !== +m[2] - 1) throw new Error('تاريخ غير موجود');
+  return d;
+}
+function zodiac(d) {
+  var m = d.getUTCMonth() + 1, day = d.getUTCDate();
+  var z = [[1, 20, 'الجدي'], [2, 19, 'الدلو'], [3, 21, 'الحوت'], [4, 20, 'الحمل'], [5, 21, 'الثور'], [6, 21, 'الجوزاء'], [7, 23, 'السرطان'], [8, 23, 'الأسد'], [9, 23, 'العذراء'], [10, 23, 'الميزان'], [11, 22, 'العقرب'], [12, 22, 'القوس'], [12, 31, 'الجدي']];
+  for (var i = 0; i < z.length; i++) if (m === z[i][0] && day <= z[i][1]) return z[i][2];
+  return 'الجدي';
+}
+function run() {
+  var a = pd($('d1').value);
+  var today = new Date();
+  var utcToday = new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()));
+  if ($('mode').value === 'diff') {
+    var b = pd($('d2').value);
+    if (b < a) { var t = a; a = b; b = t; }
+    var days = Math.round((b - a) / 86400000);
+    var y = b.getUTCFullYear() - a.getUTCFullYear(), m = b.getUTCMonth() - a.getUTCMonth(), dd = b.getUTCDate() - a.getUTCDate();
+    if (dd < 0) { m--; dd += new Date(Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), 0)).getUTCDate(); }
+    if (m < 0) { y--; m += 12; }
+    $('out').innerHTML = '<div class="mn-panel"><h3>الفرق</h3>' + E.kv([
+      ['إجمالي الأيام', days.toLocaleString('en-US')],
+      ['سنين وشهور وأيام', y + ' سنة و' + m + ' شهر و' + dd + ' يوم'],
+      ['الأسابيع', Math.floor(days / 7) + ' أسبوع و' + (days % 7) + ' يوم'],
+      ['الساعات', (days * 24).toLocaleString('en-US')],
+      ['يوم البداية', D[a.getUTCDay()]],
+      ['يوم النهاية', D[b.getUTCDay()]]
+    ]) + '</div>';
+    return;
+  }
+  if (a > utcToday) throw new Error('تاريخ الميلاد في المستقبل');
+  var years = utcToday.getUTCFullYear() - a.getUTCFullYear();
+  var months = utcToday.getUTCMonth() - a.getUTCMonth();
+  var days = utcToday.getUTCDate() - a.getUTCDate();
+  if (days < 0) { months--; days += new Date(Date.UTC(utcToday.getUTCFullYear(), utcToday.getUTCMonth(), 0)).getUTCDate(); }
+  if (months < 0) { years--; months += 12; }
+  var totalDays = Math.round((utcToday - a) / 86400000);
+  var next = new Date(Date.UTC(utcToday.getUTCFullYear(), a.getUTCMonth(), a.getUTCDate()));
+  if (next < utcToday) next = new Date(Date.UTC(utcToday.getUTCFullYear() + 1, a.getUTCMonth(), a.getUTCDate()));
+  var toNext = Math.round((next - utcToday) / 86400000);
+  $('out').innerHTML = '<div class="mn-panel"><h3>العمر</h3>' + E.kv([
+    ['العمر', years + ' سنة و' + months + ' شهر و' + days + ' يوم'],
+    ['إجمالي الأيام', totalDays.toLocaleString('en-US')],
+    ['إجمالي الأسابيع', Math.floor(totalDays / 7).toLocaleString('en-US')],
+    ['يوم الميلاد', D[a.getUTCDay()]],
+    ['عيد الميلاد الجاي', next.toISOString().slice(0, 10) + ' (بعد ' + toNext + ' يوم)'],
+    ['البرج', zodiac(a)]
+  ]) + '</div>';
+}
+$('run').onclick = E.wrap($('run'), run);
+E.state('idle');
+</script>
+</body>
+</html>

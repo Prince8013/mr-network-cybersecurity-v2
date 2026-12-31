@@ -108,7 +108,16 @@ def main():
     p = re.sub(r'nav-cta" href="tools/ahmed/index.html">[٠-٩]+ أداة جديدة', 'nav-cta" href="tools/ahmed/index.html">' + ar(eng) + ' أداة جديدة', p)
     write('privacy.html', p)
 
-    print('تم تحديث الأرقام في index.html و tools/index.html و about.html و privacy.html')
+
+    # ---------- tools.html (صفحة الدليل التشغيلي)
+    g = read('tools.html')
+    g = re.sub(r'\d+ أداة مكتوبة بكود المشروع — 5 أدوات سطر أوامر و\d+ أداة بتشتغل جوه المتصفح',
+               str(5 + own_total) + ' أداة مكتوبة بكود المشروع — 5 أدوات سطر أوامر و' + str(own_total) + ' أداة بتشتغل جوه المتصفح', g)
+    g = re.sub(r'\b39 أداة بتشتغل جوه المتصفح', str(own_total) + ' أداة بتشتغل جوه المتصفح', g)
+    g = re.sub(r'\b44 أداة مكتوبة', str(5 + own_total) + ' أداة مكتوبة', g)
+    write('tools.html', g)
+
+    print('تم تحديث الأرقام في index.html و tools/index.html و about.html و privacy.html و tools.html')
 
 if __name__ == '__main__':
     main()

@@ -66,8 +66,9 @@ def main():
                lambda m: m.group(1) + str(d['total']) + m.group(2), h)
     h = re.sub(r'(<div class="stat-num" data-count=")\d+(">0</div><div class="stat-label">أداة كود Mr Network)',
                lambda m: m.group(1) + str(own_total) + m.group(2), h)
-    h = re.sub(r'(<div class="stat-num" data-count=")\d+(">0</div><div class="stat-label">أداة مجانية بالكامل)',
+    h = re.sub(r'(<div class="stat-num" data-count=")\d+(">0</div><div class="stat-label">أداة مجانية)',
                lambda m: m.group(1) + str(free_total) + m.group(2), h)
+    h = h.replace('<div class="stat-label">أداة مجانية بالكامل</div>', '<div class="stat-label">أداة مجانية</div>')
     # أرقام مكتوبة في النص
     h = re.sub(r'[٠-٩]+ أداة بتشتغل جوه المتصفح', ar(own_total) + ' أداة بتشتغل جوه المتصفح', h)
     h = re.sub(r'[٠-٩]+ أداة جوه المتصفح:', ar(own_total) + ' أداة جوه المتصفح:', h)

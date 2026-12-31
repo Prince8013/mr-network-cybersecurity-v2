@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محلل لوجات SSH والويب — Mr Network Cybersecurity</title>
+<meta name="description" content="الصق لوج sshd أو لوج ويب والأداة تجمّع لك محاولات الدخول الفاشلة وأشهر العناوين والمسارات وأكواد الحالة.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/log-analyzer.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/log-analyzer.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="محلل لوجات SSH والويب — Mr Network Cybersecurity">
+<meta property="og:description" content="الصق لوج sshd أو لوج ويب والأداة تجمّع لك محاولات الدخول الفاشلة وأشهر العناوين والمسارات وأكواد الحالة.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="محلل لوجات SSH والويب — Mr Network Cybersecurity">
+<meta name="twitter:description" content="الصق لوج sshd أو لوج ويب والأداة تجمّع لك محاولات الدخول الفاشلة وأشهر العناوين والمسارات وأكواد الحالة.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">تحليل · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>محلل لوجات SSH والويب</h1>
+    <p>الصق لوج sshd أو لوج ويب والأداة تجمّع لك محاولات الدخول الفاشلة وأشهر العناوين والمسارات وأكواد الحالة.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <label class="fl" for="txt">الصق اللوج</label>
+  <textarea class="f" id="txt" style="min-height:180px;direction:ltr;text-align:left">Jan  4 10:12:01 srv sshd[2211]: Failed password for root from 45.148.10.7 port 51234 ssh2
+Jan  4 10:12:09 srv sshd[2212]: Failed password for admin from 45.148.10.7 port 51240 ssh2
+Jan  4 10:12:15 srv sshd[2213]: Failed password for root from 185.220.101.5 port 40122 ssh2
+Jan  4 10:12:40 srv sshd[2214]: Accepted password for ahmed from 192.168.1.20 port 51022 ssh2</textarea>
+  <div class="btn-row"><button id="run" class="big">حلّل</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">التحليل بيحصل بالكامل في متصفحك — اللوج عمره ما بيتبعت لأي مكان.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+
+function bump(map, k) { if (!k) return; map[k] = (map[k] || 0) + 1; }
+function sortObj(o) { return Object.keys(o).map(function (k) { return [k, o[k]]; }).sort(function (a, b) { return b[1] - a[1]; }); }
+
+function analyzeSSH(lines) {
+  var fail = {}, users = {}, ok = {}, total = 0, invalid = 0, first = null, last = null;
+  lines.forEach(function (l) {
+    var t = l.match(/^([A-Z][a-z]{2}\s+\d+\s+\d{2}:\d{2}:\d{2})/);
+    if (t) { if (!first) first = t[1]; last = t[1]; }
+    if (/Failed password|Failed publickey|authentication failure/i.test(l)) {
+      total++;
+      var ip = (l.match(/from\s+(\d{1,3}(?:\.\d{1,3}){3})/) || [])[1];
+      var us = (l.match(/for (?:invalid user )?([A-Za-z0-9._\-]+) from/) || [])[1];
+      bump(fail, ip); bump(users, us);
+      if (/invalid user/i.test(l)) invalid++;
+    } else if (/Accepted (password|publickey)/i.test(l)) {
+      var ip2 = (l.match(/from\s+(\d{1,3}(?:\.\d{1,3}){3})/) || [])[1];
+      var us2 = (l.match(/for ([A-Za-z0-9._\-]+) from/) || [])[1];
+      bump(ok, (us2 || '?') + ' من ' + (ip2 || '?'));
+    }
+  });
+  var html = '<div class="mn-panel"><h3>لوج SSH</h3>' + E.kv([
+    ['عدد السطور', String(lines.length)],
+    ['محاولات فاشلة', String(total)],
+    ['منها أسماء مستخدمين غير موجودة', String(invalid)],
+    ['دخول ناجح', String(Object.values(ok).reduce(function (a, b) { return a + b; }, 0))],
+    ['الفترة', (first || '—') + ' → ' + (last || '—')]
+  ]) + '</div>';
+  if (total) {
+    html += '<div class="mn-panel"><h3>أكتر العناوين محاولة</h3>' + E.table(['العنوان', 'عدد المحاولات'], sortObj(fail).slice(0, 10)) + '</div>';
+    html += '<div class="mn-panel"><h3>أكتر أسماء المستخدمين المستهدفة</h3>' + E.table(['المستخدم', 'عدد المحاولات'], sortObj(users).slice(0, 10)) + '</div>';
+  }
+  if (Object.keys(ok).length) html += '<div class="mn-panel"><h3>دخول ناجح</h3>' + E.table(['المستخدم والعنوان', 'العدد'], sortObj(ok)) + '</div>';
+  if (total >= 20) html += E.warn('عدد المحاولات الفاشلة عالي — فعّل fail2ban أو اقفل SSH بكلمة سر واستخدم مفاتيح بس، وخلي المنفذ خلف VPN.');
+  return html;
+}
+
+function analyzeWeb(lines) {
+  var codes = {}, paths = {}, ips = {}, agents = {}, n = 0;
+  var re = /^(\d{1,3}(?:\.\d{1,3}){3})\s+\S+\s+\S+\s+\[([^\]]+)\]\s+"([^"]*)"\s+(\d{3})\s+(\S+)(?:\s+"([^"]*)"\s+"([^"]*)")?/;
+  lines.forEach(function (l) {
+    var m = l.match(re);
+    if (!m) return;
+    n++;
+    bump(codes, m[4]);
+    bump(ips, m[1]);
+    var p = m[3].split(' ')[1] || '/';
+    bump(paths, p.split('?')[0]);
+    if (m[7]) bump(agents, m[7].slice(0, 60));
+  });
+  if (!n) return null;
+  var bad = Object.keys(codes).filter(function (c) { return c[0] === '4' || c[0] === '5'; }).reduce(function (s, c) { return s + codes[c]; }, 0);
+  var html = '<div class="mn-panel"><h3>لوج ويب</h3>' + E.kv([
+    ['عدد الطلبات', String(n)],
+    ['أكواد الخطأ (4xx/5xx)', String(bad)],
+    ['نسبة الخطأ', Math.round(bad / n * 100) + '%'],
+    ['عدد العناوين المختلفة', String(Object.keys(ips).length)]
+  ]) + '</div>';
+  html += '<div class="mn-panel"><h3>أكواد الحالة</h3>' + E.table(['الكود', 'العدد'], sortObj(codes)) + '</div>';
+  html += '<div class="mn-panel"><h3>أكتر المسارات</h3>' + E.table(['المسار', 'العدد'], sortObj(paths).slice(0, 10)) + '</div>';
+  html += '<div class="mn-panel"><h3>أكتر العناوين</h3>' + E.table(['العنوان', 'العدد'], sortObj(ips).slice(0, 10)) + '</div>';
+  var scan = Object.keys(paths).filter(function (p) { return /wp-login|wp-admin|\.env|\.git|phpmyadmin|admin\.php|xmlrpc|\.aws|config\.json/i.test(p); });
+  if (scan.length) html += E.warn('فيه طلبات على مسارات حساسة (زي <code>' + E.esc(scan.slice(0, 4).join(', ')) + '</code>) — ده فحص آلي معتاد؛ اتأكد إن مفيش حاجة منهم مكشوفة فعلًا.');
+  if (Object.keys(agents).length) html += '<div class="mn-panel"><h3>أكتر أدوات الوصول</h3>' + E.table(['User-Agent', 'العدد'], sortObj(agents).slice(0, 8)) + '</div>';
+  return html;
+}
+
+function run() {
+  var txt = $('txt').value;
+  if (!txt.trim()) throw new Error('الصق اللوج الأول');
+  var lines = txt.split('\n').filter(function (l) { return l.trim(); });
+  if (lines.length > 20000) throw new Error('اللوج أكبر من 20000 سطر — قسّمه');
+  var web = analyzeWeb(lines);
+  var ssh = /sshd|Failed password|Accepted password|authentication failure/i.test(txt) ? analyzeSSH(lines) : '';
+  if (!web && !ssh) throw new Error('مش عارف نوع اللوج — مدعوم: sshd (Failed/Accepted password) أو لوج ويب بصيغة Combined');
+  $('out').innerHTML = (ssh || '') + (web || '');
+}
+$('run').onclick = E.wrap($('run'), run);
+E.state('idle');
+</script>
+</body>
+</html>

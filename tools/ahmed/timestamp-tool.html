@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محوّل الطوابع الزمنية — Mr Network Cybersecurity</title>
+<meta name="description" content="حوّل Unix timestamp أو تاريخ ISO إلى صيغ متعددة: UTC، وتوقيت القاهرة، والنسبي (منذ كام يوم)، ويوم الأسبوع بالعربي.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/timestamp-tool.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/timestamp-tool.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="محوّل الطوابع الزمنية — Mr Network Cybersecurity">
+<meta property="og:description" content="حوّل Unix timestamp أو تاريخ ISO إلى صيغ متعددة: UTC، وتوقيت القاهرة، والنسبي (منذ كام يوم)، ويوم الأسبوع بالعربي.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="محوّل الطوابع الزمنية — Mr Network Cybersecurity">
+<meta name="twitter:description" content="حوّل Unix timestamp أو تاريخ ISO إلى صيغ متعددة: UTC، وتوقيت القاهرة، والنسبي (منذ كام يوم)، ويوم الأسبوع بالعربي.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">أدوات يومية · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>محوّل الطوابع الزمنية</h1>
+    <p>حوّل Unix timestamp أو تاريخ ISO إلى صيغ متعددة: UTC، وتوقيت القاهرة، والنسبي (منذ كام يوم)، ويوم الأسبوع بالعربي.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <div class="mn-inline">
+    <div><label class="fl" for="val">القيمة (Unix ثواني/مللي، أو تاريخ)</label>
+      <input type="text" class="f" id="val" value="1700000000" style="direction:ltr;text-align:left;font-family:monospace" autocomplete="off"></div>
+    <div><label class="fl" for="mode">الوضع</label>
+      <select id="mode"><option value="one">قيمة واحدة</option><option value="batch">قائمة (سطر لكل قيمة)</option></select></div>
+  </div>
+  <div class="btn-row"><button id="run" class="big">حوّل</button><button class="ghost" id="now" type="button">دلوقتي</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — مفيش أي بيانات بتتبعت لأي سيرفر، ومفيش تسجيل ولا كوكيز.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+var DNAME = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+
+function toDate(s) {
+  s = String(s).trim();
+  if (!s) return null;
+  if (/^\d{10}$/.test(s)) return new Date(parseInt(s, 10) * 1000);
+  if (/^\d{13}$/.test(s)) return new Date(parseInt(s, 10));
+  if (/^\d+$/.test(s)) return new Date(parseInt(s, 10) * (s.length > 10 ? 1 : 1000));
+  var d = new Date(s);
+  return isNaN(d.getTime()) ? null : d;
+}
+function cairo(d) {
+  try {
+    return new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', dateStyle: 'full', timeStyle: 'medium' }).format(d);
+  } catch (e) { return d.toLocaleString(); }
+}
+function rel(d) {
+  var diff = Date.now() - d.getTime();
+  var past = diff >= 0, a = Math.abs(diff);
+  var mins = Math.floor(a / 60000), hrs = Math.floor(mins / 60), days = Math.floor(hrs / 24);
+  var txt = days > 0 ? days + ' يوم' : hrs > 0 ? hrs + ' ساعة' : mins > 0 ? mins + ' دقيقة' : 'ثواني';
+  if (days > 365) txt = Math.floor(days / 365) + ' سنة';
+  else if (days > 60) txt = Math.floor(days / 30) + ' شهر';
+  return past ? 'من ' + txt + ' فات' : 'بعد ' + txt;
+}
+
+function run() {
+  var mode = $('mode').value, val = $('val').value;
+  if (mode === 'batch') {
+    var lines = val.split('\n').map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 200);
+    if (!lines.length) throw new Error('الصق قيمة أو أكتر');
+    var rows = lines.map(function (l) {
+      var d = toDate(l);
+      return [l, d ? d.toISOString().replace('T', ' ').slice(0, 19) + ' UTC' : 'غير صالح', d ? cairo(d) : '—', d ? rel(d) : '—'];
+    });
+    $('out').innerHTML = '<div class="mn-panel"><h3>' + rows.length + ' قيمة</h3>' + E.table(['المدخل', 'UTC', 'بتوقيت القاهرة', 'نسبي'], rows) + '</div>';
+    return;
+  }
+  var d = toDate(val);
+  if (!d) throw new Error('مش قادر أقرا القيمة — جرّب 1700000000 أو 2024-01-01T10:00:00Z');
+  var rows = [
+    ['UTC', d.toISOString()],
+    ['ISO 8601', d.toISOString()],
+    ['بتوقيت القاهرة', cairo(d)],
+    ['يوم الأسبوع', DNAME[d.getUTCDay()] + ' (UTC)'],
+    ['بتوقيت جهازك', d.toLocaleString()],
+    ['Unix (ثواني)', String(Math.floor(d.getTime() / 1000))],
+    ['Unix (مللي)', String(d.getTime())],
+    ['نسبي', rel(d)]
+  ];
+  $('out').innerHTML = '<div class="mn-panel"><h3>' + E.esc(val) + '</h3>' + E.kv(rows) + '</div>';
+}
+$('run').onclick = E.wrap($('run'), run);
+$('now').onclick = function () { $('val').value = String(Math.floor(Date.now() / 1000)); $('run').click(); };
+E.state('idle');
+</script>
+</body>
+</html>

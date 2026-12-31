@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فحص ثغرات حزمة برمجية (OSV) — Mr Network Cybersecurity</title>
+<meta name="description" content="اكتب اسم الحزمة وإصدارها والأيكوسيستم، واعرف كل الثغرات المعروفة فيها والإصدار اللي بيصلّحها.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/osv-package.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/osv-package.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="فحص ثغرات حزمة برمجية (OSV) — Mr Network Cybersecurity">
+<meta property="og:description" content="اكتب اسم الحزمة وإصدارها والأيكوسيستم، واعرف كل الثغرات المعروفة فيها والإصدار اللي بيصلّحها.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="فحص ثغرات حزمة برمجية (OSV) — Mr Network Cybersecurity">
+<meta name="twitter:description" content="اكتب اسم الحزمة وإصدارها والأيكوسيستم، واعرف كل الثغرات المعروفة فيها والإصدار اللي بيصلّحها.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">استخبارات مفتوحة · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>فحص ثغرات حزمة برمجية (OSV)</h1>
+    <p>اكتب اسم الحزمة وإصدارها والأيكوسيستم، واعرف كل الثغرات المعروفة فيها والإصدار اللي بيصلّحها.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <div class="mn-inline">
+    <div><label class="fl" for="eco">الأيكوسيستم</label>
+      <select id="eco">
+        <option value="npm">npm (جافاسكريبت)</option>
+        <option value="PyPI">PyPI (بايثون)</option>
+        <option value="Go">Go</option>
+        <option value="crates.io">crates.io (رست)</option>
+        <option value="Maven">Maven (جافا)</option>
+        <option value="NuGet">NuGet (.NET)</option>
+        <option value="Packagist">Packagist (PHP)</option>
+        <option value="RubyGems">RubyGems</option>
+        <option value="Pub">Pub (Dart)</option>
+      </select></div>
+    <div><label class="fl" for="pkg">اسم الحزمة</label>
+      <input type="text" class="f" id="pkg" value="lodash" style="direction:ltr;text-align:left" autocomplete="off"></div>
+    <div><label class="fl" for="ver">الإصدار</label>
+      <input type="text" class="f" id="ver" value="4.17.15" style="direction:ltr;text-align:left" autocomplete="off"></div>
+  </div>
+  <div class="btn-row"><button id="run" class="big">افحص</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الاستعلام بيروح لخدمة عامة مجانية (api.osv.dev) ومحتواه اللي بتكتبه بس — مفيش حساب ومفيش مفتاح ومفيش تسجيل.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+
+async function run() {
+  var pkg = $('pkg').value.trim(), ver = $('ver').value.trim(), eco = $('eco').value;
+  if (!pkg) throw new Error('اكتب اسم الحزمة');
+  var body = { package: { name: pkg, ecosystem: eco } };
+  if (ver) body.version = ver;
+  var r = await E.fetchText('https://api.osv.dev/v1/query', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body)
+  }, 20000);
+  if (!r.ok) throw new Error('OSV ردت بـHTTP ' + r.status + ' — جرّب تاني بعد شوية');
+  var d = {};
+  try { d = JSON.parse(r.text); } catch (e) { throw new Error('رد OSV مش JSON مفهوم'); }
+  var vulns = d.vulns || [];
+  if (!vulns.length) {
+    $('out').innerHTML = E.note('مفيش ثغرات معروفة في OSV للحزمة <b>' + E.esc(pkg) + '</b>' + (ver ? ' بالإصدار <b>' + E.esc(ver) + '</b>' : '') + '. ده مش شهادة أمان — معناه إن القاعدة ما فيهاش سجل مطابق.');
+    return;
+  }
+  var rows = vulns.map(function (v) {
+    var sev = '—';
+    if (v.database_specific && v.database_specific.severity) sev = v.database_specific.severity;
+    else if (v.severity && v.severity.length) sev = (v.severity[0].score || '').slice(0, 40);
+    var fixed = [];
+    (v.affected || []).forEach(function (a) {
+      (a.ranges || []).forEach(function (rg) {
+        (rg.events || []).forEach(function (ev) { if (ev.fixed) fixed.push(ev.fixed); });
+      });
+    });
+    return { cells: [v.id, (v.summary || (v.details || '').slice(0, 90)), sev, fixed.length ? fixed.join(', ') : '—'], cls: /CRITICAL|HIGH/i.test(sev) ? 'bad' : '' };
+  });
+  $('out').innerHTML = '<div class="mn-panel"><h3>' + vulns.length + ' ثغرة معروفة في ' + E.esc(pkg) + (ver ? ' ' + E.esc(ver) : '') + '</h3>' +
+    E.table(['المعرّف', 'الملخص', 'الخطورة', 'الإصدار اللي بيصلّح'], rows) +
+    '<p class="mn-note">المصدر: osv.dev — بيجمع GitHub Advisories وPyPA وRustSec وغيرها. رقّي لأحدث إصدار لو ممكن.</p></div>';
+}
+
+$('run').onclick = E.wrap($('run'), run);
+E.state('idle');
+</script>
+</body>
+</html>

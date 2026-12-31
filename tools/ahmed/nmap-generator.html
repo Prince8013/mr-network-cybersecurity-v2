@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مولّد أوامر nmap وffuf وnuclei — Mr Network Cybersecurity</title>
+<meta name="description" content="اختار نوع الفحص والإعدادات، والأداة تبني الأمر الصحيح كامل مع شرح كل خيار قبل ما تنفّذه.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/nmap-generator.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/nmap-generator.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="مولّد أوامر nmap وffuf وnuclei — Mr Network Cybersecurity">
+<meta property="og:description" content="اختار نوع الفحص والإعدادات، والأداة تبني الأمر الصحيح كامل مع شرح كل خيار قبل ما تنفّذه.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مولّد أوامر nmap وffuf وnuclei — Mr Network Cybersecurity">
+<meta name="twitter:description" content="اختار نوع الفحص والإعدادات، والأداة تبني الأمر الصحيح كامل مع شرح كل خيار قبل ما تنفّذه.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">شبكات · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>مولّد أوامر nmap وffuf وnuclei</h1>
+    <p>اختار نوع الفحص والإعدادات، والأداة تبني الأمر الصحيح كامل مع شرح كل خيار قبل ما تنفّذه.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <div class="mn-inline">
+    <div><label class="fl" for="tool">الأداة</label>
+      <select id="tool"><option value="nmap">nmap — فحص منافذ وخدمات</option><option value="ffuf">ffuf — صيد مسارات مخفية</option><option value="nuclei">nuclei — فحص قوالب</option></select></div>
+    <div><label class="fl" for="target">الهدف</label>
+      <input type="text" class="f" id="target" value="192.168.1.10" style="direction:ltr;text-align:left" autocomplete="off"></div>
+    <div><label class="fl" for="ports">المنافذ (nmap)</label>
+      <input type="text" class="f" id="ports" value="22,80,443" style="direction:ltr;text-align:left" autocomplete="off"></div>
+  </div>
+  <div class="mn-inline" style="margin-top:12px">
+    <div><label class="fl" for="scan">نوع الفحص (nmap)</label>
+      <select id="scan">
+        <option value="-sT">-sT اتصال كامل TCP (من غير صلاحيات جذر)</option>
+        <option value="-sS">-sS نصف اتصال SYN (يحتاج جذر)</option>
+        <option value="-sU">-sU فحص UDP (بطيء)</option>
+        <option value="-sn">-sn اكتشاف أجهزة بس</option>
+      </select></div>
+    <div><label class="fl" for="wordlist">قائمة الكلمات (ffuf)</label>
+      <input type="text" class="f" id="wordlist" value="/usr/share/wordlists/dirb/common.txt" style="direction:ltr;text-align:left" autocomplete="off"></div>
+    <div><label class="fl" for="severity">الخطورة (nuclei)</label>
+      <input type="text" class="f" id="severity" value="critical,high" style="direction:ltr;text-align:left" autocomplete="off"></div>
+  </div>
+  <div style="margin-top:14px;font-size:.85rem;color:rgba(200,223,240,.8);line-height:2.2">
+    <label><input type="checkbox" id="opt_sv" checked> كشف إصدارات الخدمات (-sV)</label> ·
+    <label><input type="checkbox" id="opt_os"> كشف نظام التشغيل (-O، جذر)</label> ·
+    <label><input type="checkbox" id="opt_pn" checked> تخطي ping (-Pn)</label><br>
+    <label><input type="checkbox" id="opt_open" checked> المنافذ المفتوحة بس (--open)</label> ·
+    <label><input type="checkbox" id="opt_t4" checked> توقيت أسرع (-T4)</label> ·
+    <label><input type="checkbox" id="opt_scripts"> سكربتات افتراضية (--script default)</label> ·
+    <label><input type="checkbox" id="opt_out" checked> حفظ النتيجة (-oA)</label>
+  </div>
+  <div class="btn-row"><button id="run" class="big">ابنِ الأمر</button><button class="ghost" id="copy" type="button">نسخ الأمر</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — مفيش أي بيانات بتتبعت لأي سيرفر، ومفيش تسجيل ولا كوكيز.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+var lastCmd = '';
+
+function buildNmap() {
+  var t = $('target').value.trim();
+  if (!t) throw new Error('اكتب الهدف (IP أو دومين)');
+  if (!/^[a-zA-Z0-9._:\-\/\[\]]+$/.test(t)) throw new Error('الهدف فيه حروف مش مسموحة');
+  var parts = ['nmap'];
+  var why = [];
+  var scan = $('scan').value;
+  parts.push(scan);
+  why.push([scan, scan === '-sT' ? 'اتصال كامل بالـTCP — أبطأ بس مش محتاج صلاحيات جذر' : scan === '-sS' ? 'نصف اتصال SYN — أسرع وأخف، محتاج تشغيل كـroot' : scan === '-sU' ? 'فحص UDP — بطيء جدًا، حدّد منافذ قليلة' : 'اكتشاف أجهزة بس من غير فحص منافذ']);
+  var ports = $('ports').value.trim();
+  if (scan !== '-sn') {
+    if (ports && !/^[0-9,\-\/]+$/.test(ports)) throw new Error('المنافذ لازم تكون أرقام مفصولة بفاصلة أو نطاق زي 1-1000');
+    if (ports) { parts.push('-p', ports); why.push(['-p ' + ports, 'المنافذ المطلوب فحصها بس — أسرع وأقل ضجيج من فحص 65535']); }
+  }
+  if ($('opt_sv').checked) { parts.push('-sV'); why.push(['-sV', 'يقرأ إصدار الخدمة على كل منفذ مفتوح']); }
+  if ($('opt_os').checked) { parts.push('-O'); why.push(['-O', 'يحاول يعرف نظام التشغيل — محتاج root وغالبًا مش دقيق']); }
+  if ($('opt_pn').checked) { parts.push('-Pn'); why.push(['-Pn', 'يفترض الجهاز شغال ويتخطى ping — للشبكات اللي بتحجب ICMP']); }
+  if ($('opt_scripts').checked) { parts.push('--script', 'default'); why.push(['--script default', 'سكربتات NSE الآمنة الافتراضية (عناوين، شهادات، مشاركات)']); }
+  if ($('opt_open').checked) { parts.push('--open'); why.push(['--open', 'يعرض المنافذ المفتوحة بس']); }
+  if ($('opt_t4').checked) { parts.push('-T4'); why.push(['-T4', 'توقيت أسرع — مناسب لشبكة محلية أو خط سريع']); }
+  parts.push(t);
+  if ($('opt_out').checked) { parts.push('-oA', 'scan-' + t.replace(/[^a-zA-Z0-9]/g, '_')); why.push(['-oA', 'يحفظ النتيجة بثلاث صيغ (عادي وXML وgrepable)']); }
+  return { cmd: parts.join(' '), why: why };
+}
+
+function buildFfuf() {
+  var t = $('target').value.trim();
+  if (!t) throw new Error('اكتب لينك الهدف');
+  if (!/^https?:\/\//i.test(t)) t = 'https://' + t;
+  var wl = $('wordlist').value.trim();
+  if (!wl) throw new Error('اكتب مسار قائمة الكلمات');
+  var url = t.replace(/\/$/, '') + '/FUZZ';
+  var cmd = 'ffuf -u ' + url + ' -w ' + wl + ' -mc 200,204,301,302,307,401,403 -t 40 -rate 60';
+  return {
+    cmd: cmd, why: [
+      ['-u .../FUZZ', 'الكلمة FUZZ بتتبدل بكل سطر في قائمة الكلمات'],
+      ['-w', 'قائمة الكلمات — استخدم قائمة صغيرة الأول'],
+      ['-mc', 'يعرض الأكواد دي بس (200 و204 و301 و302 و307 و401 و403) ويخفي 404'],
+      ['-t 40', '40 طلب متوازي — قلّلها لو السيرفر وقع أو حجبك'],
+      ['-rate 60', 'حد أقصى 60 طلب في الثانية — عشان ما تضربش السيرفر']
+    ]
+  };
+}
+
+function buildNuclei() {
+  var t = $('target').value.trim();
+  if (!t) throw new Error('اكتب لينك الهدف');
+  if (!/^https?:\/\//i.test(t)) t = 'https://' + t;
+  var sev = $('severity').value.trim() || 'critical,high';
+  var cmd = 'nuclei -u ' + t + ' -severity ' + sev + ' -stats -rl 30 -o nuclei-' + t.replace(/[^a-zA-Z0-9]/g, '_') + '.txt';
+  return {
+    cmd: cmd, why: [
+      ['-u', 'الهدف الواحد'],
+      ['-severity ' + sev, 'القوالب اللي خطورتها كده بس — ابدأ بالأخطر'],
+      ['-rl 30', 'حد 30 طلب في الثانية عشان ما تتهمش بإغراق'],
+      ['-stats', 'يعرض تقدم الفحص'],
+      ['-o', 'يحفظ النتايج في ملف']
+    ]
+  };
+}
+
+function run() {
+  var which = $('tool').value;
+  var r = which === 'nmap' ? buildNmap() : which === 'ffuf' ? buildFfuf() : buildNuclei();
+  lastCmd = r.cmd;
+  var warn = '';
+  if (which === 'nmap' && ($('opt_os').checked || $('scan').value === '-sS')) warn = E.warn('الفحص ده محتاج صلاحيات جذر، وشغّله على أصولك أو بإذن مكتوب من صاحبها.');
+  $('out').innerHTML = '<div class="mn-panel"><h3>الأمر الجاهز</h3>' +
+    '<pre class="mn-pre" id="cmd">' + E.esc(r.cmd) + '</pre>' + warn +
+    '<h3 style="margin-top:18px">شرح كل خيار</h3>' + E.table(['الخيار', 'بيعمل إيه'], r.why) + '</div>';
+}
+
+$('run').onclick = E.wrap($('run'), run);
+$('copy').onclick = function () { if (lastCmd) E.copy(lastCmd, $('copy')); };
+E.state('idle');
+</script>
+</body>
+</html>

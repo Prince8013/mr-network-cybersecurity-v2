@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مولّد مفاتيح وأسرار عشوائية — Mr Network Cybersecurity</title>
+<meta name="description" content="توليد مفاتيح API وأسرار جلسات عشوائية تشفيريًا بصيغ Hex أو Base64 أو حروف وأرقام، مع حساب الإنتروبيا.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/key-generator.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/key-generator.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="مولّد مفاتيح وأسرار عشوائية — Mr Network Cybersecurity">
+<meta property="og:description" content="توليد مفاتيح API وأسرار جلسات عشوائية تشفيريًا بصيغ Hex أو Base64 أو حروف وأرقام، مع حساب الإنتروبيا.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مولّد مفاتيح وأسرار عشوائية — Mr Network Cybersecurity">
+<meta name="twitter:description" content="توليد مفاتيح API وأسرار جلسات عشوائية تشفيريًا بصيغ Hex أو Base64 أو حروف وأرقام، مع حساب الإنتروبيا.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">تشفير وترميز · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>مولّد مفاتيح وأسرار عشوائية</h1>
+    <p>توليد مفاتيح API وأسرار جلسات عشوائية تشفيريًا بصيغ Hex أو Base64 أو حروف وأرقام، مع حساب الإنتروبيا.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <div class="mn-inline">
+    <div><label class="fl" for="fmt">الصيغة</label>
+      <select id="fmt">
+        <option value="hex">Hex (0-9a-f)</option>
+        <option value="b64">Base64 URL-safe</option>
+        <option value="alnum">حروف وأرقام</option>
+        <option value="bytes">Bytes كاملة (ممكن تشمل رموز)</option>
+      </select></div>
+    <div><label class="fl" for="len">الطول (حرف)</label>
+      <input type="text" class="f" id="len" value="48" inputmode="numeric" style="direction:ltr;text-align:left"></div>
+    <div><label class="fl" for="count">العدد</label>
+      <input type="text" class="f" id="count" value="3" inputmode="numeric" style="direction:ltr;text-align:left"></div>
+    <div><label class="fl" for="prefix">بادئة (اختياري)</label>
+      <input type="text" class="f" id="prefix" placeholder="mn_live_" style="direction:ltr;text-align:left" autocomplete="off"></div>
+  </div>
+  <div class="btn-row"><button id="run" class="big">ولّد</button><button class="ghost" id="copy" type="button">نسخ الكل</button><button class="ghost" id="dl" type="button">تنزيل</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — مفيش أي بيانات بتتبعت لأي سيرفر، ومفيش تسجيل ولا كوكيز.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+var last = [];
+
+function pick(n, alphabet) {
+  var out = '', bytes = new Uint8Array(n * 2), i = 0;
+  while (out.length < n) {
+    crypto.getRandomValues(bytes);
+    for (var j = 0; j < bytes.length && out.length < n; j++) {
+      // رفض القيم اللي بتعمل تحيّز
+      var lim = 256 - (256 % alphabet.length);
+      if (bytes[j] >= lim) continue;
+      out += alphabet[bytes[j] % alphabet.length];
+    }
+  }
+  return out;
+}
+
+function run() {
+  var fmt = $('fmt').value;
+  var len = parseInt($('len').value, 10), n = parseInt($('count').value, 10);
+  if (!(len >= 8 && len <= 256)) throw new Error('الطول لازم يكون من 8 لـ256');
+  if (!(n >= 1 && n <= 50)) throw new Error('العدد لازم يكون من 1 لـ50');
+  var prefix = $('prefix').value.trim();
+  var alpha, bitsPer;
+  if (fmt === 'hex') { alpha = '0123456789abcdef'; bitsPer = 4; }
+  else if (fmt === 'b64') { alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'; bitsPer = Math.log2(64); }
+  else if (fmt === 'alnum') { alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'; bitsPer = Math.log2(62); }
+  else { alpha = null; }
+  var list = [];
+  for (var i = 0; i < n; i++) {
+    if (alpha) list.push(prefix + pick(len, alpha));
+    else {
+      var b = new Uint8Array(len); crypto.getRandomValues(b);
+      list.push(prefix + Array.from(b).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''));
+    }
+  }
+  var entropy = Math.round(len * (alpha ? bitsPer : 8));
+  var combos = Math.pow(2, entropy);
+  var years = combos / 2 / 1e10 / 60 / 60 / 24 / 365;
+  last = list;
+  $('out').innerHTML = '<div class="mn-panel"><h3>' + n + ' مفتاح · ' + entropy + ' بت إنتروبيا</h3>' +
+    E.kv([
+      ['الصيغة', fmt === 'bytes' ? 'بايتات كاملة (hex للعرض)' : fmt],
+      ['الطول', len + ' حرف'],
+      ['عدد الاحتمالات', combos.toExponential(2)],
+      ['زمن الكسر التقديري', years > 1e6 ? 'ملايين السنين' : (years > 1 ? Math.round(years).toLocaleString('en-US') + ' سنة' : 'أقل من سنة — قصير')]
+    ]) +
+    '<pre class="mn-pre" id="list">' + E.esc(list.join('\n')) + '</pre>' +
+    '<p class="mn-note">اتولّدت في متصفحك بـcrypto.getRandomValues — مش بتمر على أي سيرفر ومش بتتحفظ.</p></div>';
+}
+
+$('run').onclick = E.wrap($('run'), run);
+$('copy').onclick = function () { if (last.length) E.copy(last.join('\n'), $('copy')); };
+$('dl').onclick = function () { if (last.length) E.download('keys-' + Date.now() + '.txt', last.join('\n')); };
+E.state('idle');
+</script>
+</body>
+</html>

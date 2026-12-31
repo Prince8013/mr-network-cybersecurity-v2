@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محلل عنوان MAC ومصنّعه — Mr Network Cybersecurity</title>
+<meta name="description" content="طبّع أي عنوان MAC وتحوّل بين صيغه، واعرف نوعه ومصنّعه من أول 3 بايتات (OUI).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/mac-oui.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/mac-oui.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="محلل عنوان MAC ومصنّعه — Mr Network Cybersecurity">
+<meta property="og:description" content="طبّع أي عنوان MAC وتحوّل بين صيغه، واعرف نوعه ومصنّعه من أول 3 بايتات (OUI).">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="محلل عنوان MAC ومصنّعه — Mr Network Cybersecurity">
+<meta name="twitter:description" content="طبّع أي عنوان MAC وتحوّل بين صيغه، واعرف نوعه ومصنّعه من أول 3 بايتات (OUI).">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">شبكات · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>محلل عنوان MAC ومصنّعه</h1>
+    <p>طبّع أي عنوان MAC وتحوّل بين صيغه، واعرف نوعه ومصنّعه من أول 3 بايتات (OUI).</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <label class="fl" for="mac">عنوان MAC</label>
+  <input type="text" class="f" id="mac" value="3C:5A:B4:11:22:33" style="direction:ltr;text-align:left;font-family:monospace" autocomplete="off">
+  <div class="btn-row"><button id="run" class="big">حلّل</button><button class="ghost" id="copy" type="button">نسخ الصيغة القياسية</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — مفيش أي بيانات بتتبعت لأي سيرفر، ومفيش تسجيل ولا كوكيز.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+var OUI = {"00:00:0C": "Cisco", "00:00:5E": "IANA (عناوين افتراضية)", "00:05:69": "VMware", "00:0C:29": "VMware", "00:1A:2B": "Cisco", "00:1B:21": "Intel", "00:1B:63": "Apple", "00:1C:42": "Parallels", "00:1E:C2": "Apple", "00:21:5A": "HP", "00:23:12": "Apple", "00:25:00": "Apple", "00:26:BB": "Apple", "00:50:56": "VMware", "00:50:F2": "Microsoft", "00:15:5D": "Microsoft (Hyper-V)", "00:1D:D8": "Microsoft", "00:1B:78": "HP", "00:14:22": "Dell", "00:21:9B": "Dell", "00:24:E8": "Dell", "00:1E:4F": "Dell", "00:1F:3B": "Intel", "00:27:10": "Intel", "00:1E:67": "Intel", "3C:97:0E": "Wistron (لابتوبات)", "3C:5A:B4": "Google", "3C:22:FB": "Apple", "3C:2E:F9": "Apple", "44:65:0D": "Amazon (أجهزة)", "50:C7:BF": "TP-Link", "54:04:A6": "ASUSTek", "00:E0:4C": "Realtek", "00:12:FB": "Samsung", "00:15:99": "Samsung", "00:16:32": "Samsung", "00:1E:10": "ShenZhen (أجهزة صينية)", "00:E0:FC": "Huawei", "00:18:82": "Huawei", "00:46:4B": "Huawei", "04:BD:88": "Aruba (HPE)", "18:64:72": "Aruba (HPE)", "24:DE:C6": "Aruba (HPE)", "64:09:80": "Xiaomi", "78:11:DC": "Xiaomi", "00:1A:11": "Google", "54:60:09": "Google", "F4:F5:D8": "Google", "DA:A1:19": "Google", "00:09:0F": "Fortinet", "00:1B:44": "SanDisk", "00:23:24": "G-PRO", "00:26:5A": "D-Link", "00:1C:F0": "D-Link", "00:05:5D": "D-Link", "00:0F:66": "Cisco-Linksys", "00:13:10": "Cisco-Linksys", "00:18:F8": "Cisco-Linksys", "00:1D:7E": "Cisco-Linksys", "00:1E:E5": "Cisco-Linksys", "00:22:6B": "Cisco-Linksys", "00:25:9C": "Cisco-Linksys", "48:F8:B3": "Cisco-Linksys", "00:1F:90": "Actiontec", "00:24:B2": "Netgear", "00:14:6C": "Netgear", "20:4E:7F": "Netgear", "A0:40:A0": "Netgear", "C0:3F:0E": "Netgear", "00:0D:93": "Apple", "00:17:F2": "Apple", "00:1F:F3": "Apple", "00:22:41": "Apple", "00:25:BC": "Apple", "00:30:65": "Apple", "04:0C:CE": "Apple", "04:15:52": "Apple", "04:26:65": "Apple", "04:48:9A": "Apple", "04:54:53": "Apple", "04:69:F8": "Apple", "0C:30:21": "Apple", "0C:3E:9F": "Apple", "10:40:F3": "Apple", "10:9A:DD": "Apple", "28:37:37": "Apple", "28:CF:E9": "Apple", "34:15:9E": "Apple", "38:C9:86": "Apple", "40:6C:8F": "Apple", "40:A6:D9": "Apple", "48:60:BC": "Apple", "4C:57:CA": "Apple", "58:55:CA": "Apple", "5C:59:48": "Apple", "60:03:08": "Apple", "60:FB:42": "Apple", "64:B9:E8": "Apple", "68:AB:1E": "Apple", "6C:40:08": "Apple", "70:11:24": "Apple", "70:73:CB": "Apple", "78:31:C1": "Apple", "7C:6D:62": "Apple", "7C:C3:A1": "Apple", "84:38:35": "Apple", "88:53:95": "Apple", "8C:29:37": "Apple", "90:B2:1F": "Apple", "98:01:A7": "Apple", "9C:04:EB": "Apple", "A4:83:E7": "Apple", "A8:20:66": "Apple", "AC:29:3A": "Apple", "B0:34:95": "Apple", "B8:17:C2": "Apple", "B8:C7:5D": "Apple", "BC:52:B7": "Apple", "C0:63:94": "Apple", "C8:2A:14": "Apple", "D0:23:DB": "Apple", "D8:30:62": "Apple", "DC:2B:2A": "Apple", "E0:B9:BA": "Apple", "E4:8B:7F": "Apple", "E8:80:2E": "Apple", "F0:18:98": "Apple", "F4:5C:89": "Apple", "F8:1E:DF": "Apple", "FC:25:3F": "Apple", "00:0E:35": "Intel", "00:13:02": "Intel", "00:13:20": "Intel", "00:15:00": "Intel", "00:16:6F": "Intel", "00:18:DE": "Intel", "00:19:D1": "Intel", "00:1B:77": "Intel", "00:1C:B3": "Intel", "00:21:6A": "Intel", "00:22:FA": "Intel", "00:24:D7": "Intel", "34:13:E8": "Intel", "4C:EB:42": "Intel", "7C:7A:91": "Intel", "8C:16:45": "Intel", "9C:B6:D0": "Intel", "A0:36:9F": "Intel", "A4:BB:6D": "Intel", "B4:6B:FC": "Intel"};
+var canonical = '';
+
+function run() {
+  var raw = $('mac').value.trim();
+  var hex = raw.replace(/[^0-9a-fA-F]/g, '').toLowerCase();
+  if (hex.length === 12) { /* كامل */ }
+  else if (hex.length === 6) { hex = hex + '000000'; }
+  else throw new Error('عنوان MAC لازم 12 خانة hex (أو 6 للبادئة بس) — اللي مكتوب ' + hex.length);
+  var bytes = hex.match(/.{2}/g);
+  canonical = bytes.join(':').toUpperCase();
+  var b0 = parseInt(bytes[0], 16);
+  var multicast = (b0 & 1) === 1;
+  var local = (b0 & 2) === 2;
+  var prefix = bytes.slice(0, 3).join(':').toUpperCase();
+  var vendor = OUI[prefix] || null;
+  var rows = [
+    ['الصيغة القياسية', canonical],
+    ['بنقطتين (Cisco)', bytes.join('.').toUpperCase()],
+    ['بشرطة', bytes.join('-').toUpperCase()],
+    ['بدون فواصل', bytes.join('').toUpperCase()],
+    ['بادئة OUI', prefix],
+    ['المصنّع', vendor || 'مش موجود في الجدول المدمج'],
+    ['النوع', multicast ? 'Multicast (مش لجهاز واحد)' : 'Unicast (جهاز واحد)'],
+    ['الإدارة', local ? 'محلي (locally administered) — عنوان عشوائي غالبًا' : 'عالمي (من المصنّع)'],
+    ['بايت البث', (b0 & 1) ? '1 — multicast' : '0 — unicast']
+  ];
+  var note = '';
+  if (local) note = E.warn('العنوان ده محلي الإدارة: أجهزة الموبايل واللابتوبات الحديثة بتغيّر عنوانها عشوائي كل شبكة، فمصنّعه مش هيدل على حاجة.');
+  else if (!vendor) note = E.warn('البادئة مش في الجدول المدمج — ده مش معناه عنوان مزوّر؛ الجدول مختارات بس.');
+  $('out').innerHTML = '<div class="mn-panel"><h3>' + E.esc(canonical) + '</h3>' + E.kv(rows) + note + '</div>';
+}
+
+$('run').onclick = E.wrap($('run'), run);
+$('copy').onclick = function () { if (canonical) E.copy(canonical, $('copy')); };
+E.state('idle');
+</script>
+</body>
+</html>

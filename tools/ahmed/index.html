@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أدوات المهندس — 40 أداة — Mr Network Cybersecurity</title>
+<meta name="description" content="40 أداة من ابتكار وتطوير المهندس أحمد حمدي: تشفير وترميز، شبكات، استخبارات مفتوحة، تحليل، مولّدات وأدوات يومية — كلها بتشتغل في المتصفح من غير حساب ولا مفتاح ولا دفع.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/index.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/index.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="أدوات المهندس — 40 أداة تعمل في المتصفح">
+<meta property="og:description" content="40 أداة من ابتكار وتطوير المهندس أحمد حمدي — بدون سيرفر وبدون مفتاح.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+.tchip{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:rgba(200,223,240,.75);
+  border:1px solid rgba(0,229,255,.18);padding:5px 12px;text-decoration:none;background:rgba(0,229,255,.03)}
+.lite{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:14px;align-items:start}
+.tcard{border:1px solid var(--border);background:rgba(0,229,255,.03);padding:14px 16px;transition:border-color .25s}
+.tcard:hover{border-color:rgba(0,229,255,.5)}
+.t-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.tcard h3{font-size:.95rem;color:var(--white);margin:0 0 4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tcard h3 span{font-size:.64rem;color:var(--green);border:1px solid rgba(0,255,136,.35);padding:1px 7px;white-space:nowrap}
+.t-one{font-size:.8rem;color:rgba(200,223,240,.6);margin:0;line-height:1.75}
+.det{background:transparent;border:1px solid rgba(0,229,255,.3);color:var(--cyan);font-size:.7rem;
+  padding:3px 10px;font-family:'Cairo',sans-serif;font-weight:600;white-space:nowrap;cursor:pointer}
+.det:hover{background:rgba(0,229,255,.12);box-shadow:none;transform:none}
+.t-body{margin-top:10px;border-top:1px solid rgba(0,229,255,.12);padding-top:10px}
+.t-body p{font-size:.79rem;color:rgba(200,223,240,.72);margin:0 0 7px;line-height:1.85}
+.t-body b{color:var(--cyan);font-weight:600}
+.t-open{display:inline-block;margin-top:6px;font-size:.78rem;color:var(--green);text-decoration:none;border-bottom:1px dotted rgba(0,255,136,.5)}
+#search{width:100%;background:#04101c;border:1px solid var(--border);color:var(--white);padding:13px 16px;
+  font-family:'Cairo',sans-serif;font-size:.92rem;outline:none}
+#search:focus{border-color:var(--cyan)}
+.count{color:var(--cyan);font-size:.84rem;margin-top:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.chip{background:transparent;border:1px solid rgba(0,229,255,.25);color:var(--text);font-size:.8rem;
+  padding:7px 14px;cursor:pointer;font-family:'Cairo',sans-serif;font-weight:600}
+.chip.active{border-color:var(--cyan);color:var(--cyan);background:rgba(0,229,255,.1)}
+.empty{border:1px dashed rgba(0,229,255,.25);padding:24px;text-align:center;color:rgba(200,223,240,.6);margin-top:14px}
+@media(max-width:640px){.lite{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">40 أداة · كلها في المتصفح · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>أدوات <span style="color:var(--cyan)">المهندس</span></h1>
+    <p>40 أداة مكتوبة من الصفر بكود المشروع: تشفير وترميز، شبكات، استخبارات مفتوحة، تحليل، مولّدات، وأدوات يومية. كل أداة بتفتح صفحتها وتشتغل في متصفحك — من غير حساب، من غير مفتاح API، ومن غير دفع.</p>
+  </div>
+  <div class="notebox" style="margin-bottom:18px">
+    <b>قاعدة ثابتة:</b> كل أداة هنا متجرَّبة فعليًا بمدخلات حقيقية قبل ما تتنشر. الأداة اللي محتاجة خدمة خارجية بتقول اسم الخدمة اللي بتسألها، ولو الخدمة وقعت الأداة بتقول «مش متاح» بصراحة — مفيش نتيجة وهمية.
+  </div>
+  <input id="search" type="search" placeholder="ابحث بالاسم أو الكلمة المفتاحية… (مثال: IP، ترميز، هاش، لوج)" autocomplete="off">
+  <div class="chips"><button class="chip active" data-cat="all">الكل (40)</button><button class="chip" data-cat="crypto">تشفير وترميز (6)</button><button class="chip" data-cat="network">شبكات (7)</button><button class="chip" data-cat="osint">استخبارات مفتوحة (6)</button><button class="chip" data-cat="analysis">تحليل (7)</button><button class="chip" data-cat="gen">مولّدات (5)</button><button class="chip" data-cat="daily">أدوات يومية (9)</button></div>
+  <p class="count" id="count">40 أداة</p>
+  <div class="lite" id="grid">
+      <article class="tcard own" data-cat="crypto" data-key="مولّد ومدقّق UUID وULID ولّد أكواد فريدة بمعيار UUID v4 أو ULID المرتّب بالوقت، وافحص أي كود موجود: نوعه وإصداره وتاريخ إنشائه. uuid ulid معرف فريد توليد guid">
+        <div class="t-head"><h3>مولّد ومدقّق UUID وULID<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">ولّد أكواد فريدة بمعيار UUID v4 أو ULID المرتّب بالوقت، وافحص أي كود موجود: نوعه وإصداره وتاريخ إنشائه.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيولّد من 1 لـ100 كود عشوائي مشفّر (crypto.getRandomValues) بصيغة UUID v4 أو ULID، وبيعرض الشرطات والنسخة والـ variant، وبيحوّل ULID لتاريخ إنشاء حقيقي من أول 10 حروف.</p>
+          <p><b>إمتى تستخدمها:</b> لما تحتاج معرّفات لقاعدة بيانات أو مفاتيح جلسة، أو لما تشوف UUID في لوج وعايز تعرف إصداره، أو تشك في ULID وتحتاج تعرف اتولد إمتى.</p>
+          <p><b>حدودها:</b> التوليد عشوائي تشفيريًا محليًا. ULID بياخد وقت جهازك، فلو الساعة غلط التاريخ هيطلع غلط. الأداة مش بتسجّل ولا بتحفظ أي كود ولّدته.</p>
+          <a class="t-open" href="uuid-generator.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="crypto" data-key="ترميز Base32 وBase58 وفك الإسكيب ترميز وفك Base32 (RFC 4648) وBase58 (بيتكوين)، وفك أي نص مكتوب بصيغة \uXXXX أو \xNN أو HTML entities. base32 base58 ترميز فك اسكيب unicode escape">
+        <div class="t-head"><h3>ترميز Base32 وBase58 وفك الإسكيب<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">ترميز وفك Base32 (RFC 4648) وBase58 (بيتكوين)، وفك أي نص مكتوب بصيغة \uXXXX أو \xNN أو HTML entities.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيحوّل النص لبايتات UTF-8 وبيرمّزها Base32 أو Base58 (أو العكس)، وبيعرض الناتج بالبايتات وطولها، وفيه وضع تاني بيفك الإسكيب في النصوص: \uXXXX و\xNN و\u{1F600} و&#x...; و&name;.</p>
+          <p><b>إمتى تستخدمها:</b> لما تلاقي قيمة Base32 في TOTP أو في DNS، أو عنوان محفظة Base58، أو سطر كود مليان \u — الأداة بتفكها لقراءة مفهومة.</p>
+          <p><b>حدودها:</b> Base32 هنا RFC 4648 القياسي (A–Z و2–7) مش Crockford. Base58 المستخدم هو أبجدية بيتكوين (من غير 0 وO وI وl). الترميز على UTF-8، فالعربي بيتحوّل صح.</p>
+          <a class="t-open" href="base32-base58.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="crypto" data-key="الشفرات الكلاسيكية (قيصر وفيجينير ومورس) تشغيل وفك شفرات قيصر (مع كسر كل الإزاحات الـ25)، ROT13، Atbash، Vigenère، وتحويل مورس في الاتجاهين. caesar rot13 vigenere atbash morse قيصر مورس شفرات">
+        <div class="t-head"><h3>الشفرات الكلاسيكية (قيصر وفيجينير ومورس)<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">تشغيل وفك شفرات قيصر (مع كسر كل الإزاحات الـ25)، ROT13، Atbash، Vigenère، وتحويل مورس في الاتجاهين.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيشفّر ويفك بنفس الصفحة: قيصر بإزاحة تختارها أو بكسر كل الإزاحات دفعة واحدة، ROT13، Atbash (قلب الأبجدية)، Vigenère بمفتاح، ومورس. بيشتغل على الحروف اللاتينية والعربية (قيصر بيتعامل مع الأبجدية العربية كمان).</p>
+          <p><b>إمتى تستخدمها:</b> في تحديات CTF وتمارين التشفير الكلاسيكي، أو لما تلاقي نص مش مفهوم في لغز وتحب تجرّب الإزاحات كلها في ثانية.</p>
+          <p><b>حدودها:</b> دي شفرات تعليمية قديمة ومكسورة رياضيًا — الأداة بتوضّح كده ومش بتنصح باستخدامها لحماية حقيقية. مورس بيغطي A–Z و0–9 وعلامات الترقيم الأساسية.</p>
+          <a class="t-open" href="classical-ciphers.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="crypto" data-key="مدقّق IBAN الدولي فحص رقم IBAN بالخوارزمية الرسمية (mod-97) مع طول الدولة وتفكيك الرقم: كود البنك والفرع والحساب. iban تحويل بنكي حساب بنك iban validator">
+        <div class="t-head"><h3>مدقّق IBAN الدولي<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">فحص رقم IBAN بالخوارزمية الرسمية (mod-97) مع طول الدولة وتفكيك الرقم: كود البنك والفرع والحساب.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيتحقق من صحة IBAN: الحروف والأرقام، طول الدولة المتوقع، وحساب mod-97 الرسمي. وبيعرض كود الدولة وبنكها وطول الرقم مقسّم، ويقول بالعربي سبب الرفض لو الرقم غلط.</p>
+          <p><b>إمتى تستخدمها:</b> قبل تحويل بنكي أو تسجيل حساب، أو لما عميل يبعت رقم حساب وعايز تتأكد إنه مش مقلوب الحروف قبل ما تحوّل فلوس في مكان غلط.</p>
+          <p><b>حدودها:</b> الصحة الرياضية للرقم مش دليل إن الحساب مفتوح أو إنه بتاع الشخص اللي قال. الأداة بتفحص 40+ دولة ومعندهاش قاعدة بيانات بنوك كاملة، فكود البنك بيتعرض كأرقام من غير اسم البنك.</p>
+          <a class="t-open" href="iban-validator.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="crypto" data-key="مولّد مفاتيح وأسرار عشوائية توليد مفاتيح API وأسرار جلسات عشوائية تشفيريًا بصيغ Hex أو Base64 أو حروف وأرقام، مع حساب الإنتروبيا. مفتاح api secret token توليد عشوائي entropy">
+        <div class="t-head"><h3>مولّد مفاتيح وأسرار عشوائية<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">توليد مفاتيح API وأسرار جلسات عشوائية تشفيريًا بصيغ Hex أو Base64 أو حروف وأرقام، مع حساب الإنتروبيا.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيولّد من 1 لـ50 مفتاح عشوائي بـcrypto.getRandomValues، بصيغ Hex أو Base64 URL-safe أو حروف وأرقام، بأي طول، وبيحسب الإنتروبيا الحقيقية وعدد الاحتمالات وزمن الكسر التقديري.</p>
+          <p><b>إمتى تستخدمها:</b> لما تحتاج مفتاح API أو SECRET_KEY لتطبيقك، أو توكن عشوائي لجلسة، أو كلمة مرور آلية طويلة — بدل ما تختار حاجة ضعيفة من دماغك.</p>
+          <p><b>حدودها:</b> الأداة بتولّد محليًا في المتصفح ومش بتحفظ أي مفتاح. الإنتروبيا المعروضة نظرية (طول × لوج2 الأبجدية)؛ زمن الكسر تقديري على 10 مليار محاولة/ثانية.</p>
+          <a class="t-open" href="key-generator.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="crypto" data-key="مولّد مفاتيح DKIM للبريد توليد مفتاح RSA حقيقي (2048/4096) وإخراج سجل DNS TXT الجاهز للمفتاح العام + المفتاح الخاص بصيغة PEM. dkim spf بريد rsa مفتاح dns txt opendkim">
+        <div class="t-head"><h3>مولّد مفاتيح DKIM للبريد<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">توليد مفتاح RSA حقيقي (2048/4096) وإخراج سجل DNS TXT الجاهز للمفتاح العام + المفتاح الخاص بصيغة PEM.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيولّد زوج مفاتيح RSA بمكتبة التشفير في المتصفح، وبيطلع سجل DKIM بصيغة v=DKIM1; k=rsa; p=... جاهز للصق في DNS، والمفتاح الخاص PEM للتوقيع (opendkim أو Google Workspace)، مع طول المفتاح وتأكيد الحساب.</p>
+          <p><b>إمتى تستخدمها:</b> لما تجهّز سيرفر بريد أو دومين جديد وتحتاج DKIM عشان رسايلك ماتروحش للسبام، أو تجدد مفتاح قديم بقى 1024 بت.</p>
+          <p><b>حدودها:</b> المفتاح بيتولّد جوه متصفحك ومش بيتبعت لأي مكان. الأداة مش بترفع السجل في DNS ولا بتضبط السيرفر — بتديك النص بس. خزّن المفتاح الخاص في مكان آمن؛ اللي ياخده يقدر يوقّع رسايل باسمك.</p>
+          <a class="t-open" href="dkim-key-generator.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="network" data-key="مولّد أوامر nmap وffuf وnuclei اختار نوع الفحص والإعدادات، والأداة تبني الأمر الصحيح كامل مع شرح كل خيار قبل ما تنفّذه. nmap ffuf nuclei فحص منافذ أوامر سكان">
+        <div class="t-head"><h3>مولّد أوامر nmap وffuf وnuclei<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">اختار نوع الفحص والإعدادات، والأداة تبني الأمر الصحيح كامل مع شرح كل خيار قبل ما تنفّذه.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيبني أمر nmap جاهز (نوع الفحص، المنافذ، كشف الخدمات، السكربتات، التوقيت، ملف الإخراج)، وأمر ffuf لصيد المسارات المخفية، وأمر nuclei لفحص القوالب — ومع كل خيار سطر شرح بالعربي يقول بيعمل إيه وليه.</p>
+          <p><b>إمتى تستخدمها:</b> لما تكون بتفحص سيرفر بتملكه أو بموافقة كتابية صاحبه، وتحتاج أمر دقيق من غير ما تفتكر الـ flags، أو تجهّز أمر تشاركه مع فريقك.</p>
+          <p><b>حدودها:</b> الأداة بتكتب الأوامر بس ومش بتنفّذها، ومش بتحمّل nmap ولا بتشتغل مكانه. بعض الفحوصات (-sS و-O) محتاجة صلاحيات جذر، والفحص على أهداف مش بتاعتك أو من غير إذن مكتوب مخالف للقانون ولشروط الخدمة.</p>
+          <a class="t-open" href="nmap-generator.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="network" data-key="مرجع المنافذ وخدماتها ابحث برقم المنفذ أو اسم الخدمة واعرف وظيفته وخطورته وليه لازم يتقفل أو يفضل داخلي. منافذ ports مرجع خدمات nmap جدار حماية">
+        <div class="t-head"><h3>مرجع المنافذ وخدماتها<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">ابحث برقم المنفذ أو اسم الخدمة واعرف وظيفته وخطورته وليه لازم يتقفل أو يفضل داخلي.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> قائمة منسّقة بأشهر 70 منفذًا: الرقم، الخدمة، البروتوكول، وظيفته، وتحذير عملي لو فتحته على الإنترنت. البحث بيشتغل بالرقم أو الاسم أو الكلمة العربية.</p>
+          <p><b>إمتى تستخدمها:</b> لما تشوف منفذ مفتوح في فحص nmap ومالكش فيه، أو بتراجع جدار حماية وعايز تعرف كل منفذ بيعمل إيه قبل ما تقفله.</p>
+          <p><b>حدودها:</b> القائمة مختارة ومش كل الـ65535 منفذًا. المنافذ المخصصة (registered) بتتغير بحسب التطبيق، فالأرقام العالية ممكن تكون حاجة تانية عندك.</p>
+          <a class="t-open" href="port-reference.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="network" data-key="معلومات عنوان IP اعرف البلد والمدينة ومزوّد الخدمة وASN لأي IP أو دومين، وكشف الـVPN والبروكسي والتور من غير أي مفتاح. ip معلومات عنوان بلد مزود vpn asn جيولوكيشن">
+        <div class="t-head"><h3>معلومات عنوان IP<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">اعرف البلد والمدينة ومزوّد الخدمة وASN لأي IP أو دومين، وكشف الـVPN والبروكسي والتور من غير أي مفتاح.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيسأل خدمة ipwho.is العامة عن العنوان وبيعرض: النوع (IPv4/IPv6)، القارة والدولة والمدينة، الإحداثيات، المنطقة الزمنية، مزوّد الخدمة وASN، وهل العنوان بروكسي أو VPN أو تور أو استضافة. وبيعرف العناوين الخاصة والمحمية محليًا قبل أي استعلام.</p>
+          <p><b>إمتى تستخدمها:</b> لما تشوف IP في لوج وتحب تعرف مصدره، أو عميل بيسجّل دخول من بلد غريب، أو عايز تتأكد إن زائر موقعك داخل من VPN.</p>
+          <p><b>حدودها:</b> دقة الموقع الجغرافي تقديرية على مستوى المدينة ومش عنوان الشارع. لو الخدمة رجعت خطأ أو وصلت حد الاستخدام الأداة بتقول «مش متاح» بصراحة. العناوين الخاصة (10.x و192.168.x) بتتقرأ محليًا بدون إنترنت.</p>
+          <a class="t-open" href="ip-info.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="network" data-key="شارح تعبيرات cron اكتب تعبير cron بخمس خانات، والأداة تشرحه بالعربي وتحسب لك أوقات التشغيل الجاية بالتاريخ والساعة. cron جدولة مهام مجدولة crontab">
+        <div class="t-head"><h3>شارح تعبيرات cron<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">اكتب تعبير cron بخمس خانات، والأداة تشرحه بالعربي وتحسب لك أوقات التشغيل الجاية بالتاريخ والساعة.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيفك الخانات الخمس (دقيقة، ساعة، يوم الشهر، شهر، يوم الأسبوع)، ويشرح كل خانة بالعربي، ويطلع أقرب 6 مواعيد تشغيل فعلية حسب توقيت جهازك، ويكشف الأخطاء الشائعة زي نطاق غلط أو قيمة خارج الحد.</p>
+          <p><b>إمتى تستخدمها:</b> قبل ما تحفظ مهمة مجدولة على سيرفر، أو لما تلاقي cron موجود ومش متأكد بيشتغل إمتى، أو عايز تتأكد إن "0 3 * * *" معناها 3 الفجر فعلًا.</p>
+          <p><b>حدودها:</b> الحساب على توقيت جهازك مش على توقيت السيرفر. الأداة بتغطي الصيغة القياسية بخمس خانات، مش صيغ الكوارتز (بست خانات مع ثواني) ولا @reboot والاختصارات.</p>
+          <a class="t-open" href="cron-explainer.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="network" data-key="مرجع أكواد حالة HTTP ابحث برقم الكود أو اسمه واعرف معناه بالعربي وسببه الشائع وطريقة إصلاحه. http status codes أكواد حالة 404 500 502">
+        <div class="t-head"><h3>مرجع أكواد حالة HTTP<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">ابحث برقم الكود أو اسمه واعرف معناه بالعربي وسببه الشائع وطريقة إصلاحه.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> مرجع كامل لأكواد 1xx و2xx و3xx و4xx و5xx بالعربي: الرقم، الاسم الرسمي، المعنى، أشهر سبب للظهور، وخطوة الإصلاح العملية.</p>
+          <p><b>إمتى تستخدمها:</b> لما تفتح Developer Tools وتلاقي رد غريب، أو تبني API وتحتاج تختار الكود الصح، أو عميل بيقول «الموقع بيطلع خطأ 502».</p>
+          <p><b>حدودها:</b> الشرح مختصر ومش بديل عن مواصفة RFC. بعض الخدمات بتستخدم أكواد بمعنى مخصص ليها، خصوصًا 402 و418 و451.</p>
+          <a class="t-open" href="http-status.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="network" data-key="محلل عنوان MAC ومصنّعه طبّع أي عنوان MAC وتحوّل بين صيغه، واعرف نوعه ومصنّعه من أول 3 بايتات (OUI). mac oui مصنع عنوان فيزيائي arp dhcp">
+        <div class="t-head"><h3>محلل عنوان MAC ومصنّعه<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">طبّع أي عنوان MAC وتحوّل بين صيغه، واعرف نوعه ومصنّعه من أول 3 بايتات (OUI).</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيحوّل عنوان MAC لأي صيغة (نقطتين، شرطة، نقط، صيغة سيسكو)، ويكشف هل العنوان unicast ولا multicast، وهل هو محلي (locally administered) ولا عالمي، وبيعرض المصنّع من جدول OUI مدمج فيه أكتر من 130 بادئة.</p>
+          <p><b>إمتى تستخدمها:</b> لما تلاقي MAC في لوج DHCP أو ARP وعايز تعرف نوع الجهاز، أو تتحقق من عنوان عشوائي بيغيّر نفسه، أو تجهّز فلتر على السويتش.</p>
+          <p><b>حدودها:</b> الجدول المدمج مختارات مش القاعدة الكاملة (القاعدة الرسمية فيها أكتر من 30 ألف بادئة). «مش في القائمة» معناه غير معروف هنا، مش إنه مزوّر. الأجهزة الحديثة بتستخدم عناوين عشوائية للخصوصية، فالمصنّع ممكن يبان غلط.</p>
+          <a class="t-open" href="mac-oui.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="network" data-key="دمج وتداخل شبكات CIDR حط قائمة شبكات والأداة تدمج المتجاور، تكشف المتداخل، وتحوّل بين CIDR والنطاق وأقنعة الـwildcard. cidr تداخل دمج wildcard شبكة نطاق ip range">
+        <div class="t-head"><h3>دمج وتداخل شبكات CIDR<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">حط قائمة شبكات والأداة تدمج المتجاور، تكشف المتداخل، وتحوّل بين CIDR والنطاق وأقنعة الـwildcard.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيقرأ قائمة CIDR سطر سطر، ويحوّل كل شبكة لنطاق عناوين، ويكشف الشبكات اللي بتتداخل مع بعض، ويجمّع المتجاور في شبكة واحدة أصغر، ويطلع قناع الشبكة والـwildcard (لـACL) وعدد العناوين. وفيه وضع تاني بيحوّل نطاق IP إلى أقل عدد من شبكات CIDR.</p>
+          <p><b>إمتى تستخدمها:</b> لما تجمّع قواعد جدار حماية أو ACL وتحتاج تعرف في تداخل، أو تراجع قائمة استثناءات في VPN وتبسّطها من 20 سطر لـ5.</p>
+          <p><b>حدودها:</b> الحساب على IPv4 بس. الشبكات المتداخلة بتظهر كتحذير ومش بتتدمج تلقائيًا، لأن الدمج هنا معناه توسيع صلاحية — والقرار ليك.</p>
+          <a class="t-open" href="cidr-overlap.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="osint" data-key="فحص ثغرة CVE من NVD مع KEV اكتب رقم CVE واعرف درجته ووصفه وتاريخه، وهل هو من الثغرات المستغلة فعليًا في الهجمات (KEV) من غير أي مفتاح. cve ثغرة nvd kev cvss خطورة استغلال">
+        <div class="t-head"><h3>فحص ثغرة CVE من NVD مع KEV<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">اكتب رقم CVE واعرف درجته ووصفه وتاريخه، وهل هو من الثغرات المستغلة فعليًا في الهجمات (KEV) من غير أي مفتاح.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيسأل قاعدة NVD الرسمية عن الثغرة وبيعرض: الوصف، درجة CVSS 3.1 وشدتها ومتجهها، تاريخ النشر، نوع الضعف (CWE)، هل الثغرة مضافة في كتالوج CISA للثغرات المستغلة فعلًا (KEV) وتاريخ الإضافة، وروابط المراجع. وبيقول صريح لو NVD رجعت «مش موجودة» أو وصلت حد الاستخدام.</p>
+          <p><b>إمتى تستخدمها:</b> لما يوصلك تنبيه ثغرة أو تقرأ خبر اختراق وعايز تعرف خطورتها الحقيقية بسرعة، أو تحدد أولوية الترقية في سيرفراتك.</p>
+          <p><b>حدودها:</b> البيانات من NVD وبتتأخر ساعات أو أيام عن إعلان الثغرة. غياب علامة KEV مش معناه إن الثغرة آمنة — معناه إنها لسه ما اتضافتش للكتالوج. الوصف بالإنجليزي زي ما NVD بتنشره، والشرح العربي للدرجة والخطورة.</p>
+          <a class="t-open" href="cve-lookup.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="osint" data-key="فحص ثغرات حزمة برمجية (OSV) اكتب اسم الحزمة وإصدارها والأيكوسيستم، واعرف كل الثغرات المعروفة فيها والإصدار اللي بيصلّحها. osv ثغرات حزمة npm pypi مكتبة dependency">
+        <div class="t-head"><h3>فحص ثغرات حزمة برمجية (OSV)<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">اكتب اسم الحزمة وإصدارها والأيكوسيستم، واعرف كل الثغرات المعروفة فيها والإصدار اللي بيصلّحها.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيسأل قاعدة OSV المفتوحة من Google (تجمّع GitHub Advisories وPyPA وRustSec وغيرها) عن حزمة بإصدارها، وبيعرض كل ثغرة: المعرّف، الملخص، الخطورة، الإصدار اللي فيه الإصلاح، والمراجع. ولو الإصدار سليم بيقول كده صريح.</p>
+          <p><b>إمتى تستخدمها:</b> قبل ما تنشر مشروع أو تسلّم سيرفر، أو لما تسمع عن ثغرة في مكتبة زي lodash أو log4j وعايز تعرف إصدارك متأثر ولا لأ.</p>
+          <p><b>حدودها:</b> OSV بتغطي الحزم مفتوحة المصدر المسجّلة في قواعدها. لو الحزمة مش موجودة أو الإصدار مش معروف النتيجة «مفيش بيانات» مش شهادة أمان. الخطورة مش دايمًا متاحة في كل قاعدة.</p>
+          <a class="t-open" href="osv-package.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="osint" data-key="فحص تسجيل الدومين من RDAP هل الدومين محجوز ولا متاح؟ الأداة تسأل السجل الرسمي RDAP وترجّع المسجّل وتاريخ التسجيل والانتهاء وحالة الدومين. دومين متاح تسجيل rdap whois نطاق">
+        <div class="t-head"><h3>فحص تسجيل الدومين من RDAP<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">هل الدومين محجوز ولا متاح؟ الأداة تسأل السجل الرسمي RDAP وترجّع المسجّل وتاريخ التسجيل والانتهاء وحالة الدومين.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيسأل rdap.org اللي بيوجّه للسجل الرسمي لكل امتداد (.com و.org و.net وغيرها) وبيعرض: مسجّل ولا لأ، اسم المسجّل، تاريخ التسجيل والانتهاء، حالة الدومين، وخوادم الأسماء. ولو السجل رد 404 بيقول إن الدومين غالبًا متاح، مع تنبيه إن التأكيد النهائي عند المسجّل.</p>
+          <p><b>إمتى تستخدمها:</b> قبل ما تشتري دومين لمشروع، أو لما تشك إن دومين انتهى وسقط، أو تتحقق من ملكية دومين لعميل.</p>
+          <p><b>حدودها:</b> الامتدادات اللي مالهاش خدمة RDAP (زي بعض الامتدادات المحلية) هترجع برسالة واضحة إن الفحص مش متاح. «متاح» هنا معناه إن السجل مالوش بيانات — التأكيد النهائي وقت الشراء من المسجّل.</p>
+          <a class="t-open" href="domain-availability.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="osint" data-key="فحص صلاحية إيميل قبل الإرسال فحص الإيميل على 4 مستويات: الصيغة، الدومين، سجلات MX الحقيقية، وهل هو بريد مؤقت أو حساب وظيفي. ايميل بريد صالح تحقق mx مؤقت disposable">
+        <div class="t-head"><h3>فحص صلاحية إيميل قبل الإرسال<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">فحص الإيميل على 4 مستويات: الصيغة، الدومين، سجلات MX الحقيقية، وهل هو بريد مؤقت أو حساب وظيفي.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيتحقق من صيغة العنوان وقواعد الطول، وبيسأل DNS-over-HTTPS عن سجلات MX للدومين (وسجل A كبديل)، وبيقارن الدومين بقائمة بريد مؤقت مدمجة، وبيعرف لو العنوان وظيفي زي info@ أو noreply@، ويطلع درجة من 100 وسبب كل خصم.</p>
+          <p><b>إمتى تستخدمها:</b> قبل حملة بريد أو تسجيل عملاء، عشان تقلل الارتداد وتحافظ على سمعة دومينك، أو لما تشك إن إيميل عميل وهمي.</p>
+          <p><b>حدودها:</b> الأداة مش بتسأل سيرفر البريد نفسه (ده محتاج SMTP مباشر ومش ممكن من المتصفح)، فالإيميل ممكن يكون صالح الشكل والدومين شغال والحساب نفسه مش موجود. القائمة المدمجة للبريد المؤقت مش شاملة كل الخدمات الجديدة.</p>
+          <a class="t-open" href="email-validity.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="osint" data-key="ملف حساب GitHub العام اكتب اسم مستخدم GitHub واعرف بياناته العامة ومستودعاته وآخر نشاط، من غير تسجيل دخول ولا مفتاح. github حساب مستخدم osint مستودعات مطور">
+        <div class="t-head"><h3>ملف حساب GitHub العام<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">اكتب اسم مستخدم GitHub واعرف بياناته العامة ومستودعاته وآخر نشاط، من غير تسجيل دخول ولا مفتاح.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيسأل GitHub API العام وبيعرض: الاسم الظاهر، النبذة، الشركة والموقع، عدد المستودعات والمتابعين، تاريخ إنشاء الحساب وآخر تحديث، وأحدث 8 مستودعات باللغة وعدد النجوم وتاريخ آخر دفعة. وبيوضّح لو الحساب مش موجود أو وصلت حد الطلبات (60 في الساعة بدون تسجيل).</p>
+          <p><b>إمتى تستخدمها:</b> لما تراجع حساب مطوّر أو مورّد، أو تتحقق من نشاط حساب قبل ما تشارك كود معاه، أو تدرس منافس.</p>
+          <p><b>حدودها:</b> بيانات عامة بس. حد الطلبات 60 طلب في الساعة لكل IP بدون تسجيل، ولو تعديته GitHub بترفض الطلب والأداة بتقول كده صريح. حسابات الشركات (Organizations) مش بتظهر هنا.</p>
+          <a class="t-open" href="github-osint.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="osint" data-key="فحص حزمة npm قبل التثبيت اعرف آخر إصدار وأخر تاريخ نشر وعدد الإصدارات والرخصة وعدد الاعتماديات قبل ما تثبّت حزمة من npm. npm حزمة تثبيت اعتماديات node">
+        <div class="t-head"><h3>فحص حزمة npm قبل التثبيت<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">اعرف آخر إصدار وأخر تاريخ نشر وعدد الإصدارات والرخصة وعدد الاعتماديات قبل ما تثبّت حزمة من npm.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيسأل سجل npm الرسمي وبيعرض: أحدث إصدار، تاريخ آخر نشر، عدد الإصدارات، الرخصة، المستودع، عدد الاعتماديات المباشرة، وحالة الإهمال (deprecated) لو موجودة، وتحذير لو آخر نشر قديم.</p>
+          <p><b>إمتى تستخدمها:</b> قبل npm install لحزمة مش متأكد منها، أو لما تراجع مشروع قديم وتعرف الحزم اللي بقت مهجورة.</p>
+          <p><b>حدودها:</b> البيانات من سجل npm العام. الإهمال بيظهر بس لو صاحب الحزمة كتبه في الحقل الرسمي. الأداة مش بتقرأ كود الحزمة ولا بتفحصها أمنيًا — للثغرات استخدم أداة OSV في نفس القسم.</p>
+          <a class="t-open" href="npm-check.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="analysis" data-key="كشف نوع الملف من بايتاته اختار أي ملف واعرف نوعه الحقيقي من توقيعه (magic bytes) — حتى لو الامتداد مضلّل أو الملف من غير امتداد. نوع ملف magic bytes توقيع امتداد mime فحص ملف">
+        <div class="t-head"><h3>كشف نوع الملف من بايتاته<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">اختار أي ملف واعرف نوعه الحقيقي من توقيعه (magic bytes) — حتى لو الامتداد مضلّل أو الملف من غير امتداد.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيقرأ أول 32 بايت من الملف ويقارنها بأكثر من 40 توقيعًا معروفًا (PDF، ZIP، PNG، JPEG، GIF، ELF، EXE، RAR، 7z، SQLite، MP3، MP4، Office، Java، WebAssembly وغيرها)، وبيعرض النوع الحقيقي والامتداد الصح والـMIME، وينبّه لو الامتداد المكتوب يخالف النوع الفعلي.</p>
+          <p><b>إمتى تستخدمها:</b> لما يوصلك مرفق باسم صورة ويطلع برنامج تنفيذي، أو ملف «.pdf» مش بيفتح، أو تفحص ملفات مشبوهة قبل ما تفتحها.</p>
+          <p><b>حدودها:</b> الفحص على التوقيع الأول بس — ملف ممكن يكون مدسوس جواه ملف تاني (polyglot)، والتوقيع بيثبت النوع مش السلامة. الأداة مش بتفتح الملف ولا بتنفّذه، ومفيش فحص فيروسات.</p>
+          <a class="t-open" href="file-type.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="analysis" data-key="قياس عشوائية الملف (Entropy) قس إنتروبيا أي ملف محلي واعرف هل محتواه عادي ولا مضغوط/مشفّر/مضغوط بحزمة — برسم لكل كيلوبايت. entropy إنتروبيا عشوائية تحليل ملف مضغوط مشفر packed">
+        <div class="t-head"><h3>قياس عشوائية الملف (Entropy)<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">قس إنتروبيا أي ملف محلي واعرف هل محتواه عادي ولا مضغوط/مشفّر/مضغوط بحزمة — برسم لكل كيلوبايت.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيحسب إنتروبيا شانون للملف كله ولكل مقطع كيلوبايت، وبيعرض رسم بياني للمقاطع وقائمة أكثر البايتات تكرارًا وحكم: نص عادي، بيانات مضغوطة، أو محتوى مشفّر/معبّأ (packed).</p>
+          <p><b>إمتى تستخدمها:</b> لما تفحص ملف مشبوه وتشوف إنه مضغوط أو مشفّر بالكامل، أو تحقق إن ملف مضغوط سليم، أو تحلل صورة مشفّرة.</p>
+          <p><b>حدودها:</b> الإنتروبيا العالية مش دليل برمجية خبيثة — أي ملف مضغوط أو صورة أو فيديو بيطلع عالي. الحكم هنا إحصائي ومساعدة للتحليل، مش نتيجة فحص.</p>
+          <a class="t-open" href="file-entropy.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="analysis" data-key="صورة إلى Base64 وData URI حوّل صورة محلية إلى Data URI جاهز للصق في CSS أو HTML، مع الأبعاد والحجم وفرق الحجم بعد الترميز. صورة base64 data uri css html ترميز صورة">
+        <div class="t-head"><h3>صورة إلى Base64 وData URI<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">حوّل صورة محلية إلى Data URI جاهز للصق في CSS أو HTML، مع الأبعاد والحجم وفرق الحجم بعد الترميز.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيقرأ الصورة محليًا ويطلع Data URI كامل (data:image/...;base64,...)، مع عرض الصورة، أبعادها بالبكسل، حجمها الأصلي وحجم النص بعد الترميز، ونسبة الزيادة، وأكواد جاهزة للصق في CSS أو HTML.</p>
+          <p><b>إمتى تستخدمها:</b> لما تحتاج تحط أيقونة صغيرة جوه CSS من غير ملف خارجي، أو تبعت صورة في JSON أو قالب بريد، أو تعمل صفحة HTML مستقلة بملف واحد.</p>
+          <p><b>حدودها:</b> الحجم بعد Base64 بيزيد حوالي 33%، فمش مناسب للصور الكبيرة. الأداة بتقرأ الملف محليًا ومش بترفعه، لكن النص الناتج كبير جدًا في الصور الكبيرة.</p>
+          <a class="t-open" href="image-base64.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="analysis" data-key="تحويل CSV وJSON في الاتجاهين حوّل CSV إلى JSON أو JSON إلى CSV مع اختيار الفاصل ووجود صف العناوين، ومعاينة جدول قبل التنزيل. csv json تحويل excel جدول تصدير">
+        <div class="t-head"><h3>تحويل CSV وJSON في الاتجاهين<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">حوّل CSV إلى JSON أو JSON إلى CSV مع اختيار الفاصل ووجود صف العناوين، ومعاينة جدول قبل التنزيل.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيقرأ CSV بفواصل مختلفة (فاصلة، فاصلة منقوطة، Tab، أنبوب) وبيحوّله لمصفوفة JSON بمفاتيح من صف العناوين، أو بياخد JSON مصفوفة كائنات ويطلّع CSV نضيف مع تغليف صحيح للفواصل والعلامات جوه القيم. وبيعرض معاينة جدول وحجم الناتج.</p>
+          <p><b>إمتى تستخدمها:</b> لما تصدّر تقرير من نظام قديم بصيغة CSV وتحتاج تدخله في API، أو تطلّع بيانات من JSON لملف يفتح في Excel بالعربي.</p>
+          <p><b>حدودها:</b> التحويل بسيط ومباشر: مش بيحل مشاكل الصفوف اللي فيها أسطر جوه الخلية، ولا بيحافظ على أنواع الأرقام (كل حاجة نص في CSV). ملفات ضخمة جدًا (ملايين الصفوف) هتبطّأ المتصفح.</p>
+          <a class="t-open" href="csv-json.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="analysis" data-key="محلل لوجات SSH والويب الصق لوج sshd أو لوج ويب والأداة تجمّع لك محاولات الدخول الفاشلة وأشهر العناوين والمسارات وأكواد الحالة. لوج log sshd auth تحليل هجوم محاولات دخول ويب access">
+        <div class="t-head"><h3>محلل لوجات SSH والويب<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">الصق لوج sshd أو لوج ويب والأداة تجمّع لك محاولات الدخول الفاشلة وأشهر العناوين والمسارات وأكواد الحالة.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيتعرّف على نوع اللوج تلقائيًا: محاولات SSH الفاشلة والناجحة (مع المستخدمين وأشهر العناوين)، أو لوج ويب بصيغة Combined (أكواد الحالة، أشهر المسارات، أشهر العناوين، وأدوات الوصول المشبوهة)، ويطلع جدول تجميع لكل حاجة ووقت أول وآخر ظهور.</p>
+          <p><b>إمتى تستخدمها:</b> لما تشك إن سيرفرك بيتعرض لهجوم تخمين كلمات مرور، أو تراجع لوج ويب بعد ارتفاع في الحمل، أو تجهّز تقرير حادثة.</p>
+          <p><b>حدودها:</b> التحليل على النص الملصوق بس — مش بيقرأ ملفات لوج من السيرفر. الأنماط مدعومة لـsshd ولوج ويب بصيغة Combined؛ صيغ تانية ممكن تتقرأ جزئيًا أو متتعرّفش.</p>
+          <a class="t-open" href="log-analyzer.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="analysis" data-key="كاشف الحروف المخفية والمتشابهة اعرض كل حرف في النص بكوده Unicode واكشف الحروف المخفية وحروف التحكم والحروف اللي بتشبه حروف تانية. unicode حروف مخفية zero width bidi homoglyph تشابه نص">
+        <div class="t-head"><h3>كاشف الحروف المخفية والمتشابهة<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">اعرض كل حرف في النص بكوده Unicode واكشف الحروف المخفية وحروف التحكم والحروف اللي بتشبه حروف تانية.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيفك النص حرف حرف ويعرض الكود (U+XXXX) والفئة، ويكشف: حروف صفرية العرض (zero-width) اللي بتتخفي جوه الكلمات، حروف التحكم باتجاه النص (bidi) اللي بتقلب ترتيب الكلام، حروف التحكم العادية، وحروف سيريلية أو يونانية بتشبه اللاتيني (homoglyph) — وبيطلع نسخة نضيفة من النص من غيرهم.</p>
+          <p><b>إمتى تستخدمها:</b> لما تستلم نص أو دومين شكله عادي ومش لاقي فيه حاجة، أو تشك إن حد دسّ حروف مخفية في اسم مستخدم أو رسالة، أو تراجع نص فيه حروف مش لاتينية ومش عربي.</p>
+          <p><b>حدودها:</b> الكشف مبني على جداول Unicode في متصفحك ومجموعة حروف متشابهة مختارة، مش كل الحروف المتشابهة في العالم. الأداة بتعرض ولا بتحكم على نية الكاتب.</p>
+          <a class="t-open" href="unicode-inspector.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="analysis" data-key="تفكيك وتحليل الروابط فكّ أي رابط لأجزائه: البروتوكول والهوست والمنفذ والمسار وكل باراميتر مفكوك، مع كشف الـpunycode والمستخدم داخل الرابط. url رابط تحليل باراميتر punycode تفكيك">
+        <div class="t-head"><h3>تفكيك وتحليل الروابط<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">فكّ أي رابط لأجزائه: البروتوكول والهوست والمنفذ والمسار وكل باراميتر مفكوك، مع كشف الـpunycode والمستخدم داخل الرابط.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيحلل الرابط بالمحرّك الرسمي في المتصفح، ويعرض كل جزء على حدة، ويفك ترميز كل باراميتر (URL decoding) ويعرضه في جدول، ويحوّل الهوست من punycode للشكل المقروء، وينبّه على: مستخدم داخل الرابط (@)، هوست IP، منفذ غير قياسي، حروف مشفّرة في المسار، ورابط طويل بشكل غير طبيعي.</p>
+          <p><b>إمتى تستخدمها:</b> لما يوصلك رابط مشبوه وعايز تشوفه بسرعة قبل ما تفتحه، أو تراجع باراميترات تتبّع في حملة، أو تفك لينك معمول بـURL shortener ظاهريًا.</p>
+          <p><b>حدودها:</b> الأداة بتفكك الرابط ومش بتفتحه، فمش بتعرف التحويلات اللي بتحصل بعد كده (لتحليل التحويلات استخدم أداة تحليل سلسلة التحويل). التنبيهات إشارات مش حكم نهائي.</p>
+          <a class="t-open" href="url-parser.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="gen" data-key="مولّد قوائم كلمات للمراجعة ولّد قائمة كلمات مبنية على بيانات مشروعك (اسم، شركة، سنوات، كلمات) لتجربة قوة كلمات المرور على أنظمتك. wordlist قائمة كلمات كلمات مرور توليد">
+        <div class="t-head"><h3>مولّد قوائم كلمات للمراجعة<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">ولّد قائمة كلمات مبنية على بيانات مشروعك (اسم، شركة، سنوات، كلمات) لتجربة قوة كلمات المرور على أنظمتك.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيبني قائمة من الكلمات الأساسية اللي بتكتبها مع بدائل الحروف الكبيرة والصغيرة والاستبدالات الشائعة (a→@، o→0، e→3) ودمج السنوات والفواصل والرموز، وبيعرض العدد الكلي ومعاينة وتنزيل الملف. الحد الأقصى 100 ألف سطر.</p>
+          <p><b>إمتى تستخدمها:</b> لمراجعة سياسة كلمات المرور في شركتك أو اختبار حسابات بتملكها، أو تجهيز قائمة مخصصة لمشروعك بدل قوائم جاهزة ضخمة.</p>
+          <p><b>حدودها:</b> الاستخدام المسؤول: القائمة دي للحسابات اللي بتملكها أو بإذن مكتوب. توليد القائمة مش اختبار كلمات مرور — الاختبار الفعلي محتاج أداة تخمين على نظام مصرّح لك بيه، واستخدامها على أنظمة غيرك مخالف للقانون.</p>
+          <a class="t-open" href="wordlist-generator.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="gen" data-key="مولّد قواعد hashcat ولّد ملف قواعد hashcat من التعديلات اللي تختارها، مع شرح كل قاعدة وسطر جاهز للاستخدام في مراجعة كلمات المرور. hashcat قواعد rules كسر كلمات مرور">
+        <div class="t-head"><h3>مولّد قواعد hashcat<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">ولّد ملف قواعد hashcat من التعديلات اللي تختارها، مع شرح كل قاعدة وسطر جاهز للاستخدام في مراجعة كلمات المرور.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيبني قواعد hashcat القياسية من اختياراتك: أول حرف كبير (c)، كل الحروف كبيرة (u)، صغيرة (l)، قلب الحروف (t)، عكس الكلمة (r)، تكرار (d)، استبدال حرف (s)، إضافة حرف في النهاية ($) أو البداية (^)، إضافة سنة، وإضافة رقم تسلسلي. وبيعرض القاعدة وشرحها وملف قواعد كامل جاهز للتنزيل.</p>
+          <p><b>إمتى تستخدمها:</b> لما تجهّز اختبار قوة كلمات مرور على نظام بتملكه، أو تشرح لفريقك ليه كلمة مرور بسيطة بتتكسر في دقايق.</p>
+          <p><b>حدودها:</b> الملف بيشتغل مع hashcat على أجهزة GPU. الاختبار الفعلي محتاج تفويض مكتوب، واستخدامه على أنظمة غيرك مخالف. القواعد مش بتضمن كسر أي كلمة — بتوسّع قائمة الكلمات بس.</p>
+          <a class="t-open" href="hashcat-rules.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="gen" data-key="مولّد قاعدة YARA اكتب اسم القاعدة والسلاسل النصية والأداة تطلّع قاعدة YARA سليمة الصياغة مع البيانات الوصفية والشرط. yara قاعدة كشف برمجيات خبيثة strings">
+        <div class="t-head"><h3>مولّد قاعدة YARA<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">اكتب اسم القاعدة والسلاسل النصية والأداة تطلّع قاعدة YARA سليمة الصياغة مع البيانات الوصفية والشرط.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيبني قاعدة YARA كاملة: اسم القاعدة، البيانات الوصفية (المؤلف والتاريخ والوصف)، قسم strings مع كل نص أو regex أو hex، وقسم condition (كل السلاسل أو أي سلسلة أو عدد محدد)، مع فحص أساسي للصياغة وتنبيه على الأسماء غير الصالحة والسلاسل القصيرة جدًا.</p>
+          <p><b>إمتى تستخدمها:</b> لما تلاقي ملف مشبوه وتحتاج قاعدة تفحص بيها سيرفراتك أو عينات تانية، أو تجهّز قواعد فريق الاستجابة للحوادث.</p>
+          <p><b>حدودها:</b> الأداة بتولّد نص القاعدة بس ومش بتشغّلها. القاعدة مش متجرّبة على عينة حقيقية هنا — السلاسل القصيرة أو العامة هتطلع إيجابيات كاذبة كتير.</p>
+          <a class="t-open" href="yara-generator.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="gen" data-key="مولّد قاعدة Sigma ابنِ قاعدة Sigma للكشف في اللوجات من مصدر اللوج والحقل والقيم، جاهزة لتحويلها لـSplunk أو Elastic. sigma siem كشف قواعد yaml splunk elastic">
+        <div class="t-head"><h3>مولّد قاعدة Sigma<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">ابنِ قاعدة Sigma للكشف في اللوجات من مصدر اللوج والحقل والقيم، جاهزة لتحويلها لـSplunk أو Elastic.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيبني قاعدة Sigma بصيغة YAML: العنوان والمعرّف والتاريخ والمستوى، وقسم logsource (الفئة والمنتج والخدمة)، وقسم detection بالحقل والقيم وخيار contains/endswith/startswith، وقسم condition وfalsepositives. وبيتحقق من المسافات البادئة اللي YAML بيكسر بيها.</p>
+          <p><b>إمتى تستخدمها:</b> لما تحتاج قاعدة كشف قابلة للنقل بين أنظمة SIEM، أو تجهّز حزمة قواعد لفريق SOC بيستخدم Splunk وElastic.</p>
+          <p><b>حدودها:</b> الأداة بتولّد الصياغة بس ومش بتتحقق إن القاعدة بتشتغل في SIEM معين. القيم لازم تطابق أسماء الحقول الحقيقية عندك، والقاعدة محتاجة تجربة على لوجات فعلية قبل الاعتماد عليها.</p>
+          <a class="t-open" href="sigma-generator.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="gen" data-key="مولّد ملف security.txt ولّد ملف security.txt بمعيار RFC 9116 عشان الباحثين الأمنيين يعرفوا يوصلوا لك إزاي قبل ما ينشروا ثغرة. security.txt rfc 9116 افصاح مسؤول باحث امني">
+        <div class="t-head"><h3>مولّد ملف security.txt<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">ولّد ملف security.txt بمعيار RFC 9116 عشان الباحثين الأمنيين يعرفوا يوصلوا لك إزاي قبل ما ينشروا ثغرة.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيبني ملف security.txt بالحقول الرسمية: Contact (إجباري)، Expires، Encryption، Acknowledgments، Preferred-Languages، Canonical، Policy. وبيتحقق من الصيغة: لازم Contact واحد على الأقل، وExpires بصيغة ISO 8601 ومش بعيد أكتر من سنة، وبيقولك مكان الملف بالظبط على موقعك.</p>
+          <p><b>إمتى تستخدمها:</b> لما تطلق موقع أو خدمة، أو تستلم بلاغ ثغرة على قناة غلط، أو تجهّز موقعك لبرنامج إفصاح مسؤول.</p>
+          <p><b>حدودها:</b> الملف لازم يتحط على المسار /.well-known/security.txt على الموقع نفسه ويبقى متاح عبر HTTPS. الأداة بتولّد النص بس ومش بترفعه، والـExpires لازم تحدّثه قبل ما يعدي.</p>
+          <a class="t-open" href="securitytxt-generator.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="daily" data-key="مولّد سياسة كلمات المرور اختار القواعد اللي تناسبك والأداة تكتب سياسة كلمات مرور عربية كاملة + تعبير نمطي يطبّقها + حساب الإنتروبيا. سياسة كلمة مرور policy password إنتروبيا regex">
+        <div class="t-head"><h3>مولّد سياسة كلمات المرور<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">اختار القواعد اللي تناسبك والأداة تكتب سياسة كلمات مرور عربية كاملة + تعبير نمطي يطبّقها + حساب الإنتروبيا.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيبني وثيقة سياسة كلمات مرور بالعربي من اختياراتك: أقل طول، أنواع الحروف المطلوبة، مدة الصلاحية، منع إعادة الاستخدام، القفل بعد محاولات فاشلة، والمصادقة الثنائية. وبيولّد تعبير نمطي (regex) جاهز للمطورين + جدول الإنتروبيا المطلوبة وزمن الكسر التقديري.</p>
+          <p><b>إمتى تستخدمها:</b> لما تجهّز سياسة أمن معلومات لشركة أو عميل، أو تكتب متطلبات كلمة المرور في تطبيق ومحتاج صياغة واضحة وقاعدة قابلة للتنفيذ.</p>
+          <p><b>حدودها:</b> السياسة نص إرشادي جاهز للتعديل، مش استشارة قانونية أو شهادة امتثال. قواعد الطول والإنتروبيا هي الأهم عمليًا؛ التعقيد الإجباري لوحده مش بيحمي من التخمين.</p>
+          <a class="t-open" href="password-policy-builder.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="daily" data-key="محلل ملف منطقة DNS الصق ملف zone والأداة تفكّه لسجلات منظمة وتتحقق من الصياغة وتطلع عدّ لكل نوع سجل. dns zone منطقة سجلات محلل bind">
+        <div class="t-head"><h3>محلل ملف منطقة DNS<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">الصق ملف zone والأداة تفكّه لسجلات منظمة وتتحقق من الصياغة وتطلع عدّ لكل نوع سجل.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيقرأ ملف منطقة DNS نصيًا ويفك كل سجل: الاسم والنوع والـTTL والقيمة (A وAAAA وCNAME وMX وTXT وNS وSRV وCAA وPTR)، وبيتحقق من صحة العناوين والقيم، ويطلع جدول بعدد كل نوع وأخطاء بالسطر ورقمه، وتصدير JSON.</p>
+          <p><b>إمتى تستخدمها:</b> قبل ما ترفع zone لمزوّد DNS جديد، أو تراجع ملف قديم وتتأكد إن مفيش سجل مكسور، أو توثّق إعدادات دومين عميل.</p>
+          <p><b>حدودها:</b> محلل نصي للنوع الشائع — مش بيفهم كل امتدادات المزوّدين ($GENERATE و$INCLUDE وبعض صيغ TXT المعقدة) ومش بيتحقق من السجلات فعليًا على DNS.</p>
+          <a class="t-open" href="dns-zone-parser.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="daily" data-key="تنسيق وفحص JSON نسّق JSON أو صغّره أو رتّب مفاتيحه، وافحص صحته، واستخرج قيمة بمسار زي data.users[0].name. json تنسيق فحص minify استخراج مسار">
+        <div class="t-head"><h3>تنسيق وفحص JSON<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">نسّق JSON أو صغّره أو رتّب مفاتيحه، وافحص صحته، واستخرج قيمة بمسار زي data.users[0].name.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيتحقق من صحة JSON وبيعرض الخطأ ورقم السطر لو فيه غلط، وبيتنسّق بمسافات 2 أو 4، ويصغّر، ويرتّب المفاتيح أبجديًا، ويفك أو يعمل escape للنص، ويستخرج قيمة بمسار نقطي مع المصفوفات، وبيعرض إحصائيات: عدد المفاتيح والعمق والحجم.</p>
+          <p><b>إمتى تستخدمها:</b> لما ترجع من API بـJSON ملخبط أو فيه خطأ ومش عارف فين، أو تحتاج تستخرج قيمة واحدة من رد كبير.</p>
+          <p><b>حدودها:</b> بيشتغل على JSON قياسي. ملفات JSONL (كائن في كل سطر) محتاجة تحويلها الأول، والأرقام الكبيرة جدًا بتتحول لدقة JavaScript.</p>
+          <a class="t-open" href="json-tool.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="daily" data-key="اختبار التعبيرات النمطية جرّب أي تعبير نمطي على نص حقيقي، شوف المطابقات ملوّنة، والمجموعات، واستبدال مباشر — مع مكتبة أنماط جاهزة. regex تعبير نمطي اختبار replace مطابقة">
+        <div class="t-head"><h3>اختبار التعبيرات النمطية<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">جرّب أي تعبير نمطي على نص حقيقي، شوف المطابقات ملوّنة، والمجموعات، واستبدال مباشر — مع مكتبة أنماط جاهزة.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيشغّل التعبير النمطي بأعلام g وi وm وs على النص اللي بتكتبه، ويعرض كل مطابقة بموضعها والمجموعات الملتقطة فيها، ويحسب عدد المطابقات، وبيعرض نتيجة الاستبدال (replace) بالصيغة اللي تحددها. وفيه مكتبة أنماط شائعة جاهزة (إيميل، IP، URL، رقم مصري، تاريخ، هاش) بضغطة.</p>
+          <p><b>إمتى تستخدمها:</b> لما تكتب قاعدة تحقق في تطبيق وتحتاج تختبرها على بيانات حقيقية قبل ما تنشرها، أو تفك تعبير نمطي موجود في كود حد تاني.</p>
+          <p><b>حدودها:</b> المحرك هو محرك JavaScript (مش PCRE ولا RE2)، فبعض الصيغ زي (?&lt;name&gt;) مدعومة و(?P&lt;name&gt;) لأ. التعبيرات الكارثية (catastrophic backtracking) ممكن تعلّق الصفحة — الأداة بتحذّر لو النص طويل والتعبير فيه تكرار متداخل.</p>
+          <a class="t-open" href="regex-tester.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="daily" data-key="مقارنة نصين (Diff) قارن نسختين من نص أو كود وشوف السطور اللي اتضافت واللي اتشالت واللي اتغيرت، بترتيب واضح. diff مقارنة نصين فرق سطور">
+        <div class="t-head"><h3>مقارنة نصين (Diff)<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">قارن نسختين من نص أو كود وشوف السطور اللي اتضافت واللي اتشالت واللي اتغيرت، بترتيب واضح.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيحسب أطول تسلسل مشترك (LCS) بين النصين ويعرض الفرق سطر بسطر: سطور مشتركة، سطور اتشالت (−)، سطور اتضافت (+)، مع عدّاد لكل نوع ونسبة التغيير، وإمكانية تجاهل المسافات الزايدة والفرق في حالة الحروف.</p>
+          <p><b>إمتى تستخدمها:</b> لما تقارن نسختين من ملف إعدادات أو سياسة، أو تراجع تعديلات حد بعتلك ملف جديد، أو تتأكد إن تعديلك ما غيّرش حاجة تانية.</p>
+          <p><b>حدودها:</b> المقارنة على مستوى السطر مش الحرف، والملفات الكبيرة جدًا (أكتر من 2000 سطر) هتبطّأ الصفحة. مش بديل عن git diff في المشاريع الكبيرة.</p>
+          <a class="t-open" href="text-diff.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="daily" data-key="محوّل أنظمة العدّ حوّل أي رقم بين الثنائي والثماني والعشري والست عشري وقاعدة 36، وشوف البتات والحروف المقابلة وتمثيل IPv4. تحويل أنظمة العد hex binary decimal octal ipv4">
+        <div class="t-head"><h3>محوّل أنظمة العدّ<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">حوّل أي رقم بين الثنائي والثماني والعشري والست عشري وقاعدة 36، وشوف البتات والحروف المقابلة وتمثيل IPv4.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بياخد قيمة وقاعدتها ويطلعها في كل الأنظمة (2 و8 و10 و16 و36)، مع عدد البتات والبايتات المطلوبة، وتحويل IPv4 إلى رقم صحيح وبالعكس، وتمثيل الحروف ASCII/Unicode للقيمة، ونسخة بالبايتات الصغيرة (little endian).</p>
+          <p><b>إمتى تستخدمها:</b> لما تحلل بايتات في ملف أو حزمة شبكة، أو تحوّل رقم منفذ أو عنوان IP لصيغة تانية، أو تفك قيمة hex في كود.</p>
+          <p><b>حدودها:</b> الأرقام الكبيرة جدًا (أكتر من 64 بت) بتتحول لدقة أقل شوية بسبب JavaScript. القيم السالبة مش مدعومة في كل الأنظمة.</p>
+          <a class="t-open" href="base-converter.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="daily" data-key="محوّل الطوابع الزمنية حوّل Unix timestamp أو تاريخ ISO إلى صيغ متعددة: UTC، وتوقيت القاهرة، والنسبي (منذ كام يوم)، ويوم الأسبوع بالعربي. timestamp تاريخ وقت unix epoch تحويل">
+        <div class="t-head"><h3>محوّل الطوابع الزمنية<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">حوّل Unix timestamp أو تاريخ ISO إلى صيغ متعددة: UTC، وتوقيت القاهرة، والنسبي (منذ كام يوم)، ويوم الأسبوع بالعربي.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بياخد قيمة (ثواني Unix أو مللي ثواني أو تاريخ ISO أو تاريخ مقروء) ويعرض: UTC وISO 8601 وتوقيت القاهرة وتوقيت جهازك، ويوم الأسبوع والتاريخ بالعربي، والفرق النسبي عن دلوقتي، والطابع الزمني بكل الصيغ. وفيه وضع دفعي: سطر لكل طابع في اللوج وتحويلهم كلهم جدول واحد.</p>
+          <p><b>إمتى تستخدمها:</b> لما تشوف timestamp في لوج أو JWT أو قاعدة بيانات وتحب تعرف الوقت الحقيقي بتوقيتك، أو تحوّل تواريخ تقرير لطوابع للمقارنة.</p>
+          <p><b>حدودها:</b> توقيت القاهرة محسوب بقواعد المنطقة الزمنية في متصفحك (بتشمل التوقيت الصيفي المصري). التواريخ قبل 1970 أو بعد 2100 ممكن تطلع بفروق صغيرة في المتصفحات القديمة.</p>
+          <a class="t-open" href="timestamp-tool.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="daily" data-key="أدوات النصوص العربية نظّف نص أو لوج: شيل التكرار والفراغات والسطور الفاضية، رتّب، وحّد الحروف العربية، واستخرج الإيميلات والروابط والأرقام. نص عربي تنظيف تكرار ترتيب استخراج إيميل روابط تشكيل">
+        <div class="t-head"><h3>أدوات النصوص العربية<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">نظّف نص أو لوج: شيل التكرار والفراغات والسطور الفاضية، رتّب، وحّد الحروف العربية، واستخرج الإيميلات والروابط والأرقام.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيشتغل على أي نص: حذف السطور المكررة، حذف الفاضي، تقليم المسافات، ترتيب أبجدي، عكس الترتيب، تحويل الحالة، إزالة التشكيل العربي، توحيد الألف والياء والتاء المربوطة، حذف الحروف المخفية، واستخراج كل الإيميلات أو الروابط أو أرقام الموبايل أو عناوين IP الموجودة، مع إحصائيات الحروف والكلمات والسطور.</p>
+          <p><b>إمتى تستخدمها:</b> لما تظبط قائمة أسماء أو دومينات، أو تنظّف نص عربي متلخبط من تشكيل وحروف مش موحدة، أو تستخرج كل الروابط من نص طويل.</p>
+          <p><b>حدودها:</b> العمليات نصية بحتة بدون ذكاء لغوي: توحيد الهمزات اختياري وممكن يغيّر معنى في حالات نادرة (زي القرآن والشعر). الأداة مش بتترجم ولا بتدقق إملائي.</p>
+          <a class="t-open" href="text-tools.html">افتح الأداة ←</a>
+        </div>
+      </article>
+      <article class="tcard own" data-cat="daily" data-key="محلل User-Agent الصق أي User-Agent واعرف المتصفح ونظام التشغيل ونوع الجهاز، وهل هو بوت أو أداة سطر أوامر — لقيمة واحدة أو قائمة. user agent محلل متصفح بوت لوج زوار">
+        <div class="t-head"><h3>محلل User-Agent<span>Mr Network</span></h3><button class="det" type="button" aria-expanded="false">التفاصيل</button></div>
+        <p class="t-one">الصق أي User-Agent واعرف المتصفح ونظام التشغيل ونوع الجهاز، وهل هو بوت أو أداة سطر أوامر — لقيمة واحدة أو قائمة.</p>
+        <div class="t-body" hidden>
+          <p><b>بتعمل إيه:</b> بيحلل نص User-Agent ويستخرج المتصفح وإصداره، محرك العرض، نظام التشغيل وإصداره، نوع الجهاز (موبايل/تابلت/كمبيوتر)، وهل النص بتاع بوت أو أداة أمنية أو مكتبة HTTP. وبيشتغل على قائمة كاملة في وضع الجدول، وبيحسب توزيع المتصفحات.</p>
+          <p><b>إمتى تستخدمها:</b> لما تحلل لوج ويب وتعرف نسبة الموبايل، أو تكتشف بوتات في الزيارات، أو تراجع وكيل مستخدم غريب بيحاول يتنكر.</p>
+          <p><b>حدودها:</b> التحليل بقواعد مبنية على بصمات معروفة، والـUser-Agent نص بيقدر أي حد يزوّره — النتيجة وصف للنص مش إثبات للجهاز. المتصفحات الجديدة أو الأدوات النادرة ممكن تطلع «غير معروف».</p>
+          <a class="t-open" href="user-agent-parser.html">افتح الأداة ←</a>
+        </div>
+      </article>
+  </div>
+  <div class="empty" id="empty" hidden>مفيش أداة بالاسم ده. جرّب كلمة تانية.</div>
+</main>
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script>
+const CATNAME = {"crypto": "تشفير وترميز", "network": "شبكات", "osint": "استخبارات مفتوحة", "analysis": "تحليل", "gen": "مولّدات", "daily": "أدوات يومية"};
+const cards=[...document.querySelectorAll('#grid article')];
+const search=document.getElementById('search');
+const countEl=document.getElementById('count');
+const emptyEl=document.getElementById('empty');
+let cat='all';
+function apply(){
+  const q=search.value.trim().toLowerCase();
+  let shown=0;
+  cards.forEach(c=>{
+    const okCat=cat==='all'||c.dataset.cat===cat;
+    const okQ=!q||c.dataset.key.toLowerCase().includes(q);
+    const vis=okCat&&okQ;
+    c.style.display=vis?'':'none';
+    if(vis) shown++;
+  });
+  countEl.textContent=shown+' أداة'+(cat==='all'?'':' في '+CATNAME[cat]);
+  emptyEl.hidden=shown!==0;
+}
+search.addEventListener('input',apply);
+document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+  ch.classList.add('active'); cat=ch.dataset.cat; apply();
+}));
+document.querySelectorAll('.det').forEach(b=>b.addEventListener('click',()=>{
+  const body=b.closest('.tcard').querySelector('.t-body');
+  const open=body.hidden;
+  body.hidden=!open;
+  b.textContent=open?'إخفاء':'التفاصيل';
+  b.setAttribute('aria-expanded',open?'true':'false');
+}));
+apply();
+</script>
+</body>
+</html>

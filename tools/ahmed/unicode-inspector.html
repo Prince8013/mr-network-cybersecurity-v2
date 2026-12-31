@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كاشف الحروف المخفية والمتشابهة — Mr Network Cybersecurity</title>
+<meta name="description" content="اعرض كل حرف في النص بكوده Unicode واكشف الحروف المخفية وحروف التحكم والحروف اللي بتشبه حروف تانية.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/unicode-inspector.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/unicode-inspector.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="كاشف الحروف المخفية والمتشابهة — Mr Network Cybersecurity">
+<meta property="og:description" content="اعرض كل حرف في النص بكوده Unicode واكشف الحروف المخفية وحروف التحكم والحروف اللي بتشبه حروف تانية.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="كاشف الحروف المخفية والمتشابهة — Mr Network Cybersecurity">
+<meta name="twitter:description" content="اعرض كل حرف في النص بكوده Unicode واكشف الحروف المخفية وحروف التحكم والحروف اللي بتشبه حروف تانية.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">تحليل · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>كاشف الحروف المخفية والمتشابهة</h1>
+    <p>اعرض كل حرف في النص بكوده Unicode واكشف الحروف المخفية وحروف التحكم والحروف اللي بتشبه حروف تانية.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <label class="fl" for="txt">النص</label>
+  <textarea class="f" id="txt" style="min-height:120px">ahmed​ali (فيها حرف مخفي)</textarea>
+  <div class="btn-row"><button id="run" class="big">افحص الحروف</button><button class="ghost" id="copy" type="button">نسخ النص النضيف</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — الملف اللي بتختاره بيتقرأ محليًا وعمره ما بيطلع من جهازك.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+var CONFUSE = { 'а': 'a', 'е': 'e', 'о': 'o', 'р': 'p', 'с': 'c', 'у': 'y', 'х': 'x', 'і': 'i', 'ѕ': 's', 'ј': 'j', 'ԁ': 'd', 'ԛ': 'q', 'ԝ': 'w', 'А': 'A', 'В': 'B', 'Е': 'E', 'К': 'K', 'М': 'M', 'Н': 'H', 'О': 'O', 'Р': 'P', 'С': 'C', 'Т': 'T', 'У': 'Y', 'Х': 'X', 'І': 'I', 'Ј': 'J', 'Ѕ': 'S', 'ο': 'o', 'α': 'a', 'ν': 'v', 'ι': 'i', 'κ': 'k', 'ρ': 'p', 'τ': 't', 'υ': 'u', 'Ο': 'O', 'Α': 'A', 'Β': 'B', 'Ε': 'E', 'Ζ': 'Z', 'Η': 'H', 'Ι': 'I', 'Κ': 'K', 'Μ': 'M', 'Ν': 'N', 'Ρ': 'P', 'Τ': 'T', 'Υ': 'Y', 'Χ': 'X' };
+var clean = '';
+
+function kind(cp) {
+  if ((cp >= 0x200B && cp <= 0x200F) || cp === 0xFEFF || cp === 0x2060 || (cp >= 0x2061 && cp <= 0x2064) || cp === 0x180E) return 'حرف مخفي (صفر عرض)';
+  if ((cp >= 0x202A && cp <= 0x202E) || (cp >= 0x2066 && cp <= 0x2069)) return 'تحكم باتجاه النص (bidi)';
+  if (cp < 0x20 || cp === 0x7F || (cp >= 0x80 && cp <= 0x9F)) return 'حرف تحكم';
+  if (cp === 0x00A0) return 'مسافة غير قابلة للكسر';
+  if (cp >= 0x0300 && cp <= 0x036F) return 'علامة تشكيل';
+  return '';
+}
+
+function run() {
+  var t = $('txt').value;
+  if (!t) throw new Error('اكتب نص الأول');
+  var rows = [], hidden = 0, bidi = 0, ctrl = 0, conf = 0;
+  var chars = Array.from(t);
+  chars.forEach(function (ch, i) {
+    var cp = ch.codePointAt(0);
+    var k = kind(cp);
+    var isConf = CONFUSE[ch];
+    var tag = k || (isConf ? 'شبيه بحرف لاتيني (' + isConf + ')' : '');
+    if (k.indexOf('مخفي') >= 0) hidden++;
+    if (k.indexOf('bidi') >= 0) bidi++;
+    if (k.indexOf('تحكم') >= 0) ctrl++;
+    if (isConf) conf++;
+    if (tag || i < 80) {
+      rows.push({ cells: [String(i + 1), ch === ' ' ? '␠' : ch, 'U+' + ('000' + cp.toString(16).toUpperCase()).slice(-4), tag || 'عادي'], cls: tag ? 'warn' : '' });
+    }
+    if (!k && !isConf) clean += ch;
+  });
+  var summary = [];
+  if (hidden) summary.push(hidden + ' حرف مخفي');
+  if (bidi) summary.push(bidi + ' حرف تحكم باتجاه');
+  if (ctrl) summary.push(ctrl + ' حرف تحكم');
+  if (conf) summary.push(conf + ' حرف متشابه');
+  $('out').innerHTML = '<div class="mn-panel"><h3>' + (summary.length ? '⚠ ' + summary.join(' · ') : '✔ مفيش حروف مخفية') + '</h3>' +
+    E.kv([['عدد الحروف', String(chars.length)], ['البايتات في UTF-8', String(new TextEncoder().encode(t).length)], ['الحروف المطبوعة', String(rows.length)]]) +
+    (summary.length ? E.warn('الحروف دي مش بتتشاف بالعين. بتستخدم في إخفاء تعليمات جوه نص، أو تزوير اسم مستخدم أو دومين.') : '') +
+    E.table(['#', 'الحرف', 'الكود', 'التصنيف'], rows.slice(0, 300)) +
+    (rows.length > 300 ? '<p class="mn-note">معروض أول 300 حرف بس.</p>' : '') +
+    '<p class="mn-note"><b>النص النضيف:</b></p><pre class="mn-pre" id="res">' + E.esc(clean) + '</pre></div>';
+}
+$('run').onclick = E.wrap($('run'), run);
+$('copy').onclick = function () { if (clean) E.copy(clean, $('copy')); };
+E.state('idle');
+</script>
+</body>
+</html>

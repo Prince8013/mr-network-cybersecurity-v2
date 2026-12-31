@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مولّد قوائم كلمات للمراجعة — Mr Network Cybersecurity</title>
+<meta name="description" content="ولّد قائمة كلمات مبنية على بيانات مشروعك (اسم، شركة، سنوات، كلمات) لتجربة قوة كلمات المرور على أنظمتك.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/wordlist-generator.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/wordlist-generator.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="مولّد قوائم كلمات للمراجعة — Mr Network Cybersecurity">
+<meta property="og:description" content="ولّد قائمة كلمات مبنية على بيانات مشروعك (اسم، شركة، سنوات، كلمات) لتجربة قوة كلمات المرور على أنظمتك.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مولّد قوائم كلمات للمراجعة — Mr Network Cybersecurity">
+<meta name="twitter:description" content="ولّد قائمة كلمات مبنية على بيانات مشروعك (اسم، شركة، سنوات، كلمات) لتجربة قوة كلمات المرور على أنظمتك.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">مولّدات · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>مولّد قوائم كلمات للمراجعة</h1>
+    <p>ولّد قائمة كلمات مبنية على بيانات مشروعك (اسم، شركة، سنوات، كلمات) لتجربة قوة كلمات المرور على أنظمتك.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <div class="mn-inline">
+    <div><label class="fl" for="kw">الكلمات الأساسية (مفصولة بفاصلة)</label>
+      <input type="text" class="f" id="kw" value="ahmed,hamdi,mrnetwork" style="direction:ltr;text-align:left" autocomplete="off"></div>
+    <div><label class="fl" for="years">السنوات (نطاق أو قائمة)</label>
+      <input type="text" class="f" id="years" value="1987-1995,2024" style="direction:ltr;text-align:left" autocomplete="off"></div>
+  </div>
+  <div class="mn-inline" style="margin-top:12px">
+    <div><label class="fl" for="seps">الفواصل</label>
+      <input type="text" class="f" id="seps" value=",_ ,." style="direction:ltr;text-align:left" autocomplete="off"></div>
+    <div><label class="fl" for="suffix">رموز في النهاية</label>
+      <input type="text" class="f" id="suffix" value="!,@,#" style="direction:ltr;text-align:left" autocomplete="off"></div>
+    <div><label class="fl" for="max">أقصى عدد</label>
+      <input type="text" class="f" id="max" value="50000" inputmode="numeric" style="direction:ltr;text-align:left"></div>
+  </div>
+  <div style="margin-top:12px;font-size:.85rem;line-height:2.2;color:rgba(200,223,240,.8)">
+    <label><input type="checkbox" id="cap" checked> أول حرف كبير</label> ·
+    <label><input type="checkbox" id="up"> كل الحروف كبيرة</label> ·
+    <label><input type="checkbox" id="leet" checked> استبدالات شائعة (a→@ o→0 e→3 i→1 s→$)</label> ·
+    <label><input type="checkbox" id="sufdigits"> أرقام 0-99 في النهاية</label>
+  </div>
+  <div class="btn-row"><button id="run" class="big">ولّد القائمة</button><button class="ghost" id="dl" type="button">تنزيل TXT</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — مفيش أي بيانات بتتبعت لأي سيرفر، ومفيش تسجيل ولا كوكيز.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+var list = [];
+
+function expandYears(v) {
+  var out = [];
+  v.split(',').map(function (s) { return s.trim(); }).filter(Boolean).forEach(function (p) {
+    var m = p.match(/^(\d{4})\s*-\s*(\d{4})$/);
+    if (m) { for (var y = parseInt(m[1], 10); y <= parseInt(m[2], 10) && out.length < 200; y++) out.push(String(y)); }
+    else if (/^\d{2,4}$/.test(p)) out.push(p);
+  });
+  return out;
+}
+function leet(w) {
+  var map = { a: '@', o: '0', e: '3', i: '1', s: '$' };
+  var out = [];
+  var arr = w.split('');
+  var variants = 1 << Math.min(arr.length, 5);
+  for (var mask = 0; mask < Math.min(variants, 16); mask++) {
+    var s = '', bit = 0;
+    for (var i = 0; i < arr.length; i++) {
+      var c = arr[i];
+      if (map[c] && bit < 5 && (mask & (1 << bit))) { s += map[c]; bit++; }
+      else s += c;
+    }
+    out.push(s);
+  }
+  return out.filter(function (x, i) { return out.indexOf(x) === i; });
+}
+
+function run() {
+  var kws = $('kw').value.split(',').map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean);
+  if (!kws.length) throw new Error('اكتب كلمة أساسية واحدة على الأقل');
+  var years = expandYears($('years').value);
+  var seps = $('seps').value.split('').filter(function (c) { return c.trim(); });
+  if (!seps.length) seps = [''];
+  var suffix = $('suffix').value.split('').filter(function (c) { return c.trim(); });
+  var cap = $('cap').checked, up = $('up').checked, leetOn = $('leet').checked, dig = $('sufdigits').checked;
+  var max = parseInt($('max').value, 10) || 50000;
+  var set = Object.create(null);
+
+  function add(w) { if (w && w.length >= 4 && w.length <= 40) set[w] = 1; }
+
+  kws.forEach(function (k) {
+    var bases = leetOn ? leet(k) : [k];
+    bases.forEach(function (b) {
+      var forms = [b, b.toUpperCase()];
+      if (cap) forms.push(b.charAt(0).toUpperCase() + b.slice(1));
+      forms.forEach(function (f) {
+        add(f);
+        years.forEach(function (y) {
+          seps.forEach(function (s) { add(f + s + y); add(y + s + f); });
+        });
+        if (dig) for (var d = 0; d < 100; d++) add(f + d);
+        suffix.forEach(function (s) { add(f + s); });
+        years.forEach(function (y) { suffix.forEach(function (s) { add(f + y + s); add(f.charAt(0).toUpperCase() + f.slice(1) + y + s); }); });
+      });
+    });
+  });
+  list = Object.keys(set);
+  var truncated = false;
+  if (list.length > max) { list = list.slice(0, max); truncated = true; }
+  if (!list.length) throw new Error('مفيش كلمات اتولدت — جرّب كلمات أطول أو فعّل خيارات أكتر');
+  $('out').innerHTML = '<div class="mn-panel"><h3>' + list.length.toLocaleString('en-US') + ' كلمة</h3>' +
+    E.kv([['عدد الكلمات الأساسية', String(kws.length)], ['السنوات', years.join(', ') || '—'], ['أقصى عدد مسموح', max.toLocaleString('en-US')]]) +
+    (truncated ? E.warn('القائمة اتقصّت عند الحد الأقصى. قلّل الخيارات أو زوّد الحد.') : '') +
+    '<pre class="mn-pre" id="res">' + E.esc(list.slice(0, 200).join('\n')) + (list.length > 200 ? '\n… (' + (list.length - 200) + ' سطر كمان)' : '') + '</pre>' +
+    '<p class="mn-note">للاستخدام على أنظمتك أو بإذن مكتوب من صاحبها فقط.</p></div>';
+}
+$('run').onclick = E.wrap($('run'), run);
+$('dl').onclick = function () { if (list.length) E.download('wordlist-' + list.length + '.txt', list.join('\n')); };
+E.state('idle');
+</script>
+</body>
+</html>

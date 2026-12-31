@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قياس عشوائية الملف (Entropy) — Mr Network Cybersecurity</title>
+<meta name="description" content="قس إنتروبيا أي ملف محلي واعرف هل محتواه عادي ولا مضغوط/مشفّر/مضغوط بحزمة — برسم لكل كيلوبايت.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/file-entropy.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/file-entropy.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="قياس عشوائية الملف (Entropy) — Mr Network Cybersecurity">
+<meta property="og:description" content="قس إنتروبيا أي ملف محلي واعرف هل محتواه عادي ولا مضغوط/مشفّر/مضغوط بحزمة — برسم لكل كيلوبايت.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="قياس عشوائية الملف (Entropy) — Mr Network Cybersecurity">
+<meta name="twitter:description" content="قس إنتروبيا أي ملف محلي واعرف هل محتواه عادي ولا مضغوط/مشفّر/مضغوط بحزمة — برسم لكل كيلوبايت.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">تحليل · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>قياس عشوائية الملف (Entropy)</h1>
+    <p>قس إنتروبيا أي ملف محلي واعرف هل محتواه عادي ولا مضغوط/مشفّر/مضغوط بحزمة — برسم لكل كيلوبايت.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <label class="fl" for="file">الملف (أول 4 ميجابايت)</label>
+  <input type="file" id="file" class="f" style="padding:10px">
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — الملف اللي بتختاره بيتقرأ محليًا وعمره ما بيطلع من جهازك.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+
+function entropy(bytes) {
+  var counts = new Array(256).fill(0);
+  for (var i = 0; i < bytes.length; i++) counts[bytes[i]]++;
+  var e = 0;
+  for (var j = 0; j < 256; j++) {
+    if (!counts[j]) continue;
+    var p = counts[j] / bytes.length;
+    e -= p * Math.log2(p);
+  }
+  return { e: e, counts: counts };
+}
+
+async function handle(file) {
+  if (!file) throw new Error('اختار ملف');
+  var buf = await file.slice(0, 4 * 1024 * 1024).arrayBuffer();
+  var b = new Uint8Array(buf);
+  if (!b.length) throw new Error('الملف فاضي');
+  var all = entropy(b);
+  var blockSize = 1024, blocks = [];
+  for (var i = 0; i < b.length; i += blockSize) blocks.push(entropy(b.subarray(i, Math.min(i + blockSize, b.length))).e);
+  var avgBlock = blocks.reduce(function (s, x) { return s + x; }, 0) / blocks.length;
+  var verdict, cls;
+  if (all.e > 7.5) { verdict = 'محتوى مضغوط أو مشفّر (إنتروبيا عالية جدًا)'; cls = 'warn'; }
+  else if (all.e > 6.5) { verdict = 'بيانات كثيفة — مضغوطة جزئيًا أو وسائط'; cls = ''; }
+  else if (all.e > 4) { verdict = 'محتوى عادي (نص/كود/بيانات منظمة)'; cls = 'ok'; }
+  else { verdict = 'محتوى متكرر جدًا — نص بسيط أو بيانات مملوءة'; cls = 'ok'; }
+  var bars = blocks.slice(0, 300).map(function (v) {
+    var h = Math.round((v / 8) * 100);
+    var col = v > 7.5 ? '#ff3c5a' : v > 6.5 ? '#ffcf6b' : '#00ff88';
+    return '<i style="display:block;flex:1;min-width:2px;height:' + h + '%;background:' + col + '"></i>';
+  }).join('');
+  var top = Array.from(all.counts).map(function (c, i) { return [i, c]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 5);
+  var rows = [
+    ['الملف', file.name],
+    ['الحجم المقروء', E.fmtBytes(b.length)],
+    ['إنتروبيا الملف', all.e.toFixed(3) + ' من 8'],
+    ['متوسط المقاطع', avgBlock.toFixed(3)],
+    ['عدد المقاطع', String(blocks.length)],
+    ['الحكم', verdict]
+  ];
+  $('out').innerHTML = '<div class="mn-panel"><h3>' + E.esc(file.name) + '</h3>' + E.kv(rows) +
+    '<p class="mn-note" style="margin-top:14px"><b>توزيع الإنتروبيا على المقاطع (كل مقطع 1 ك.ب):</b></p>' +
+    '<div style="display:flex;align-items:flex-end;gap:1px;height:110px;background:#04101c;border:1px solid var(--border);padding:6px">' + bars + '</div>' +
+    E.table(['البايت', 'التكرار', 'النسبة'], top.map(function (t) {
+      return ['0x' + ('0' + t[0].toString(16)).slice(-2).toUpperCase(), String(t[1]), (t[1] / b.length * 100).toFixed(2) + '%'];
+    })) +
+    '<p class="mn-note">إنتروبيا عالية = مضغوط/مشفّر. ده مؤشر إحصائي مش حكم — الصور والفيديوهات والمضغوطات كلها عالية بطبيعتها.</p></div>';
+}
+
+$('file').onchange = E.wrap(null, function () { return handle($('file').files[0]); });
+E.state('idle');
+</script>
+</body>
+</html>

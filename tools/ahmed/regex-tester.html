@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار التعبيرات النمطية — Mr Network Cybersecurity</title>
+<meta name="description" content="جرّب أي تعبير نمطي على نص حقيقي، شوف المطابقات ملوّنة، والمجموعات، واستبدال مباشر — مع مكتبة أنماط جاهزة.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/regex-tester.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/regex-tester.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="اختبار التعبيرات النمطية — Mr Network Cybersecurity">
+<meta property="og:description" content="جرّب أي تعبير نمطي على نص حقيقي، شوف المطابقات ملوّنة، والمجموعات، واستبدال مباشر — مع مكتبة أنماط جاهزة.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="اختبار التعبيرات النمطية — Mr Network Cybersecurity">
+<meta name="twitter:description" content="جرّب أي تعبير نمطي على نص حقيقي، شوف المطابقات ملوّنة، والمجموعات، واستبدال مباشر — مع مكتبة أنماط جاهزة.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">أدوات يومية · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>اختبار التعبيرات النمطية</h1>
+    <p>جرّب أي تعبير نمطي على نص حقيقي، شوف المطابقات ملوّنة، والمجموعات، واستبدال مباشر — مع مكتبة أنماط جاهزة.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <div class="mn-inline">
+    <div><label class="fl" for="pat">التعبير</label>
+      <input type="text" class="f" id="pat" value="(\w+)@(\w+)\.com" style="direction:ltr;text-align:left;font-family:monospace" autocomplete="off"></div>
+    <div><label class="fl" for="flags">الأعلام</label>
+      <input type="text" class="f" id="flags" value="g" style="direction:ltr;text-align:left" autocomplete="off"></div>
+    <div><label class="fl" for="lib">أنماط جاهزة</label>
+      <select id="lib">
+        <option value="">— اختار —</option>
+        <option value="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}">بريد إلكتروني</option>
+        <option value="\b(?:\d{1,3}\.){3}\d{1,3}\b">عنوان IPv4</option>
+        <option value="https?://[^\s]+">رابط URL</option>
+        <option value="(?:\+?20|0)?1[0125]\d{8}">رقم موبايل مصري</option>
+        <option value="\b[0-9a-f]{32}\b|\b[0-9a-f]{40}\b|\b[0-9a-f]{64}\b">بصمة MD5/SHA-1/SHA-256</option>
+        <option value="\d{4}-\d{2}-\d{2}">تاريخ ISO</option>
+        <option value="\b(?:[A-Za-z0-9+/]{4}){3,}[A-Za-z0-9+/]{2}==\b">Base64 محتمل</option>
+      </select></div>
+  </div>
+  <label class="fl" for="txt" style="margin-top:12px">النص</label>
+  <textarea class="f" id="txt" style="min-height:120px;direction:ltr;text-align:left">تواصل مع ahmed@example.com أو sara@mrnetwork.com — وده لينك https://example.com/login?x=1</textarea>
+  <div class="mn-inline" style="margin-top:12px">
+    <div><label class="fl" for="rep">الاستبدال (اختياري)</label>
+      <input type="text" class="f" id="rep" placeholder="[$1 at $2]" style="direction:ltr;text-align:left" autocomplete="off"></div>
+  </div>
+  <div class="btn-row"><button id="run" class="big">اختبر</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — مفيش أي بيانات بتتبعت لأي سيرفر، ومفيش تسجيل ولا كوكيز.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+
+function run() {
+  var pat = $('pat').value, flags = $('flags').value.replace(/[^gimsuy]/g, ''), txt = $('txt').value;
+  if (!pat) throw new Error('اكتب التعبير النمطي');
+  var re;
+  try { re = new RegExp(pat, flags); } catch (e) { throw new Error('تعبير غير صالح: ' + e.message); }
+  if (!/g/.test(flags)) flags += 'g', re = new RegExp(pat, flags);
+  var matches = [], m, guard = 0;
+  var global = new RegExp(re.source, re.flags.indexOf('g') >= 0 ? re.flags : re.flags + 'g');
+  while ((m = global.exec(txt)) !== null) {
+    matches.push({ idx: m.index, text: m[0], groups: m.slice(1) });
+    if (m[0] === '') global.lastIndex++;
+    if (++guard > 5000) throw new Error('مطابقات أكتر من 5000 — التعبير واسع جدًا');
+  }
+  var html = '';
+  var out = txt;
+  if (matches.length) {
+    var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+    var hi = '', pos = 0;
+    matches.forEach(function (mm) {
+      hi += esc(txt.slice(pos, mm.idx));
+      hi += '<mark style="background:rgba(0,229,255,.25);color:#eaf6ff;border-bottom:1px solid #00e5ff">' + esc(mm.text || '∅') + '</mark>';
+      pos = mm.idx + mm.text.length;
+    });
+    hi += esc(txt.slice(pos));
+    html += '<div class="mn-panel"><h3>' + matches.length + ' مطابقة</h3>' +
+      '<p class="mn-note">النص بالمطابقات:</p><pre class="mn-pre" style="white-space:pre-wrap">' + hi + '</pre>' +
+      E.table(['#', 'الموضع', 'المطابقة', 'المجموعات'], matches.slice(0, 50).map(function (mm, i) {
+        return [String(i + 1), String(mm.idx), mm.text || '(فاضي)', mm.groups.map(function (g, j) { return '$' + (j + 1) + '=' + (g == null ? '—' : g); }).join(' · ')];
+      })) + '</div>';
+  } else {
+    html += E.warn('مفيش أي مطابقة — جرّب تخفف التعبير أو تشيل الأعلام.');
+  }
+  if ($('rep').value) {
+    var replaced;
+    try { replaced = txt.replace(new RegExp(pat, flags), $('rep').value); } catch (e) { replaced = 'خطأ: ' + e.message; }
+    html += '<div class="mn-panel"><h3>بعد الاستبدال</h3><pre class="mn-pre" style="white-space:pre-wrap">' + E.esc(replaced) + '</pre></div>';
+  }
+  $('out').innerHTML = html;
+}
+$('run').onclick = E.wrap($('run'), run);
+$('lib').onchange = function () { if ($('lib').value) { $('pat').value = $('lib').value; $('run').click(); } };
+E.state('idle');
+</script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تفكيك وتحليل الروابط — Mr Network Cybersecurity</title>
+<meta name="description" content="فكّ أي رابط لأجزائه: البروتوكول والهوست والمنفذ والمسار وكل باراميتر مفكوك، مع كشف الـpunycode والمستخدم داخل الرابط.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/url-parser.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/url-parser.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="تفكيك وتحليل الروابط — Mr Network Cybersecurity">
+<meta property="og:description" content="فكّ أي رابط لأجزائه: البروتوكول والهوست والمنفذ والمسار وكل باراميتر مفكوك، مع كشف الـpunycode والمستخدم داخل الرابط.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تفكيك وتحليل الروابط — Mr Network Cybersecurity">
+<meta name="twitter:description" content="فكّ أي رابط لأجزائه: البروتوكول والهوست والمنفذ والمسار وكل باراميتر مفكوك، مع كشف الـpunycode والمستخدم داخل الرابط.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">تحليل · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>تفكيك وتحليل الروابط</h1>
+    <p>فكّ أي رابط لأجزائه: البروتوكول والهوست والمنفذ والمسار وكل باراميتر مفكوك، مع كشف الـpunycode والمستخدم داخل الرابط.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <label class="fl" for="q">الرابط</label>
+  <input type="text" class="f" id="q" value="https://user@example.com:8443/files/report?name=%D8%A3%D8%AD%D9%85%D8%AF&x=1#part2" style="direction:ltr;text-align:left" autocomplete="off">
+  <div class="btn-row"><button id="run" class="big">فكّك</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — الملف اللي بتختاره بيتقرأ محليًا وعمره ما بيطلع من جهازك.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+
+function run() {
+  var raw = $('q').value.trim();
+  if (!raw) throw new Error('اكتب الرابط');
+  if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)) raw = 'https://' + raw;
+  var u;
+  try { u = new URL(raw); } catch (e) { throw new Error('الرابط مش صالح — راجع الصيغة'); }
+  var warnings = [];
+  if (u.username || u.password) warnings.push('فيه اسم مستخدم أو كلمة سر جوه الرابط قبل الـ@ — أسلوب كلاسيكي في التصيّد (الجزء الظاهر مش الهوست الحقيقي).');
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(u.hostname)) warnings.push('الهوست عنوان IP مش دومين — المواقع الحقيقية نادرًا ما بتستخدم IP.');
+  if (u.port && u.port !== '80' && u.port !== '443') warnings.push('منفذ غير قياسي (' + u.port + ') — راجعه.');
+  if (u.protocol === 'http:') warnings.push('الرابط بـHTTP مش HTTPS — أي بيانات هتتبعت مكشوفة.');
+  if (raw.length > 120) warnings.push('الرابط طويل (' + raw.length + ' حرف) — الطول الزيادة بيستخدم في إخفاء النهاية الحقيقية.');
+  if (/%[0-9a-f]{2}/i.test(u.hostname)) warnings.push('فيه ترميز في اسم الهوست نفسه — نادر وبيستخدم في التمويه.');
+  var params = [];
+  u.searchParams.forEach(function (v, k) { params.push([k, v, v.length > 80 ? v.slice(0, 80) + '…' : v]); });
+  var rows = [
+    ['البروتوكول', u.protocol.replace(':', '')],
+    ['المستخدم', u.username || '—'],
+    ['كلمة السر', u.password ? 'موجودة' : '—'],
+    ['الهوست', u.hostname],
+    ['الهوست المقروء', u.hostname.indexOf('xn--') >= 0 ? decodePuny(u.hostname) : u.hostname],
+    ['المنفذ', u.port || (u.protocol === 'https:' ? '443 (افتراضي)' : u.protocol === 'http:' ? '80 (افتراضي)' : '—')],
+    ['المسار', u.pathname || '/'],
+    ['عدد الباراميترات', String(params.length)],
+    ['الجزء (#)', u.hash ? u.hash.slice(1) : '—'],
+    ['الأصل (Origin)', u.origin]
+  ];
+  var html = '<div class="mn-panel"><h3>أجزاء الرابط</h3>' + E.kv(rows);
+  if (u.hostname.indexOf('xn--') >= 0) {
+    html += E.warn('الدومين مكتوب بصيغة punycode (<code>' + E.esc(u.hostname) + '</code>) — الشكل المقروء: <b>' + E.esc(decodePuny(u.hostname)) + '</b>. راجع الحروف كويس، ممكن تكون متشابهة لدومين معروف.');
+  }
+  html += '</div>';
+  if (params.length) html += '<div class="mn-panel"><h3>الباراميترات (مفكوكة)</h3>' + E.table(['المفتاح', 'القيمة المفكوكة'], params.map(function (p) { return [p[0], p[1]]; })) + '</div>';
+  if (warnings.length) html += '<div class="mn-panel"><h3>تنبيهات</h3><ul style="font-size:.88rem;padding-inline-start:20px;line-height:2">' + warnings.map(function (w) { return '<li>' + E.esc(w) + '</li>'; }).join('') + '</ul></div>';
+  else html += E.note('مفيش تنبيهات على الرابط ده من الفحص الشكلي.');
+  $('out').innerHTML = html;
+}
+
+function adapt(delta, numPoints, firstTime) {
+  var base = 36, tMin = 1, tMax = 26, skew = 38, damp = 700;
+  delta = firstTime ? Math.floor(delta / damp) : delta >> 1;
+  delta += Math.floor(delta / numPoints);
+  var k = 0;
+  while (delta > ((base - tMin) * tMax) >> 1) { delta = Math.floor(delta / (base - tMin)); k += base; }
+  return Math.floor(k + (base - tMin + 1) * delta / (delta + skew));
+}
+function punyDecodeLabel(input) {
+  var base = 36, tMin = 1, tMax = 26, damp = 700, skew = 38;
+  var output = [], i = 0, n = 128, bias = 72;
+  var basic = input.lastIndexOf('-');
+  if (basic > 0) { for (var j = 0; j < basic; j++) output.push(input.charCodeAt(j)); }
+  var idx = basic > 0 ? basic + 1 : 0;
+  while (idx < input.length) {
+    var oldi = i, w = 1;
+    for (var k = base; ; k += base) {
+      if (idx >= input.length) throw new Error('punycode غير مكتمل');
+      var c = input.charCodeAt(idx++), digit;
+      if (c >= 48 && c <= 57) digit = c - 22;
+      else if (c >= 65 && c <= 90) digit = c - 65;
+      else if (c >= 97 && c <= 122) digit = c - 97;
+      else throw new Error('حرف مش صالح في punycode');
+      if (digit >= base) throw new Error('رقم مش صالح في punycode');
+      i += digit * w;
+      var t = k <= bias ? tMin : (k >= bias + tMax ? tMax : k - bias);
+      if (digit < t) break;
+      w *= base - t;
+    }
+    var out = output.length + 1;
+    bias = adapt(i - oldi, out, oldi === 0);
+    n += Math.floor(i / out);
+    i = i % out;
+    output.splice(i, 0, n);
+    i++;
+  }
+  return String.fromCodePoint.apply(null, output);
+}
+function decodePuny(host) {
+  return host.split('.').map(function (p) {
+    if (p.toLowerCase().indexOf('xn--') !== 0) return p;
+    try { return punyDecodeLabel(p.slice(4).toLowerCase()); } catch (e) { return p; }
+  }).join('.');
+}
+
+$('run').onclick = E.wrap($('run'), run);
+E.state('idle');
+</script>
+</body>
+</html>

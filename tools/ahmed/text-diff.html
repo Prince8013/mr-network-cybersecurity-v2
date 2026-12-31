@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مقارنة نصين (Diff) — Mr Network Cybersecurity</title>
+<meta name="description" content="قارن نسختين من نص أو كود وشوف السطور اللي اتضافت واللي اتشالت واللي اتغيرت، بترتيب واضح.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/text-diff.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/text-diff.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="مقارنة نصين (Diff) — Mr Network Cybersecurity">
+<meta property="og:description" content="قارن نسختين من نص أو كود وشوف السطور اللي اتضافت واللي اتشالت واللي اتغيرت، بترتيب واضح.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مقارنة نصين (Diff) — Mr Network Cybersecurity">
+<meta name="twitter:description" content="قارن نسختين من نص أو كود وشوف السطور اللي اتضافت واللي اتشالت واللي اتغيرت، بترتيب واضح.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">أدوات يومية · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>مقارنة نصين (Diff)</h1>
+    <p>قارن نسختين من نص أو كود وشوف السطور اللي اتضافت واللي اتشالت واللي اتغيرت، بترتيب واضح.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <div class="mn-inline">
+    <div><label class="fl" for="a">النص القديم</label>
+      <textarea class="f" id="a" style="min-height:130px;direction:ltr;text-align:left">server: nginx
+port: 80
+tls: off
+admin: true</textarea></div>
+    <div><label class="fl" for="b">النص الجديد</label>
+      <textarea class="f" id="b" style="min-height:130px;direction:ltr;text-align:left">server: nginx
+port: 443
+tls: on
+admin: false
+hsts: on</textarea></div>
+  </div>
+  <div style="margin-top:10px;font-size:.85rem"><label><input type="checkbox" id="ignoreWs"> تجاهل المسافات الزايدة</label> · <label><input type="checkbox" id="ignoreCase"> تجاهل حالة الحروف</label></div>
+  <div class="btn-row"><button id="run" class="big">قارن</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — مفيش أي بيانات بتتبعت لأي سيرفر، ومفيش تسجيل ولا كوكيز.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+
+function lcsDiff(a, b) {
+  var n = a.length, m = b.length;
+  var dp = [];
+  for (var i = 0; i <= n; i++) dp.push(new Array(m + 1).fill(0));
+  for (var i2 = n - 1; i2 >= 0; i2--) for (var j = m - 1; j >= 0; j--) {
+    dp[i2][j] = a[i2] === b[j] ? dp[i2 + 1][j + 1] + 1 : Math.max(dp[i2 + 1][j], dp[i2][j + 1]);
+  }
+  var out = [], x = 0, y = 0;
+  while (x < n && y < m) {
+    if (a[x] === b[y]) { out.push(['=', a[x]]); x++; y++; }
+    else if (dp[x + 1][y] >= dp[x][y + 1]) { out.push(['-', a[x]]); x++; }
+    else { out.push(['+', b[y]]); y++; }
+  }
+  while (x < n) { out.push(['-', a[x]]); x++; }
+  while (y < m) { out.push(['+', b[y]]); y++; }
+  return out;
+}
+
+function run() {
+  var A = $('a').value.split('\n'), B = $('b').value.split('\n');
+  if (A.length > 2000 || B.length > 2000) throw new Error('أقصى 2000 سطر للنص الواحد');
+  var norm = function (s) {
+    if ($('ignoreWs').checked) s = s.trim().replace(/\s+/g, ' ');
+    if ($('ignoreCase').checked) s = s.toLowerCase();
+    return s;
+  };
+  var a = A.map(norm), b = B.map(norm);
+  var diff = lcsDiff(a, b);
+  var added = diff.filter(function (d) { return d[0] === '+'; }).length;
+  var removed = diff.filter(function (d) { return d[0] === '-'; }).length;
+  var same = diff.filter(function (d) { return d[0] === '='; }).length;
+  var rows = [];
+  var ai = 0, bi = 0;
+  diff.forEach(function (d) {
+    if (d[0] === '=') { ai++; bi++; rows.push({ cells: [String(ai), String(bi), ' ', d[1]], cls: 'ok' }); }
+    else if (d[0] === '-') { ai++; rows.push({ cells: [String(ai), '', '−', d[1]], cls: 'bad' }); }
+    else { bi++; rows.push({ cells: ['', String(bi), '+', d[1]], cls: 'warn' }); }
+  });
+  var pct = Math.round((added + removed) / Math.max(1, Math.max(A.length, B.length)) * 100);
+  $('out').innerHTML = '<div class="mn-panel"><h3>' + (added + removed ? (added + removed) + ' سطر مختلف' : 'النصين متطابقين') + '</h3>' +
+    E.kv([['سطور متطابقة', String(same)], ['سطور اتضافت', String(added)], ['سطور اتشالت', String(removed)], ['نسبة التغيير', pct + '%']]) +
+    (added + removed ? E.table(['قديم', 'جديد', '', 'السطر'], rows) : E.note('مفيش أي فرق بين النصين بالخيارات الحالية.')) + '</div>';
+}
+$('run').onclick = E.wrap($('run'), run);
+E.state('idle');
+</script>
+</body>
+</html>

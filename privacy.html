@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سياسة الخصوصية — Mr Network Cybersecurity — Mr Network Cybersecurity</title>
+<meta name="description" content="سياسة خصوصية صريحة: الأدوات تعمل في المتصفح، لا حسابات ولا كوكيز تتبّع، وكل خدمة خارجية مستخدمة مذكورة بالاسم.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/privacy.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/privacy.html">
+<meta property="og:title" content="سياسة الخصوصية — Mr Network Cybersecurity — Mr Network">
+<meta property="og:description" content="سياسة خصوصية صريحة: الأدوات تعمل في المتصفح، لا حسابات ولا كوكيز تتبّع، وكل خدمة خارجية مستخدمة مذكورة بالاسم.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/cyber.css">
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="tools/ahmed/index.html">أدوات المهندس</a></li>
+    <li><a href="tools/index.html">الأدوات</a></li>
+    <li><a href="directory.html">الدليل الشامل</a></li>
+    <li><a href="about.html">عن الموقع</a></li>
+    <li><a href="privacy.html">الخصوصية</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="tools/ahmed/index.html">٤٠ أداة جديدة</a>
+</header>
+<section style="padding-top:40px">
+  <div class="doc">
+
+    <div class="section-tag">الخصوصية</div>
+    <h1 class="section-title" style="margin-bottom:14px">سياسة <span class="c">الخصوصية</span></h1>
+    <p class="section-desc">الموقع مش بيسجّل حسابات، ومش بيحط كوكيز تتبّع، ومش بيستخدم تحليلات. أغلب الأدوات بتشتغل بالكامل في متصفحك وبياناتك ما بتطلعش من جهازك.</p>
+
+    <h2>١) الأدوات اللي بتشتغل محليًا بالكامل</h2>
+    <p>كل أدوات التشفير والترميز، والحاسبات (CIDR وIPv6 والطوابع الزمنية وأنظمة العدّ)، ومولّدات (كلمات المرور والمفاتيح وUUID وقواعد YARA وSigma وhashcat)، وأدوات النصوص والمقارنة وتحليل الملفات (نوع الملف والإنتروبيا والصور وEXIF) — كل الحساب بيحصل جوه المتصفح. الملفات اللي بتختارها بتتقرأ محليًا وعمرها ما بتتبعت لأي مكان.</p>
+
+    <h2>٢) الأدوات اللي بتسأل خدمة عامة</h2>
+    <p>عدد محدود من الأدوات محتاج خدمة خارجية عشان يجيب بيانات حقيقية. في الحالة دي بيتبعت <b>اللي بتكتبه بس</b> (دومين، IP، رقم CVE، اسم حزمة، نص User-Agent) للخدمة المذكورة، من غير أي بيانات عنك:</p>
+    <ul>
+      <li><b>DNS-over-HTTPS</b> (Cloudflare 1.1.1.1 / Google) — لأدوات DNS وفحص صلاحية الإيميل: بيتبعت اسم الدومين.</li>
+      <li><b>rdap.org</b> — لفحص تسجيل الدومين وعمره: بيتبعت اسم الدومين.</li>
+      <li><b>NVD (nvd.nist.gov)</b> — لفحص ثغرات CVE وKEV: بيتبعت رقم الثغرة.</li>
+      <li><b>api.osv.dev</b> — لفحص ثغرات الحزم: بيتبعت اسم الحزمة وإصدارها.</li>
+      <li><b>ipwho.is</b> — لمعلومات عنوان IP: بيتبعت العنوان.</li>
+      <li><b>api.github.com</b> — لملف حساب GitHub العام: بيتبعت اسم المستخدم.</li>
+      <li><b>registry.npmjs.org</b> — لفحص حزمة npm: بيتبعت اسم الحزمة.</li>
+      <li><b>crt.sh</b> و<b>api.certspotter.com</b> — للنطاقات الفرعية من الشهادات: بيتبعت اسم الدومين.</li>
+    </ul>
+    <p>مفيش أي أداة بتبعت بيانات لسيرفر تابع للمشروع، لأن المشروع أصلًا مالوش سيرفر خلفي — الموقع ملفات ثابتة على GitHub Pages.</p>
+
+    <h2>٣) اللي بيتخزّن</h2>
+    <p>مفيش. مفيش قاعدة بيانات، ولا حسابات، ولا ملفات تعريف ارتباط للتتبّع. لو قفلت الصفحة، النتايج بتضيع (تقدر تنزّلها بنفسك من الأداة).</p>
+
+    <h2>٤) استضافة الموقع</h2>
+    <p>الموقع مستضاف على GitHub Pages، وسيرفرات GitHub بتسجّل طلبات الوصول القياسية (عنوان IP ووقت الطلب ونوع المتصفح) زي أي استضافة. ده خارج نطاق تحكّم المشروع وتقدر تراجع سياسة خصوصية GitHub.</p>
+
+    <h2>٥) أدوات الفحص</h2>
+    <p>الأدوات اللي بتسأل خدمات خارجية مش بتسجّل نتايج، لكن الخدمة نفسها ممكن تسجّل الاستعلام عندها. لو بتفحص دومين عميل ومحتاج سرية كاملة، شغّل الأدوات المحلية بس أو استخدم بيئة معزولة.</p>
+
+    <h2>٦) تواصل</h2>
+    <p>لو عندك سؤال عن الخصوصية: <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a> — واتساب <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">01008013940</a>.</p>
+
+  </div>
+</section>
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">الرئيسية</a>
+    <a href="tools/ahmed/index.html">أدوات المهندس</a>
+    <a href="tools/index.html">كل الأدوات</a>
+    <a href="about.html">عن الموقع</a>
+    <a href="privacy.html">الخصوصية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">© 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>Mr Network License 1.0</div>
+</footer>
+<script src="assets/cyber.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شارح تعبيرات cron — Mr Network Cybersecurity</title>
+<meta name="description" content="اكتب تعبير cron بخمس خانات، والأداة تشرحه بالعربي وتحسب لك أوقات التشغيل الجاية بالتاريخ والساعة.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/cron-explainer.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/cron-explainer.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="شارح تعبيرات cron — Mr Network Cybersecurity">
+<meta property="og:description" content="اكتب تعبير cron بخمس خانات، والأداة تشرحه بالعربي وتحسب لك أوقات التشغيل الجاية بالتاريخ والساعة.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="شارح تعبيرات cron — Mr Network Cybersecurity">
+<meta name="twitter:description" content="اكتب تعبير cron بخمس خانات، والأداة تشرحه بالعربي وتحسب لك أوقات التشغيل الجاية بالتاريخ والساعة.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">شبكات · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>شارح تعبيرات cron</h1>
+    <p>اكتب تعبير cron بخمس خانات، والأداة تشرحه بالعربي وتحسب لك أوقات التشغيل الجاية بالتاريخ والساعة.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <label class="fl" for="expr">تعبير cron (5 خانات)</label>
+  <input type="text" class="f" id="expr" value="0 3 * * *" style="direction:ltr;text-align:left;font-family:monospace" autocomplete="off">
+  <div class="btn-row"><button id="run" class="big">اشرح واحسب</button></div>
+  <div class="mn-inline" style="margin-top:10px">
+    <div><label class="fl" for="p1">جاهز</label>
+      <select id="p1">
+        <option value="0 3 * * *">كل يوم 3 الفجر</option>
+        <option value="*/15 * * * *">كل 15 دقيقة</option>
+        <option value="0 * * * *">كل ساعة بالظبط</option>
+        <option value="0 9 * * 0">كل أحد 9 الصبح</option>
+        <option value="30 2 1 * *">أول كل شهر 2:30</option>
+        <option value="0 0 * * 1-5">أيام الأسبوع نص الليل</option>
+      </select></div>
+  </div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — مفيش أي بيانات بتتبعت لأي سيرفر، ومفيش تسجيل ولا كوكيز.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+var DNAME = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+var MNAME = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+function parseField(f, min, max, label, names) {
+  var out = {};
+  f.split(',').forEach(function (part) {
+    var step = 1, range = part;
+    var m = part.match(/^(.+)\/(\d+)$/);
+    if (m) { range = m[1]; step = parseInt(m[2], 10); if (!(step >= 1)) throw new Error('الخطوة في خانة ' + label + ' لازم تكون رقم أكبر من صفر'); }
+    var lo, hi;
+    if (range === '*') { lo = min; hi = max; }
+    else if (range.indexOf('-') > 0) {
+      var p = range.split('-');
+      lo = num(p[0], label, names); hi = num(p[1], label, names);
+      if (lo > hi) throw new Error('نطاق مقلوب في خانة ' + label);
+    } else { lo = hi = num(range, label, names); }
+    if (lo < min || hi > max) throw new Error('قيمة خارج الحد في خانة ' + label + ' (' + min + '-' + max + ')');
+    for (var v = lo; v <= hi; v += step) out[v] = true;
+  });
+  return out;
+}
+function num(s, label, names) {
+  s = String(s).trim();
+  if (names) {
+    var i = names.indexOf(s.toLowerCase());
+    if (i >= 0) return i;
+  }
+  if (!/^\d+$/.test(s)) throw new Error('قيمة مش رقم في خانة ' + label + ': ' + s);
+  return parseInt(s, 10);
+}
+
+function run() {
+  var expr = $('expr').value.trim().replace(/\s+/g, ' ');
+  if (!expr) throw new Error('اكتب تعبير cron');
+  var f = expr.split(' ');
+  if (f.length !== 5) throw new Error('لازم 5 خانات بالظبط: دقيقة ساعة يوم الشهر شهر يوم الأسبوع — عندك ' + f.length);
+  var mi = parseField(f[0], 0, 59, 'الدقيقة');
+  var hr = parseField(f[1], 0, 23, 'الساعة');
+  var dom = parseField(f[2], 1, 31, 'يوم الشهر');
+  var mo = parseField(f[3], 1, 12, 'الشهر');
+  var dow = parseField(f[4].replace(/7/g, '0'), 0, 6, 'يوم الأسبوع');
+  var domStar = f[2] === '*', dowStar = f[4] === '*';
+
+  function match(d) {
+    if (!mi[d.getMinutes()] || !hr[d.getHours()] || !mo[d.getMonth() + 1]) return false;
+    var domOk = dom[d.getDate()], dowOk = dow[d.getDay()];
+    if (domStar || dowStar) return domOk && dowOk;
+    return domOk || dowOk; // سلوك cron الحقيقي: OR لو الاتنين محددين
+  }
+
+  var next = [], cur = new Date();
+  cur.setSeconds(0, 0);
+  cur = new Date(cur.getTime() + 60000);
+  var limit = new Date(Date.now() + 1000 * 60 * 60 * 24 * 400);
+  while (next.length < 6 && cur < limit) {
+    if (match(cur)) next.push(new Date(cur.getTime()));
+    cur = new Date(cur.getTime() + 60000);
+  }
+
+  var desc = [
+    ['الدقيقة', f[0] === '*' ? 'كل دقيقة' : 'عند الدقيقة ' + f[0]],
+    ['الساعة', f[1] === '*' ? 'كل ساعة' : 'الساعة ' + f[1]],
+    ['يوم الشهر', f[2] === '*' ? 'أي يوم' : 'يوم ' + f[2] + ' من الشهر'],
+    ['الشهر', f[3] === '*' ? 'أي شهر' : 'شهر ' + f[3]],
+    ['يوم الأسبوع', f[4] === '*' ? 'أي يوم في الأسبوع' : 'يوم ' + f[4] + ' (' + Object.keys(dow).map(function (k) { return DNAME[k]; }).join(' و') + ')']
+  ];
+  var rows = next.map(function (d) {
+    return [DNAME[d.getDay()], d.getDate() + ' ' + MNAME[d.getMonth()] + ' ' + d.getFullYear(), ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2)];
+  });
+  var html = '<div class="mn-panel"><h3>الشرح</h3>' + E.kv(desc) +
+    '<p class="mn-note">المعنى: بيشتغل ' + (f[1] === '*' && f[0].indexOf('/') > 0 ? f[0].slice(f[0].indexOf('/') + 1) + ' مرة كل ساعة' : 'حسب الخانات اللي فوق') +
+    (domStar || dowStar ? '' : ' — لما تحدد يوم الشهر ويوم الأسبوع مع بعض، cron بيشتغل لو أي واحد منهم تحقق (OR)') + '.</p>' +
+    (next.length ? '<h3 style="margin-top:16px">أقرب ' + next.length + ' مواعيد (بتوقيت جهازك)</h3>' + E.table(['اليوم', 'التاريخ', 'الساعة'], rows)
+      : E.warn('مفيش موعد جاي في 400 يوم — راجع التعبير، يمكن مستحيل زي 30 فبراير.')) + '</div>';
+  $('out').innerHTML = html;
+}
+
+$('run').onclick = E.wrap($('run'), run);
+$('p1').onchange = function () { $('expr').value = $('p1').value; $('run').click(); };
+E.state('idle');
+</script>
+</body>
+</html>

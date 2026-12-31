@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صورة إلى Base64 وData URI — Mr Network Cybersecurity</title>
+<meta name="description" content="حوّل صورة محلية إلى Data URI جاهز للصق في CSS أو HTML، مع الأبعاد والحجم وفرق الحجم بعد الترميز.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/image-base64.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/image-base64.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="صورة إلى Base64 وData URI — Mr Network Cybersecurity">
+<meta property="og:description" content="حوّل صورة محلية إلى Data URI جاهز للصق في CSS أو HTML، مع الأبعاد والحجم وفرق الحجم بعد الترميز.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="صورة إلى Base64 وData URI — Mr Network Cybersecurity">
+<meta name="twitter:description" content="حوّل صورة محلية إلى Data URI جاهز للصق في CSS أو HTML، مع الأبعاد والحجم وفرق الحجم بعد الترميز.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">تحليل · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>صورة إلى Base64 وData URI</h1>
+    <p>حوّل صورة محلية إلى Data URI جاهز للصق في CSS أو HTML، مع الأبعاد والحجم وفرق الحجم بعد الترميز.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <label class="fl" for="file">الصورة (PNG / JPEG / GIF / WEBP / SVG)</label>
+  <input type="file" id="file" class="f" style="padding:10px" accept="image/*">
+  <div class="btn-row"><button class="ghost" id="copy" type="button">نسخ Data URI كامل</button><button class="ghost" id="dl" type="button">تنزيل كملف نصي</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — الملف اللي بتختاره بيتقرأ محليًا وعمره ما بيطلع من جهازك.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+var last = '';
+
+function readAsDataURL(file) {
+  return new Promise(function (res, rej) {
+    var r = new FileReader();
+    r.onload = function () { res(String(r.result)); };
+    r.onerror = function () { rej(new Error('مش قادر أقرا الملف')); };
+    r.readAsDataURL(file);
+  });
+}
+function dims(dataUrl) {
+  return new Promise(function (res) {
+    var img = new Image();
+    img.onload = function () { res({ w: img.naturalWidth, h: img.naturalHeight }); };
+    img.onerror = function () { res(null); };
+    img.src = dataUrl;
+  });
+}
+
+async function handle(file) {
+  if (!file) throw new Error('اختار صورة');
+  if (file.size > 8 * 1024 * 1024) throw new Error('الصورة أكبر من 8 م.ب — Data URI بحجم ده مش عملي في صفحة');
+  var dataUrl = await readAsDataURL(file);
+  var d = await dims(dataUrl);
+  last = dataUrl;
+  var b64 = dataUrl.split(',')[1] || '';
+  var grow = Math.round((dataUrl.length / file.size - 1) * 100);
+  var rows = [
+    ['الملف', file.name],
+    ['النوع', file.type || 'غير معروف'],
+    ['الأبعاد', d ? d.w + ' × ' + d.h + ' بكسل' : 'مش مقروءة (مش صورة صالحة)'],
+    ['الحجم الأصلي', E.fmtBytes(file.size)],
+    ['حجم النص بعد الترميز', E.fmtBytes(dataUrl.length)],
+    ['نسبة الزيادة', '+' + grow + '%']
+  ];
+  var css = 'background-image:url("' + (dataUrl.length > 300 ? dataUrl.slice(0, 60) + '…' : dataUrl) + '")';
+  $('out').innerHTML = '<div class="mn-panel"><h3>' + E.esc(file.name) + '</h3>' + E.kv(rows) +
+    (d ? '<p style="margin:14px 0"><img src="' + dataUrl + '" alt="معاينة" style="max-width:180px;border:1px solid var(--border)"></p>' : '') +
+    '<p class="mn-note"><b>كود HTML:</b></p><pre class="mn-pre">&lt;img src="' + E.esc(dataUrl.slice(0, 80)) + '…" alt=""&gt;</pre>' +
+    '<p class="mn-note"><b>كود CSS:</b></p><pre class="mn-pre">' + E.esc(css) + '</pre>' +
+    '<p class="mn-note">Data URI كامل (لحد 2000 حرف معروض):</p>' +
+    '<pre class="mn-pre" id="res">' + E.esc(dataUrl.slice(0, 2000)) + (dataUrl.length > 2000 ? '\n… (الباقي موجود في زرار النسخ والتنزيل)' : '') + '</pre></div>';
+}
+
+$('file').onchange = E.wrap(null, function () { return handle($('file').files[0]); });
+$('copy').onclick = function () { if (last) E.copy(last, $('copy')); };
+$('dl').onclick = function () { if (last) E.download('image-datauri.txt', last); };
+E.state('idle');
+</script>
+</body>
+</html>

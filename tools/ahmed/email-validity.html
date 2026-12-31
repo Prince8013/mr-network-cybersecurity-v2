@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فحص صلاحية إيميل قبل الإرسال — Mr Network Cybersecurity</title>
+<meta name="description" content="فحص الإيميل على 4 مستويات: الصيغة، الدومين، سجلات MX الحقيقية، وهل هو بريد مؤقت أو حساب وظيفي.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/email-validity.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/email-validity.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="فحص صلاحية إيميل قبل الإرسال — Mr Network Cybersecurity">
+<meta property="og:description" content="فحص الإيميل على 4 مستويات: الصيغة، الدومين، سجلات MX الحقيقية، وهل هو بريد مؤقت أو حساب وظيفي.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="فحص صلاحية إيميل قبل الإرسال — Mr Network Cybersecurity">
+<meta name="twitter:description" content="فحص الإيميل على 4 مستويات: الصيغة، الدومين، سجلات MX الحقيقية، وهل هو بريد مؤقت أو حساب وظيفي.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">استخبارات مفتوحة · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>فحص صلاحية إيميل قبل الإرسال</h1>
+    <p>فحص الإيميل على 4 مستويات: الصيغة، الدومين، سجلات MX الحقيقية، وهل هو بريد مؤقت أو حساب وظيفي.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <label class="fl" for="q">البريد الإلكتروني</label>
+  <input type="text" class="f" id="q" value="ahmed@gmail.com" style="direction:ltr;text-align:left" autocomplete="off">
+  <div class="btn-row"><button id="run" class="big">افحص</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الاستعلام بيروح لخدمة عامة مجانية (Cloudflare DNS (1.1.1.1)) ومحتواه اللي بتكتبه بس — مفيش حساب ومفيش مفتاح ومفيش تسجيل.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+var DISP = 'mailinator.com,guerrillamail.com,10minutemail.com,temp-mail.org,throwawaymail.com,yopmail.com,sharklasers.com,grr.la,guerrillamailblock.com,pokemail.net,spam4.me,trashmail.com,getnada.com,dispostable.com,fakeinbox.com,maildrop.cc,mailnesia.com,mintemail.com,mytrashmail.com,tempinbox.com,tempmail.net,tempmailo.com,throwaway.email,emailondeck.com,mohmal.com,harakirimail.com,mailcatch.com,spamgourmet.com,trashmail.de,wegwerfmail.de,mailforspam.com,mail-temp.com,tempr.email,discard.email,emailfake.com,fakemail.net,generator.email,inboxkitten.com,mailsac.com,moakt.com,mailpoof.com,tempail.com,1secmail.com,1secmail.net,1secmail.org,instantemailaddress.com,anonbox.net,brefmail.com,mailnull.com,spamfree24.org,spambox.us,temporary-mail.net,tempemail.net,throwawaymail.pp.ua,guerrillamail.info,guerrillamail.net,guerrillamail.org,guerrillamail.biz,guerrillamail.de,sharklasers.net,spam.la,linshiyouxiang.net,tmpmail.net,tmpmail.org,tmpeml.com,edu.auction,mailto.plus,mailinator.net,mailinator2.com,notmailinator.com,reallymymail.com,reconmail.com,safetymail.info,sogetthis.com,spamherelots.com,thisisnotmyrealemail.com,tradermail.info,veryrealemail.com,zippymail.info,mailismagic.com'.split(',');
+var ROLE = 'admin,administrator,info,support,contact,sales,billing,office,hr,jobs,noreply,no-reply,postmaster,webmaster,abuse,security,help,marketing,team,hello'.split(',');
+
+async function doh(name, type) {
+  var r = await E.fetchJSON('https://cloudflare-dns.com/dns-query?name=' + encodeURIComponent(name) + '&type=' + type, { headers: { accept: 'application/dns-json' } }, 12000);
+  if (!r.data) throw new Error('خدمة DNS مش متاحة دلوقتي');
+  return (r.data.Answer || []).map(function (a) { return a.data; });
+}
+
+async function run() {
+  var email = $('q').value.trim();
+  if (!email) throw new Error('اكتب البريد');
+  var checks = [];
+  var score = 100;
+  function add(label, ok, note, hard) {
+    checks.push({ cells: [label, ok ? 'سليم' : 'مشكلة', note], cls: ok ? 'ok' : (hard ? 'bad' : 'warn') });
+    if (!ok) score -= hard ? 40 : 15;
+  }
+  var m = email.match(/^([^@\s]+)@([^@\s]+)$/);
+  if (!m) {
+    $('out').innerHTML = E.warn('الصيغة غلط: لازم يكون <b>اسم@دومين</b> من غير مسافات ولا أكتر من @.');
+    return;
+  }
+  var local = m[1], domain = m[2].toLowerCase();
+  var syntaxOk = /^[A-Za-z0-9!#$%&'*+/=?^_`{|}~.-]+$/.test(local) && !/^\.|\.$|\.\./.test(local) && local.length <= 64 && /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(domain) && domain.length <= 253;
+  add('صيغة العنوان', syntaxOk, syntaxOk ? 'حروف وطول مطابق للمعيار' : 'فيه حروف غير مسموحة أو نقاط في مكان غلط', true);
+
+  var disp = DISP.indexOf(domain) >= 0;
+  add('دومين بريد مؤقت', !disp, disp ? 'دومين من خدمات البريد المؤقت — الرسالة مش هتوصل لحد حقيقي' : 'مش في قائمة البريد المؤقت المدمجة', false);
+
+  var role = ROLE.indexOf(local.toLowerCase()) >= 0;
+  add('حساب وظيفي', !role, role ? 'عنوان عام (info/support/noreply) — مش شخص بعينه' : 'عنوان شخصي', false);
+
+  var mx = [], a = [], mxErr = null;
+  try {
+    mx = await doh(domain, 'MX');
+    if (!mx.length) a = await doh(domain, 'A');
+  } catch (e) { mxErr = e.message; }
+  if (mxErr) {
+    add('سجلات MX', false, 'مش قادر أتحقق: ' + mxErr, false);
+  } else if (mx.length) {
+    add('سجلات MX', true, mx.length + ' سجل — الدومين بيستقبل بريد فعلًا', false);
+  } else if (a.length) {
+    add('سجلات MX', false, 'مفيش MX بس فيه A — بعض السيرفرات بترجع له، مش مضمون', false);
+  } else {
+    add('سجلات MX', false, 'مفيش MX ولا A — الدومين غالبًا مش بيستقبل بريد', true);
+  }
+
+  var verdict = score >= 90 ? 'الإيميل سليم شكليًا وقابل للإرسال' : score >= 60 ? 'فيه ملاحظات — راجعه قبل الإرسال' : 'الإيميل فيه مشكلة كبيرة — الإرسال عليه مخاطرة';
+  $('out').innerHTML = '<div class="mn-panel"><h3>' + E.esc(email) + '</h3>' +
+    '<div class="mn-score"><b>' + Math.max(0, score) + '</b><small>من 100 — ' + E.esc(verdict) + '</small></div>' +
+    '<div class="mn-meter"><i style="width:' + Math.max(0, score) + '%;background:' + (score >= 90 ? '#00ff88' : score >= 60 ? '#ffcf6b' : '#ff3c5a') + '"></i></div>' +
+    E.table(['الفحص', 'النتيجة', 'التفصيل'], checks) +
+    (mx.length ? '<p class="mn-note">سيرفرات البريد: ' + E.esc(mx.slice(0, 3).join(' · ')) + '</p>' : '') +
+    '<p class="mn-note">الفحص مش بيسأل صندوق البريد نفسه — الحساب ممكن يكون مش موجود رغم إن الدومين شغال.</p></div>';
+}
+
+$('run').onclick = E.wrap($('run'), run);
+E.state('idle');
+</script>
+</body>
+</html>

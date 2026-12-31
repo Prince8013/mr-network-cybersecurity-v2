@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معلومات عنوان IP — Mr Network Cybersecurity</title>
+<meta name="description" content="اعرف البلد والمدينة ومزوّد الخدمة وASN لأي IP أو دومين، وكشف الـVPN والبروكسي والتور من غير أي مفتاح.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/ip-info.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/ip-info.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="معلومات عنوان IP — Mr Network Cybersecurity">
+<meta property="og:description" content="اعرف البلد والمدينة ومزوّد الخدمة وASN لأي IP أو دومين، وكشف الـVPN والبروكسي والتور من غير أي مفتاح.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="معلومات عنوان IP — Mr Network Cybersecurity">
+<meta name="twitter:description" content="اعرف البلد والمدينة ومزوّد الخدمة وASN لأي IP أو دومين، وكشف الـVPN والبروكسي والتور من غير أي مفتاح.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">شبكات · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>معلومات عنوان IP</h1>
+    <p>اعرف البلد والمدينة ومزوّد الخدمة وASN لأي IP أو دومين، وكشف الـVPN والبروكسي والتور من غير أي مفتاح.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <label class="fl" for="q">عنوان IP أو دومين</label>
+  <input type="text" class="f" id="q" value="8.8.8.8" style="direction:ltr;text-align:left" autocomplete="off">
+  <div class="btn-row"><button id="run" class="big">اسأل</button><button class="ghost" id="myip" type="button">عنواني أنا</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الاستعلام بيروح لخدمة عامة مجانية (ipwho.is) ومحتواه اللي بتكتبه بس — مفيش حساب ومفيش مفتاح ومفيش تسجيل.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+
+function isPrivate(ip) {
+  if (!/^\d+\.\d+\.\d+\.\d+$/.test(ip)) return null;
+  var o = ip.split('.').map(Number);
+  if (o.some(function (x) { return x > 255; })) return 'صيغة IP غلط';
+  if (o[0] === 10) return 'شبكة خاصة (RFC 1918)';
+  if (o[0] === 172 && o[1] >= 16 && o[1] <= 31) return 'شبكة خاصة (RFC 1918)';
+  if (o[0] === 192 && o[1] === 168) return 'شبكة خاصة (RFC 1918)';
+  if (o[0] === 127) return 'loopback — الجهاز نفسه';
+  if (o[0] === 169 && o[1] === 254) return 'عنوان رابط محلي (APIPA) — الجهاز مش لاقي DHCP';
+  if (o[0] === 100 && o[1] >= 64 && o[1] <= 127) return 'CGNAT — خلف مزوّد الخدمة';
+  if (o[0] >= 224 && o[0] <= 239) return 'Multicast';
+  if (o[0] >= 240) return 'محجوز/تجريبي';
+  if (o[0] === 0) return 'عنوان غير محدد';
+  return null;
+}
+
+async function lookup(q) {
+  var r = await E.fetchJSON('https://ipwho.is/' + encodeURIComponent(q), {}, 15000);
+  if (!r.data) throw new Error('الخدمة ردت بشيء غير مفهوم — جرّب تاني');
+  if (r.data.success === false) throw new Error(r.data.message || 'العنوان مش صالح أو الخدمة مش متاحة');
+  return r.data;
+}
+
+function render(d) {
+  var conn = d.connection || {};
+  var sec = d.security || {};
+  var flags = [];
+  if (sec.proxy) flags.push('بروكسي');
+  if (sec.vpn) flags.push('VPN');
+  if (sec.tor) flags.push('تور');
+  if (sec.hosting) flags.push('استضافة/داتا سنتر');
+  if (!flags.length) flags.push('مفيش مؤشرات إخفاء');
+  var rows = [
+    ['العنوان', d.ip],
+    ['النوع', d.type || '—'],
+    ['القارة', d.continent || '—'],
+    ['الدولة', (d.country || '—') + (d.country_code ? ' (' + d.country_code + ')' : '')],
+    ['المحافظة/المنطقة', d.region || '—'],
+    ['المدينة', d.city || '—'],
+    ['الإحداثيات', d.latitude != null ? d.latitude + ', ' + d.longitude : '—'],
+    ['المنطقة الزمنية', (d.timezone && d.timezone.id) || '—'],
+    ['مزوّد الخدمة', conn.isp || '—'],
+    ['المؤسسة', conn.org || '—'],
+    ['ASN', conn.asn ? 'AS' + conn.asn : '—'],
+    ['دومين المزوّد', conn.domain || '—'],
+    ['مؤشرات الإخفاء', flags.join(' · ')]
+  ];
+  var extra = '';
+  if (d.latitude != null) {
+    extra = '<p class="mn-note">خريطة: <a href="https://www.openstreetmap.org/?mlat=' + d.latitude + '&mlon=' + d.longitude + '#map=11/' + d.latitude + '/' + d.longitude + '" target="_blank" rel="noreferrer">افتح الموقع على الخريطة ←</a> (الموقع تقديري على مستوى المدينة)</p>';
+  }
+  $('out').innerHTML = '<div class="mn-panel"><h3>' + E.esc(d.ip) + '</h3>' + E.kv(rows) + extra + '</div>';
+}
+
+async function run() {
+  var q = $('q').value.trim();
+  if (!q) throw new Error('اكتب عنوان IP أو دومين');
+  var p = isPrivate(q);
+  if (p) {
+    $('out').innerHTML = E.warn('<b>' + E.esc(q) + ':</b> ' + E.esc(p) + ' — عنوان داخلي ومش بيتسأل عنه أي خدمة خارجية.') +
+      '<div class="mn-panel">' + E.kv([['التصنيف', p], ['النوع', q.indexOf(':') > 0 ? 'IPv6' : 'IPv4']]) + '</div>';
+    return;
+  }
+  var d = await lookup(q);
+  render(d);
+}
+
+$('run').onclick = E.wrap($('run'), run);
+$('myip').onclick = E.wrap($('myip'), async function () {
+  var r = await E.fetchJSON('https://ipwho.is/', {}, 15000);
+  if (!r.data || r.data.success === false) throw new Error('الخدمة مش متاحة دلوقتي');
+  render(r.data);
+});
+E.state('idle');
+</script>
+</body>
+</html>

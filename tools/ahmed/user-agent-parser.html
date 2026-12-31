@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محلل User-Agent — Mr Network Cybersecurity</title>
+<meta name="description" content="الصق أي User-Agent واعرف المتصفح ونظام التشغيل ونوع الجهاز، وهل هو بوت أو أداة سطر أوامر — لقيمة واحدة أو قائمة.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/user-agent-parser.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/user-agent-parser.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="محلل User-Agent — Mr Network Cybersecurity">
+<meta property="og:description" content="الصق أي User-Agent واعرف المتصفح ونظام التشغيل ونوع الجهاز، وهل هو بوت أو أداة سطر أوامر — لقيمة واحدة أو قائمة.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="محلل User-Agent — Mr Network Cybersecurity">
+<meta name="twitter:description" content="الصق أي User-Agent واعرف المتصفح ونظام التشغيل ونوع الجهاز، وهل هو بوت أو أداة سطر أوامر — لقيمة واحدة أو قائمة.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">أدوات يومية · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>محلل User-Agent</h1>
+    <p>الصق أي User-Agent واعرف المتصفح ونظام التشغيل ونوع الجهاز، وهل هو بوت أو أداة سطر أوامر — لقيمة واحدة أو قائمة.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <label class="fl" for="txt">نص User-Agent (سطر لكل قيمة)</label>
+  <textarea class="f" id="txt" style="min-height:120px;direction:ltr;text-align:left">Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1
+Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)
+curl/8.4.0</textarea>
+  <div class="btn-row"><button id="run" class="big">حلّل</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — مفيش أي بيانات بتتبعت لأي سيرفر، ومفيش تسجيل ولا كوكيز.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+
+function parseUA(ua) {
+  var r = { browser: 'غير معروف', ver: '', engine: '—', os: 'غير معروف', device: 'كمبيوتر', bot: '' };
+  if (/Googlebot/i.test(ua)) r.bot = 'Googlebot';
+  else if (/bingbot/i.test(ua)) r.bot = 'Bingbot';
+  else if (/YandexBot/i.test(ua)) r.bot = 'YandexBot';
+  else if (/AhrefsBot|SemrushBot|MJ12bot|DotBot/i.test(ua)) r.bot = 'بوت تحليل SEO';
+  else if (/curl|wget|python-requests|Go-http-client|okhttp|libwww|PostmanRuntime|axios|node-fetch/i.test(ua)) r.bot = 'أداة/مكتبة HTTP';
+  else if (/sqlmap|nikto|nmap|masscan|Nuclei|zgrab|Censys/i.test(ua)) r.bot = 'أداة فحص أمني';
+  if (/Edg\//.test(ua)) { r.browser = 'Microsoft Edge'; r.ver = (ua.match(/Edg\/([\d.]+)/) || [])[1] || ''; }
+  else if (/OPR\/|Opera/.test(ua)) { r.browser = 'Opera'; r.ver = (ua.match(/OPR\/([\d.]+)/) || [])[1] || ''; }
+  else if (/Firefox\//.test(ua)) { r.browser = 'Firefox'; r.ver = (ua.match(/Firefox\/([\d.]+)/) || [])[1] || ''; }
+  else if (/Chrome\//.test(ua)) { r.browser = 'Chrome'; r.ver = (ua.match(/Chrome\/([\d.]+)/) || [])[1] || ''; }
+  else if (/Safari\//.test(ua) && /Version\//.test(ua)) { r.browser = 'Safari'; r.ver = (ua.match(/Version\/([\d.]+)/) || [])[1] || ''; }
+  else if (/MSIE|Trident/.test(ua)) { r.browser = 'Internet Explorer'; r.ver = (ua.match(/(?:MSIE |rv:)([\d.]+)/) || [])[1] || ''; }
+  if (/Gecko\/|like Gecko/.test(ua)) r.engine = 'Gecko/Blink';
+  if (/AppleWebKit/.test(ua)) r.engine = 'WebKit';
+  if (/Windows NT 10/.test(ua)) r.os = 'Windows 10/11';
+  else if (/Windows NT 6\.3/.test(ua)) r.os = 'Windows 8.1';
+  else if (/Windows NT 6\.1/.test(ua)) r.os = 'Windows 7';
+  else if (/Windows/.test(ua)) r.os = 'Windows';
+  else if (/Android ([\d.]+)/.test(ua)) r.os = 'Android ' + (ua.match(/Android ([\d.]+)/) || [])[1];
+  else if (/iPhone OS ([\d_]+)/.test(ua)) r.os = 'iOS ' + (ua.match(/iPhone OS ([\d_]+)/) || [])[1].replace(/_/g, '.');
+  else if (/iPad;.*OS ([\d_]+)/.test(ua)) r.os = 'iPadOS ' + (ua.match(/OS ([\d_]+)/) || [])[1].replace(/_/g, '.');
+  else if (/Mac OS X/.test(ua)) r.os = 'macOS';
+  else if (/CrOS/.test(ua)) r.os = 'ChromeOS';
+  else if (/Linux/.test(ua)) r.os = 'Linux';
+  if (/iPad|Tablet/.test(ua)) r.device = 'تابلت';
+  else if (/Mobile|iPhone|Android.*Mobile/.test(ua)) r.device = 'موبايل';
+  else if (/SmartTV|TV;/.test(ua)) r.device = 'تلفزيون ذكي';
+  if (r.bot) r.device = 'بوت/أداة';
+  return r;
+}
+
+function run() {
+  var txt = $('txt').value;
+  if (!txt.trim()) throw new Error('الصق نص User-Agent');
+  var lines = txt.split('\n').map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 100);
+  var parsed = lines.map(function (l) { return [l, parseUA(l)]; });
+  var rows = parsed.map(function (p) {
+    var u = p[1];
+    return { cells: [(u.browser + (u.ver ? ' ' + u.ver : '')), u.os, u.device, u.bot || '—', p[0].slice(0, 50)], cls: u.bot ? 'warn' : '' };
+  });
+  var dist = {};
+  parsed.forEach(function (p) { dist[p[1].browser] = (dist[p[1].browser] || 0) + 1; });
+  var html = '<div class="mn-panel"><h3>' + parsed.length + ' نص</h3>' + E.table(['المتصفح', 'النظام', 'الجهاز', 'بوت', 'النص'], rows) + '</div>';
+  if (parsed.length > 1) {
+    html += '<div class="mn-panel"><h3>التوزيع</h3>' + E.table(['المتصفح', 'العدد', 'النسبة'], Object.keys(dist).map(function (k) {
+      return [k, String(dist[k]), Math.round(dist[k] / parsed.length * 100) + '%'];
+    })) + '</div>';
+  }
+  $('out').innerHTML = html;
+}
+$('run').onclick = E.wrap($('run'), run);
+E.state('idle');
+</script>
+</body>
+</html>

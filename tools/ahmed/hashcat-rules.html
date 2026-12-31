@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مولّد قواعد hashcat — Mr Network Cybersecurity</title>
+<meta name="description" content="ولّد ملف قواعد hashcat من التعديلات اللي تختارها، مع شرح كل قاعدة وسطر جاهز للاستخدام في مراجعة كلمات المرور.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/hashcat-rules.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/hashcat-rules.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="مولّد قواعد hashcat — Mr Network Cybersecurity">
+<meta property="og:description" content="ولّد ملف قواعد hashcat من التعديلات اللي تختارها، مع شرح كل قاعدة وسطر جاهز للاستخدام في مراجعة كلمات المرور.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مولّد قواعد hashcat — Mr Network Cybersecurity">
+<meta name="twitter:description" content="ولّد ملف قواعد hashcat من التعديلات اللي تختارها، مع شرح كل قاعدة وسطر جاهز للاستخدام في مراجعة كلمات المرور.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">مولّدات · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>مولّد قواعد hashcat</h1>
+    <p>ولّد ملف قواعد hashcat من التعديلات اللي تختارها، مع شرح كل قاعدة وسطر جاهز للاستخدام في مراجعة كلمات المرور.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <div style="font-size:.88rem;line-height:2.4;color:rgba(200,223,240,.85)">
+    <label><input type="checkbox" id="r_c" checked> أول حرف كبير (c)</label> ·
+    <label><input type="checkbox" id="r_u"> كل الحروف كبيرة (u)</label> ·
+    <label><input type="checkbox" id="r_l"> كل الحروف صغيرة (l)</label> ·
+    <label><input type="checkbox" id="r_t"> اقلب حالة كل حرف (t)</label><br>
+    <label><input type="checkbox" id="r_r"> اعكس الكلمة (r)</label> ·
+    <label><input type="checkbox" id="r_d"> كرر الكلمة (d)</label> ·
+    <label><input type="checkbox" id="r_leet" checked> استبدال الحروف الشائعة (sa@ so0 se3 si1)</label> ·
+    <label><input type="checkbox" id="r_year" checked> أضف السنة الحالية (2026)</label><br>
+    <label><input type="checkbox" id="r_digit"> أضف أرقام 0-9 في النهاية</label> ·
+    <label><input type="checkbox" id="r_excl" checked> أضف ! في النهاية</label> ·
+    <label><input type="checkbox" id="r_pre"> أضف ! في البداية</label>
+  </div>
+  <div class="btn-row"><button id="run" class="big">ولّد القواعد</button><button class="ghost" id="copy" type="button">نسخ الملف</button><button class="ghost" id="dl" type="button">تنزيل .rule</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — مفيش أي بيانات بتتبعت لأي سيرفر، ومفيش تسجيل ولا كوكيز.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+var fileText = '';
+
+function run() {
+  var rules = [];
+  function add(rule, why) { rules.push([rule, why]); }
+  if ($('r_c').checked) add('c', 'أول حرف كبير — Ahmed بدل ahmed');
+  if ($('r_u').checked) add('u', 'كل الحروف كبيرة');
+  if ($('r_l').checked) add('l', 'كل الحروف صغيرة');
+  if ($('r_t').checked) add('t', 'اقلب حالة كل حرف — aHmEd');
+  if ($('r_r').checked) add('r', 'اعكس الكلمة');
+  if ($('r_d').checked) add('d', 'كرر الكلمة مرتين');
+  if ($('r_leet').checked) {
+    add('sa@', 'استبدل كل a بـ@');
+    add('so0', 'استبدل كل o بـ0');
+    add('se3', 'استبدل كل e بـ3');
+    add('si1', 'استبدل كل i بـ1');
+    add('ss$', 'استبدل كل s بـ$');
+  }
+  if ($('r_year').checked) {
+    var y = String(new Date().getFullYear());
+    for (var i = 0; i < y.length; i++) add('$' + y[i], 'أضف رقم ' + y[i] + ' في النهاية (جزء من السنة ' + y + ')');
+  }
+  if ($('r_digit').checked) for (var d = 0; d <= 9; d++) add('$' + d, 'أضف الرقم ' + d + ' في النهاية');
+  if ($('r_excl').checked) add('$!', 'أضف ! في النهاية');
+  if ($('r_pre').checked) add('^!', 'أضف ! في البداية');
+  if (!rules.length) throw new Error('اختار قاعدة واحدة على الأقل');
+  fileText = rules.map(function (r) { return r[0]; }).join('\n');
+  $('out').innerHTML = '<div class="mn-panel"><h3>' + rules.length + ' قاعدة</h3>' +
+    E.table(['القاعدة', 'بتعمل إيه'], rules) +
+    '<p class="mn-note"><b>ملف القواعد (احفظه باسم my.rule):</b></p>' +
+    '<pre class="mn-pre" id="res">' + E.esc(fileText) + '</pre>' +
+    '<p class="mn-note"><b>طريقة الاستخدام:</b> hashcat -m 0 -a 0 hashes.txt wordlist.txt -r my.rule — الاستخدام على أنظمة بتملكها أو بإذن مكتوب فقط.</p></div>';
+}
+$('run').onclick = E.wrap($('run'), run);
+$('copy').onclick = function () { if (fileText) E.copy(fileText, $('copy')); };
+$('dl').onclick = function () { if (fileText) E.download('mn-rules.rule', fileText); };
+E.state('idle');
+</script>
+</body>
+</html>

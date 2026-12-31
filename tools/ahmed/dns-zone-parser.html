@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محلل ملف منطقة DNS — Mr Network Cybersecurity</title>
+<meta name="description" content="الصق ملف zone والأداة تفكّه لسجلات منظمة وتتحقق من الصياغة وتطلع عدّ لكل نوع سجل.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/dns-zone-parser.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/dns-zone-parser.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="محلل ملف منطقة DNS — Mr Network Cybersecurity">
+<meta property="og:description" content="الصق ملف zone والأداة تفكّه لسجلات منظمة وتتحقق من الصياغة وتطلع عدّ لكل نوع سجل.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="محلل ملف منطقة DNS — Mr Network Cybersecurity">
+<meta name="twitter:description" content="الصق ملف zone والأداة تفكّه لسجلات منظمة وتتحقق من الصياغة وتطلع عدّ لكل نوع سجل.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">أدوات يومية · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>محلل ملف منطقة DNS</h1>
+    <p>الصق ملف zone والأداة تفكّه لسجلات منظمة وتتحقق من الصياغة وتطلع عدّ لكل نوع سجل.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <label class="fl" for="txt">ملف المنطقة</label>
+  <textarea class="f" id="txt" style="min-height:170px;direction:ltr;text-align:left">$TTL 3600
+@   IN  SOA ns1.example.com. admin.example.com. ( 2026010101 7200 3600 1209600 3600 )
+@   IN  NS  ns1.example.com.
+@   IN  A   192.0.2.10
+www IN  A   192.0.2.10
+@   IN  MX  10 mail.example.com.
+@   IN  TXT "v=spf1 mx -all"
+mail IN A   192.0.2.20</textarea>
+  <div class="btn-row"><button id="run" class="big">حلّل</button><button class="ghost" id="dl" type="button">تنزيل JSON</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — مفيش أي بيانات بتتبعت لأي سيرفر، ومفيش تسجيل ولا كوكيز.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+var parsed = [];
+
+function parseZone(text) {
+  var records = [], errors = [], origin = '';
+  var lines = text.split('\n');
+  var last = '';
+  lines.forEach(function (raw, idx) {
+    var line = raw.replace(/;.*$/, '').trim();
+    if (!line) return;
+    if (/^\$ORIGIN\s+/i.test(line)) { origin = line.split(/\s+/)[1]; return; }
+    if (/^\$/.test(line)) { return; }
+    if (/^\(/.test(line)) return;
+    var parts = line.replace(/\(/g, ' ').replace(/\)/g, ' ').replace(/\s+/g, ' ').trim().split(' ');
+    var name = parts.shift();
+    var ttl = '';
+    if (/^\d+$/.test(parts[0])) ttl = parts.shift();
+    if (/^(IN|CH|HS)$/i.test(parts[0])) parts.shift();
+    var type = (parts.shift() || '').toUpperCase();
+    var value = parts.join(' ');
+    var known = ['A', 'AAAA', 'CNAME', 'MX', 'TXT', 'NS', 'SRV', 'CAA', 'PTR', 'SOA'];
+    if (known.indexOf(type) < 0) { errors.push('سطر ' + (idx + 1) + ': نوع غير مدعوم أو صيغة غلط (' + (type || 'فاضي') + ')'); return; }
+    if (!value) { errors.push('سطر ' + (idx + 1) + ': مفيش قيمة للسجل'); return; }
+    if (type === 'A' && !/^\d{1,3}(\.\d{1,3}){3}$/.test(value)) errors.push('سطر ' + (idx + 1) + ': عنوان IPv4 غير صالح — ' + value);
+    if (type === 'AAAA' && !/^[0-9a-f:]+$/i.test(value)) errors.push('سطر ' + (idx + 1) + ': عنوان IPv6 غير صالح');
+    if (type === 'MX' && !/^\d+\s+\S+/.test(value)) errors.push('سطر ' + (idx + 1) + ': سجل MX لازم يبدأ بالأولوية ثم السيرفر');
+    if (type === 'CNAME' && records.some(function (r) { return r[0] === name && r[1] !== 'CNAME'; })) errors.push('سطر ' + (idx + 1) + ': CNAME مع سجلات تانية لنفس الاسم — غير مسموح في DNS');
+    records.push([name, type, ttl || '—', value]);
+  });
+  return { records: records, errors: errors, origin: origin };
+}
+
+function run() {
+  var txt = $('txt').value;
+  if (!txt.trim()) throw new Error('الصق ملف منطقة الأول');
+  var p = parseZone(txt);
+  parsed = p.records;
+  if (!p.records.length) throw new Error('مفيش سجلات مفهومة في النص');
+  var counts = {};
+  p.records.forEach(function (r) { counts[r[1]] = (counts[r[1]] || 0) + 1; });
+  var html = '<div class="mn-panel"><h3>' + p.records.length + ' سجل</h3>' +
+    E.kv([['عدد السجلات', String(p.records.length)], ['أنواع مختلفة', String(Object.keys(counts).length)], ['أخطاء', String(p.errors.length)]]) +
+    E.table(['النوع', 'العدد'], Object.keys(counts).map(function (k) { return [k, String(counts[k])]; })) + '</div>';
+  html += '<div class="mn-panel"><h3>السجلات</h3>' + E.table(['الاسم', 'النوع', 'TTL', 'القيمة'], p.records) + '</div>';
+  if (p.errors.length) html += E.warn('<b>أخطاء:</b><ul style="padding-inline-start:20px">' + p.errors.map(function (e) { return '<li>' + E.esc(e) + '</li>'; }).join('') + '</ul>');
+  $('out').innerHTML = html;
+}
+$('run').onclick = E.wrap($('run'), run);
+$('dl').onclick = function () { if (parsed.length) E.download('zone.json', JSON.stringify(parsed.map(function (r) { return { name: r[0], type: r[1], ttl: r[2], value: r[3] }; }), null, 2), 'application/json'); };
+E.state('idle');
+</script>
+</body>
+</html>

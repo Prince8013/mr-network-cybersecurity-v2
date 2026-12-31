@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<!--
+  Mr Network License 1.0 — Copyright (c) 2026 Ahmed Hamdi (المهندس أحمد حمدي)
+  ابتكار وتطوير المهندس أحمد حمدي — Mr Network Cybersecurity
+  كل الحقوق محفوظة. النص الكامل للترخيص في LICENSE وLICENSE-AR.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ترميز Base32 وBase58 وفك الإسكيب — Mr Network Cybersecurity</title>
+<meta name="description" content="ترميز وفك Base32 (RFC 4648) وBase58 (بيتكوين)، وفك أي نص مكتوب بصيغة \uXXXX أو \xNN أو HTML entities.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/base32-base58.html">
+<link rel="canonical" href="https://prince8013.github.io/mr-network-cybersecurity-v2/tools/ahmed/base32-base58.html">
+<meta property="og:site_name" content="Mr Network Cybersecurity">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="ترميز Base32 وBase58 وفك الإسكيب — Mr Network Cybersecurity">
+<meta property="og:description" content="ترميز وفك Base32 (RFC 4648) وBase58 (بيتكوين)، وفك أي نص مكتوب بصيغة \uXXXX أو \xNN أو HTML entities.">
+<meta property="og:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ترميز Base32 وBase58 وفك الإسكيب — Mr Network Cybersecurity">
+<meta name="twitter:description" content="ترميز وفك Base32 (RFC 4648) وBase58 (بيتكوين)، وفك أي نص مكتوب بصيغة \uXXXX أو \xNN أو HTML entities.">
+<meta name="twitter:image" content="https://prince8013.github.io/mr-network-cybersecurity-v2/assets/og.png">
+<meta name="theme-color" content="#020810">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/cyber.css">
+<link rel="stylesheet" href="../mr-network/mn.css">
+<style>
+#out:empty{display:none}
+.mn-kv dd.wrap{direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:.86rem}
+</style>
+</head>
+<body class="inner">
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<header class="nav">
+  <a class="logo" href="../../index.html">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div><div class="logo-text">MR NETWORK</div><div class="logo-sub">CYBERSECURITY</div></div>
+  </a>
+  <nav><ul>
+    <li><a href="index.html">أدوات المهندس</a></li>
+    <li><a href="../index.html">كل الأدوات</a></li>
+    <li><a href="../../index.html#own">أدواتنا</a></li>
+    <li><a href="../../about.html">عن الموقع</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="../../index.html">الرئيسية</a>
+</header>
+
+<main class="tool-shell">
+  <div class="tool-head">
+    <div class="section-tag">تشفير وترميز · من ابتكار وتطوير المهندس أحمد حمدي</div>
+    <h1>ترميز Base32 وBase58 وفك الإسكيب</h1>
+    <p>ترميز وفك Base32 (RFC 4648) وBase58 (بيتكوين)، وفك أي نص مكتوب بصيغة \uXXXX أو \xNN أو HTML entities.</p>
+  </div>
+
+<form id="f" onsubmit="return false">
+  <div class="mn-inline">
+    <div><label class="fl" for="mode">العملية</label>
+      <select id="mode">
+        <option value="enc">ترميز (نص ← كود)</option>
+        <option value="dec">فك ترميز (كود ← نص)</option>
+        <option value="esc">فك إسكيب (\u و\x وHTML)</option>
+      </select></div>
+    <div><label class="fl" for="fmt">الصيغة</label>
+      <select id="fmt"><option value="b32">Base32 (RFC 4648)</option><option value="b58">Base58 (بيتكوين)</option></select></div>
+  </div>
+  <label class="fl" for="txt" style="margin-top:14px">المدخل</label>
+  <textarea class="f" id="txt" style="min-height:120px" placeholder="اكتب النص أو الصق الكود">Hello</textarea>
+  <div class="btn-row"><button id="run" class="big">حوّل</button><button class="ghost" id="copy" type="button">نسخ الناتج</button></div>
+</form>
+
+  <div id="out" class="mn-out" style="margin-top:18px"></div>
+
+  <p class="mn-note">الأداة بتشتغل بالكامل في متصفحك — مفيش أي بيانات بتتبعت لأي سيرفر، ومفيش تسجيل ولا كوكيز.</p>
+  <p class="mn-note">Mr Network License 1.0 — ابتكار وتطوير المهندس أحمد حمدي. الكود كله جوه الصفحة، ومفيش أي مكتبة خارجية بتتحمّل.</p>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-links">
+    <a href="index.html">أدوات المهندس</a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="../../index.html">الرئيسية</a>
+    <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">واتساب 01008013940</a>
+    <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Mr Network — إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    Mr Network License 1.0 · ابتكار وتطوير المهندس أحمد حمدي
+  </div>
+</footer>
+<script src="../../assets/cyber.js"></script>
+<script src="eng.js"></script>
+<script>
+var $ = E.$;
+var A32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+var A58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+var last = '';
+
+function enc32(bytes) {
+  var bits = 0, val = 0, out = '';
+  for (var i = 0; i < bytes.length; i++) {
+    val = (val << 8) | bytes[i]; bits += 8;
+    while (bits >= 5) { out += A32[(val >>> (bits - 5)) & 31]; bits -= 5; }
+  }
+  if (bits > 0) out += A32[(val << (5 - bits)) & 31];
+  while (out.length % 8) out += '=';
+  return out;
+}
+function dec32(s) {
+  s = s.replace(/[\s=]+/g, '').toUpperCase();
+  var bits = 0, val = 0, out = [];
+  for (var i = 0; i < s.length; i++) {
+    var idx = A32.indexOf(s[i]);
+    if (idx < 0) throw new Error('حرف مش من Base32: ' + s[i]);
+    val = (val << 5) | idx; bits += 5;
+    if (bits >= 8) { out.push((val >>> (bits - 8)) & 255); bits -= 8; }
+  }
+  return new Uint8Array(out);
+}
+function enc58(bytes) {
+  var zeros = 0;
+  while (zeros < bytes.length && bytes[zeros] === 0) zeros++;
+  var num = 0n;
+  for (var i = 0; i < bytes.length; i++) num = (num << 8n) | BigInt(bytes[i]);
+  var out = '';
+  while (num > 0n) { out = A58[Number(num % 58n)] + out; num /= 58n; }
+  for (var z = 0; z < zeros; z++) out = '1' + out;
+  return out;
+}
+function dec58(s) {
+  s = s.replace(/\s+/g, '');
+  var zeros = 0;
+  while (zeros < s.length && s[zeros] === '1') zeros++;
+  var num = 0n;
+  for (var i = 0; i < s.length; i++) {
+    var idx = A58.indexOf(s[i]);
+    if (idx < 0) throw new Error('حرف مش من Base58: ' + s[i]);
+    num = num * 58n + BigInt(idx);
+  }
+  var bytes = [];
+  while (num > 0n) { bytes.unshift(Number(num & 255n)); num >>= 8n; }
+  for (var z = 0; z < zeros; z++) bytes.unshift(0);
+  return new Uint8Array(bytes);
+}
+var enc = new TextEncoder(), dec = new TextDecoder('utf-8', { fatal: false });
+
+function unescapeAll(s) {
+  var names = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0' };
+  return s
+    .replace(/\\u\{([0-9a-fA-F]{1,6})\}/g, function (m, h) { return String.fromCodePoint(parseInt(h, 16)); })
+    .replace(/\\u([0-9a-fA-F]{4})/g, function (m, h) { return String.fromCharCode(parseInt(h, 16)); })
+    .replace(/\\x([0-9a-fA-F]{2})/g, function (m, h) { return String.fromCharCode(parseInt(h, 16)); })
+    .replace(/&#x([0-9a-fA-F]+);/g, function (m, h) { return String.fromCodePoint(parseInt(h, 16)); })
+    .replace(/&#(\d+);/g, function (m, d) { return String.fromCodePoint(parseInt(d, 10)); })
+    .replace(/&([a-zA-Z]+);/g, function (m, n) { return names[n.toLowerCase()] || m; });
+}
+
+function run() {
+  var mode = $('mode').value, fmt = $('fmt').value, txt = $('txt').value;
+  if (!txt.trim()) throw new Error('اكتب مدخل الأول');
+  var out = '', rows = [];
+  if (mode === 'enc') {
+    var bytes = enc.encode(txt);
+    out = fmt === 'b32' ? enc32(bytes) : enc58(bytes);
+    rows.push(['الصيغة', fmt === 'b32' ? 'Base32 (RFC 4648)' : 'Base58 (بيتكوين)']);
+    rows.push(['عدد بايتات المدخل', String(bytes.length)]);
+    rows.push(['طول الناتج', out.length + ' حرف']);
+  } else if (mode === 'dec') {
+    var b = fmt === 'b32' ? dec32(txt) : dec58(txt);
+    out = dec.decode(b);
+    rows.push(['الصيغة', fmt === 'b32' ? 'Base32 (RFC 4648)' : 'Base58 (بيتكوين)']);
+    rows.push(['عدد البايتات', String(b.length)]);
+    if (/[\uFFFD]/.test(out)) rows.push(['تنبيه', 'فيه بايتات مش UTF-8 صالح — الناتج ممكن يكون ناقص حرف']);
+  } else {
+    out = unescapeAll(txt);
+    rows.push(['الصيغة', 'فك إسكيب']);
+    var changed = (txt.match(/\\u|\\x|&#/g) || []).length;
+    rows.push(['عدد أكواد الإسكيب', String(changed)]);
+  }
+  last = out;
+  $('out').innerHTML = '<div class="mn-panel"><h3>الناتج</h3>' + E.kv(rows) +
+    '<pre class="mn-pre" id="res" style="margin-top:12px">' + E.esc(out) + '</pre></div>';
+}
+
+$('run').onclick = E.wrap($('run'), run);
+$('copy').onclick = function () { if (last) E.copy(last, $('copy')); };
+E.state('idle');
+</script>
+</body>
+</html>

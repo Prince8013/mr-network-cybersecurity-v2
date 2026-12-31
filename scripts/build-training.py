@@ -220,7 +220,7 @@ def main():
     p = os.path.join(ROOT, 'lab.html')
     h = open(p, encoding='utf-8').read()
     start = h.find('  <h2 id="tools-track"')
-    end = h.find('</footer>')
+    end = h.find('<footer>')
     if start == -1:
         anchor = h.find('  <div class="lab-foot">')
         if anchor == -1:

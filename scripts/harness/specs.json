@@ -1,0 +1,1018 @@
+[
+ {
+  "slug": "uuid-generator",
+  "name": "مولّد ومدقّق UUID وULID",
+  "fill": {
+   "count": "3",
+   "kind": "v4"
+  },
+  "click": "run",
+  "assertJS": "(function(){var l=document.getElementById('list');if(!l)return false;var a=l.innerText.trim().split('\\n').filter(Boolean);return a.length===3&&a.every(function(x){return /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(x.trim())});})()"
+ },
+ {
+  "slug": "base32-base58",
+  "name": "ترميز Base32 وBase58 وفك الإسكيب",
+  "fill": {
+   "txt": "Hello",
+   "mode": "enc",
+   "fmt": "b32"
+  },
+  "click": "run",
+  "expect": [
+   "JBSWY3DP"
+  ]
+ },
+ {
+  "slug": "classical-ciphers",
+  "name": "الشفرات الكلاسيكية (قيصر وفيجينير ومورس)",
+  "fill": {
+   "algo": "vig",
+   "txt": "ATTACKATDAWN",
+   "key": "LEMON"
+  },
+  "click": "run",
+  "expect": [
+   "LXFOPVEFRNHR"
+  ]
+ },
+ {
+  "slug": "iban-validator",
+  "name": "مدقّق IBAN الدولي",
+  "fill": {
+   "iban": "GB82WEST12345698765432"
+  },
+  "click": "run",
+  "expect": [
+   "IBAN سليم"
+  ]
+ },
+ {
+  "slug": "key-generator",
+  "name": "مولّد مفاتيح وأسرار عشوائية",
+  "fill": {
+   "fmt": "hex",
+   "len": "32",
+   "count": "3"
+  },
+  "click": "run",
+  "assertJS": "(function(){var l=document.getElementById('list');if(!l)return false;var a=l.innerText.trim().split('\\n').filter(Boolean);return a.length===3&&a.every(function(x){return /^[0-9a-f]{32}$/.test(x.trim());});})()"
+ },
+ {
+  "slug": "dkim-key-generator",
+  "name": "مولّد مفاتيح DKIM للبريد",
+  "fill": {
+   "bits": "2048",
+   "sel": "mn2026",
+   "domain": "example.com"
+  },
+  "click": "run",
+  "timeout": 300000,
+  "expect": [
+   "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A",
+   "BEGIN PRIVATE KEY",
+   "mn2026._domainkey.example.com"
+  ]
+ },
+ {
+  "slug": "nmap-generator",
+  "name": "مولّد أوامر nmap وffuf وnuclei",
+  "fill": {
+   "tool": "nmap",
+   "target": "10.0.0.5",
+   "ports": "22,80,443"
+  },
+  "click": "run",
+  "expect": [
+   "-sV",
+   "-p 22,80,443",
+   "10.0.0.5",
+   "شرح كل خيار"
+  ]
+ },
+ {
+  "slug": "port-reference",
+  "name": "مرجع المنافذ وخدماتها",
+  "fill": {
+   "q": "3389"
+  },
+  "click": "run",
+  "expect": [
+   "RDP",
+   "سطح المكتب البعيد",
+   "1 منفذ"
+  ]
+ },
+ {
+  "slug": "ip-info",
+  "name": "معلومات عنوان IP",
+  "fill": {
+   "q": "8.8.8.8"
+  },
+  "click": "run",
+  "timeout": 25000,
+  "expect": [
+   "AS15169",
+   "Google"
+  ]
+ },
+ {
+  "slug": "cron-explainer",
+  "name": "شارح تعبيرات cron",
+  "fill": {
+   "expr": "*/15 * * * *"
+  },
+  "click": "run",
+  "assertJS": "(function(){var t=document.body.innerText;return t.indexOf('15 مرة كل ساعة')>=0 && /\\d{2}:\\d{2}/.test(t) && document.querySelectorAll('#out table tbody tr').length===6;})()"
+ },
+ {
+  "slug": "http-status",
+  "name": "مرجع أكواد حالة HTTP",
+  "fill": {
+   "q": "429"
+  },
+  "click": "run",
+  "expect": [
+   "Too Many Requests",
+   "Retry-After",
+   "1 كود"
+  ]
+ },
+ {
+  "slug": "mac-oui",
+  "name": "محلل عنوان MAC ومصنّعه",
+  "fill": {
+   "mac": "3C:5A:B4:11:22:33"
+  },
+  "click": "run",
+  "expect": [
+   "Google",
+   "Unicast",
+   "3C:5A:B4:11:22:33"
+  ]
+ },
+ {
+  "slug": "cidr-overlap",
+  "name": "دمج وتداخل شبكات CIDR",
+  "fill": {
+   "mode": "merge",
+   "txt": "10.0.0.0/24\n10.0.0.128/25\n10.0.2.0/24"
+  },
+  "click": "run",
+  "expect": [
+   "تداخل",
+   "10.0.0.0/24",
+   "10.0.0.128/25"
+  ]
+ },
+ {
+  "slug": "cve-lookup",
+  "name": "فحص ثغرة CVE من NVD مع KEV",
+  "fill": {
+   "cve": "CVE-2021-44228"
+  },
+  "click": "run",
+  "timeout": 35000,
+  "expect": [
+   "KEV",
+   "10",
+   "Critical"
+  ]
+ },
+ {
+  "slug": "osv-package",
+  "name": "فحص ثغرات حزمة برمجية (OSV)",
+  "fill": {
+   "eco": "npm",
+   "pkg": "lodash",
+   "ver": "4.17.15"
+  },
+  "click": "run",
+  "timeout": 30000,
+  "assertJS": "(function(){var t=document.body.innerText;return /GHSA-|CVE-/.test(t) && /ثغرة معروفة/.test(t);})()"
+ },
+ {
+  "slug": "domain-availability",
+  "name": "فحص تسجيل الدومين من RDAP",
+  "fill": {
+   "q": "example.com"
+  },
+  "click": "run",
+  "timeout": 30000,
+  "expect": [
+   "مسجّل",
+   "RESERVED-",
+   "خوادم الأسماء"
+  ]
+ },
+ {
+  "slug": "email-validity",
+  "name": "فحص صلاحية إيميل قبل الإرسال",
+  "fill": {
+   "q": "ahmed@gmail.com"
+  },
+  "click": "run",
+  "timeout": 25000,
+  "expect": [
+   "سجلات MX",
+   "قابل للإرسال",
+   "gmail-smtp-in"
+  ]
+ },
+ {
+  "slug": "github-osint",
+  "name": "ملف حساب GitHub العام",
+  "fill": {
+   "q": "Prince8013"
+  },
+  "click": "run",
+  "timeout": 30000,
+  "expect": [
+   "Prince8013",
+   "المستودعات العامة"
+  ]
+ },
+ {
+  "slug": "npm-check",
+  "name": "فحص حزمة npm قبل التثبيت",
+  "fill": {
+   "q": "lodash"
+  },
+  "click": "run",
+  "timeout": 25000,
+  "expect": [
+   "lodash",
+   "MIT",
+   "عدد الإصدارات"
+  ]
+ },
+ {
+  "slug": "file-type",
+  "name": "كشف نوع الملف من بايتاته",
+  "fileExpr": "new File([Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEUlEQVR4nGP4z8AARAxg8j8AG/ID/fPnS7EAAAAASUVORK5CYII='),function(c){return c.charCodeAt(0)})],'photo.png',{type:'image/png'})",
+  "expect": [
+   "PNG",
+   "image/png",
+   "photo.png"
+  ]
+ },
+ {
+  "slug": "file-entropy",
+  "name": "قياس عشوائية الملف (Entropy)",
+  "fileExpr": "new File([new Uint8Array(4096).map(function(){return Math.floor(Math.random()*256)})],'rand.bin',{type:'application/octet-stream'})",
+  "assertJS": "(function(){var t=document.body.innerText;var m=t.match(/إنتروبيا الملف\\s+([0-9.]+)/);return !!m && parseFloat(m[1])>7.4;})()"
+ },
+ {
+  "slug": "image-base64",
+  "name": "صورة إلى Base64 وData URI",
+  "fileExpr": "new File([Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEUlEQVR4nGP4z8AARAxg8j8AG/ID/fPnS7EAAAAASUVORK5CYII='),function(c){return c.charCodeAt(0)})],'dot.png',{type:'image/png'})",
+  "expect": [
+   "dot.png",
+   "2 × 2",
+   "data:image/png;base64,iVBOR"
+  ]
+ },
+ {
+  "slug": "csv-json",
+  "name": "تحويل CSV وJSON في الاتجاهين",
+  "fill": {
+   "dir": "c2j",
+   "txt": "name,role\nAhmed,engineer\nSara,designer"
+  },
+  "click": "run",
+  "expect": [
+   "\"name\": \"Ahmed\"",
+   "2 صف",
+   "\"role\": \"designer\""
+  ]
+ },
+ {
+  "slug": "log-analyzer",
+  "name": "محلل لوجات SSH والويب",
+  "click": "run",
+  "expect": [
+   "لوج SSH",
+   "محاولات فاشلة",
+   "45.148.10.7",
+   "دخول ناجح"
+  ]
+ },
+ {
+  "slug": "unicode-inspector",
+  "name": "كاشف الحروف المخفية والمتشابهة",
+  "fill": {
+   "txt": "ahmed​ali а"
+  },
+  "click": "run",
+  "expect": [
+   "U+200B",
+   "حرف مخفي",
+   "شبيه بحرف لاتيني"
+  ]
+ },
+ {
+  "slug": "url-parser",
+  "name": "تفكيك وتحليل الروابط",
+  "fill": {
+   "q": "https://user@example.com:8443/files/report?name=%D8%A3%D8%AD%D9%85%D8%AF&x=1#part2"
+  },
+  "click": "run",
+  "expect": [
+   "المستخدم",
+   "8443",
+   "أحمد",
+   "منفذ غير قياسي"
+  ],
+  "assertJS": "decodePuny('xn--e1afmkfd.xn--80akhbyknj4f')==='пример.испытание'"
+ },
+ {
+  "slug": "wordlist-generator",
+  "name": "مولّد قوائم كلمات للمراجعة",
+  "fill": {
+   "kw": "ahmed",
+   "years": "1990",
+   "seps": "_",
+   "suffix": "!",
+   "max": "50000"
+  },
+  "click": "run",
+  "assertJS": "(function(){var l=document.getElementById('res');if(!l)return false;var t=l.innerText;return t.indexOf('ahmed1990')>=0 && t.indexOf('Ahmed1990')>=0 && t.indexOf('@hmed')>=0;})()"
+ },
+ {
+  "slug": "hashcat-rules",
+  "name": "مولّد قواعد hashcat",
+  "click": "run",
+  "expect": [
+   "أول حرف كبير",
+   "sa@",
+   "$!",
+   "my.rule"
+  ]
+ },
+ {
+  "slug": "yara-generator",
+  "name": "مولّد قاعدة YARA",
+  "click": "run",
+  "expect": [
+   "rule mn_suspicious_powershell",
+   "condition:",
+   "all of them",
+   "$s1 = \"powershell -enc\""
+  ]
+ },
+ {
+  "slug": "sigma-generator",
+  "name": "مولّد قاعدة Sigma",
+  "click": "run",
+  "expect": [
+   "title:",
+   "logsource:",
+   "detection:",
+   "condition: selection"
+  ]
+ },
+ {
+  "slug": "securitytxt-generator",
+  "name": "مولّد ملف security.txt",
+  "click": "run",
+  "expect": [
+   "Contact: mailto:security@example.com",
+   "Expires:",
+   "/.well-known/security.txt"
+  ]
+ },
+ {
+  "slug": "password-policy-builder",
+  "name": "مولّد سياسة كلمات المرور",
+  "fill": {
+   "minlen": "12",
+   "org": "Mr Network"
+  },
+  "click": "run",
+  "expect": [
+   "سياسة كلمات المرور",
+   "أقل طول لكلمة المرور 12",
+   "^(?=",
+   "الإنتروبيا"
+  ]
+ },
+ {
+  "slug": "dns-zone-parser",
+  "name": "محلل ملف منطقة DNS",
+  "click": "run",
+  "expect": [
+   "سجل",
+   "SOA",
+   "v=spf1 mx -all",
+   "192.0.2.20",
+   "أنواع مختلفة"
+  ]
+ },
+ {
+  "slug": "json-tool",
+  "name": "تنسيق وفحص JSON",
+  "fill": {
+   "mode": "fmt",
+   "path": "tools[1].name"
+  },
+  "click": "run",
+  "expect": [
+   "JSON صالح",
+   "قيمة المسار",
+   "jwt",
+   "عدد المفاتيح"
+  ]
+ },
+ {
+  "slug": "regex-tester",
+  "name": "اختبار التعبيرات النمطية",
+  "click": "run",
+  "expect": [
+   "مطابقة",
+   "ahmed@example.com",
+   "$1=ahmed",
+   "$2=example"
+  ]
+ },
+ {
+  "slug": "text-diff",
+  "name": "مقارنة نصين (Diff)",
+  "fill": {
+   "a": "a\nb\nc",
+   "b": "a\nx\nc"
+  },
+  "click": "run",
+  "expect": [
+   "سطر مختلف",
+   "سطور اتضافت",
+   "سطور اتشالت"
+  ]
+ },
+ {
+  "slug": "base-converter",
+  "name": "محوّل أنظمة العدّ",
+  "fill": {
+   "val": "255",
+   "base": "10"
+  },
+  "click": "run",
+  "expect": [
+   "FF",
+   "11111111",
+   "377",
+   "0.0.0.255"
+  ]
+ },
+ {
+  "slug": "timestamp-tool",
+  "name": "محوّل الطوابع الزمنية",
+  "fill": {
+   "val": "1700000000",
+   "mode": "one"
+  },
+  "click": "run",
+  "expect": [
+   "2023-11-14T22:13:20.000Z",
+   "الأربعاء",
+   "بتوقيت القاهرة"
+  ]
+ },
+ {
+  "slug": "text-tools",
+  "name": "أدوات النصوص العربية",
+  "fill": {
+   "op": "dedupe",
+   "txt": "b\na\na\n\nb"
+  },
+  "click": "run",
+  "assertJS": "(function(){var r=document.getElementById('res');if(!r)return false;var a=r.innerText.trim().split('\\n');return a.length===2 && a[0]==='b' && a[1]==='a';})()"
+ },
+ {
+  "slug": "user-agent-parser",
+  "name": "محلل User-Agent",
+  "click": "run",
+  "expect": [
+   "Chrome 120",
+   "Windows 10/11",
+   "Googlebot",
+   "أداة/مكتبة HTTP"
+  ]
+ },
+ {
+  "slug": "image-compress",
+  "name": "ضغط الصور وتصغيرها",
+  "fileExpr": "new File([Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEUlEQVR4nGP4z8AARAxg8j8AG/ID/fPnS7EAAAAASUVORK5CYII='),function(c){return c.charCodeAt(0)})],'pic.png',{type:'image/png'})",
+  "click": "run",
+  "expect": [
+   "الأبعاد الجديدة",
+   "الحجم بعد الضغط",
+   "2 × 2"
+  ]
+ },
+ {
+  "slug": "image-convert",
+  "name": "تحويل صيغ الصور",
+  "fileExpr": "new File([Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEUlEQVR4nGP4z8AARAxg8j8AG/ID/fPnS7EAAAAASUVORK5CYII='),function(c){return c.charCodeAt(0)})],'pic.png',{type:'image/png'})",
+  "fill": {
+   "fmt": "image/jpeg"
+  },
+  "click": "run",
+  "expect": [
+   "JPEG",
+   "الأبعاد الناتجة",
+   "حجم الناتج"
+  ]
+ },
+ {
+  "slug": "png-chunks",
+  "name": "فك أجزاء ملف PNG",
+  "fileExpr": "new File([Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEUlEQVR4nGP4z8AARAxg8j8AG/ID/fPnS7EAAAAASUVORK5CYII='),function(c){return c.charCodeAt(0)})],'p.png',{type:'image/png'})",
+  "expect": [
+   "IHDR",
+   "IEND",
+   "2 × 2",
+   "RGB"
+  ]
+ },
+ {
+  "slug": "office-metadata",
+  "name": "قراءة بيانات ملفات Office",
+  "fileExpr": "new File([new Uint8Array([1,2,3])],'x.docx',{type:'application/octet-stream'})",
+  "wantState": "error",
+  "expect": [
+   "ZIP"
+  ]
+ },
+ {
+  "slug": "zip-inspect",
+  "name": "عرض محتويات أرشيف ZIP",
+  "fileExpr": "(function(){var b=[80,75,5,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];return new File([new Uint8Array(b)],'empty.zip',{type:'application/zip'});})()",
+  "expect": [
+   "عدد الملفات",
+   "الحجم المضغوط"
+  ]
+ },
+ {
+  "slug": "dhcp-calculator",
+  "name": "حاسبة نطاق DHCP",
+  "click": "run",
+  "expect": [
+   "نطاق DHCP",
+   "192.168.10.20",
+   "192.168.10.254",
+   "range 192.168.10.20 192.168.10.254"
+  ]
+ },
+ {
+  "slug": "qr-generator",
+  "name": "مولّد أكواد QR",
+  "fill": {
+   "txt": "https://example.com/mn",
+   "size": "6"
+  },
+  "click": "run",
+  "expect": [
+   "الكود جاهز",
+   "عدد المربعات"
+  ],
+  "assertJS": "(function(){var i=document.querySelector('#qrbox img');return !!i && i.width>50;})()"
+ },
+ {
+  "slug": "age-calculator",
+  "name": "حاسبة العمر والتواريخ",
+  "fill": {
+   "mode": "age",
+   "d1": "1990-05-15"
+  },
+  "click": "run",
+  "expect": [
+   "العمر",
+   "إجمالي الأيام",
+   "الثلاثاء",
+   "عيد الميلاد الجاي"
+  ]
+ },
+ {
+  "slug": "percentage-calculator",
+  "name": "حاسبة النسب والضريبة",
+  "fill": {
+   "mode": "vatadd",
+   "a": "1000",
+   "b": "14"
+  },
+  "click": "run",
+  "expect": [
+   "الضريبة (14%)",
+   "140",
+   "1,140"
+  ]
+ },
+ {
+  "slug": "pdf-merge",
+  "name": "دمج ملفات PDF",
+  "pre": "(function(){var b=Uint8Array.from(atob('JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUiA1IDAgUl0gL0NvdW50IDIgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA3IDAgUiA+PiA+PiAvQ29udGVudHMgNCAwIFIgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCA0MCA+PgpzdHJlYW0KQlQgL0YxIDI0IFRmIDcyIDcwMCBUZCAoTU4gcGFnZSAxKSBUaiBFVAplbmRzdHJlYW0KZW5kb2JqCjUgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA3IDAgUiA+PiA+PiAvQ29udGVudHMgNiAwIFIgPj4KZW5kb2JqCjYgMCBvYmoKPDwgL0xlbmd0aCA0MCA+PgpzdHJlYW0KQlQgL0YxIDI0IFRmIDcyIDcwMCBUZCAoTU4gcGFnZSAyKSBUaiBFVAplbmRzdHJlYW0KZW5kb2JqCjcgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iagp4cmVmCjAgOAowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OCAwMDAwMCBuIAowMDAwMDAwMTIxIDAwMDAwIG4gCjAwMDAwMDAyNDcgMDAwMDAgbiAKMDAwMDAwMDMzNyAwMDAwMCBuIAowMDAwMDAwNDYzIDAwMDAwIG4gCjAwMDAwMDA1NTMgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA4IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgo2MjMKJSVFT0YK'),function(c){return c.charCodeAt(0)});var dt=new DataTransfer();dt.items.add(new File([b],'a.pdf',{type:'application/pdf'}));dt.items.add(new File([b],'b.pdf',{type:'application/pdf'}));var f=document.getElementById('file');f.files=dt.files;})()",
+  "click": "run",
+  "timeout": 30000,
+  "expect": [
+   "4 صفحة",
+   "a.pdf",
+   "b.pdf",
+   "حجم الناتج"
+  ]
+ },
+ {
+  "slug": "pdf-split",
+  "name": "تقطيع صفحات PDF",
+  "pre": "(function(){var b=Uint8Array.from(atob('JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUiA1IDAgUl0gL0NvdW50IDIgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA3IDAgUiA+PiA+PiAvQ29udGVudHMgNCAwIFIgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCA0MCA+PgpzdHJlYW0KQlQgL0YxIDI0IFRmIDcyIDcwMCBUZCAoTU4gcGFnZSAxKSBUaiBFVAplbmRzdHJlYW0KZW5kb2JqCjUgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA3IDAgUiA+PiA+PiAvQ29udGVudHMgNiAwIFIgPj4KZW5kb2JqCjYgMCBvYmoKPDwgL0xlbmd0aCA0MCA+PgpzdHJlYW0KQlQgL0YxIDI0IFRmIDcyIDcwMCBUZCAoTU4gcGFnZSAyKSBUaiBFVAplbmRzdHJlYW0KZW5kb2JqCjcgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iagp4cmVmCjAgOAowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OCAwMDAwMCBuIAowMDAwMDAwMTIxIDAwMDAwIG4gCjAwMDAwMDAyNDcgMDAwMDAgbiAKMDAwMDAwMDMzNyAwMDAwMCBuIAowMDAwMDAwNDYzIDAwMDAwIG4gCjAwMDAwMDA1NTMgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA4IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgo2MjMKJSVFT0YK'),function(c){return c.charCodeAt(0)});var dt=new DataTransfer();dt.items.add(new File([b],'doc.pdf',{type:'application/pdf'}));document.getElementById('file').files=dt.files;})()",
+  "fill": {
+   "range": "2"
+  },
+  "click": "run",
+  "timeout": 30000,
+  "expect": [
+   "1 ملف جاهز",
+   "عدد الصفحات",
+   "612 × 792",
+   "extract-1pages.pdf"
+  ]
+ },
+ {
+  "slug": "pdf-info",
+  "name": "بيانات ملف PDF",
+  "pre": "(function(){var b=Uint8Array.from(atob('JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUiA1IDAgUl0gL0NvdW50IDIgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA3IDAgUiA+PiA+PiAvQ29udGVudHMgNCAwIFIgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCA0MCA+PgpzdHJlYW0KQlQgL0YxIDI0IFRmIDcyIDcwMCBUZCAoTU4gcGFnZSAxKSBUaiBFVAplbmRzdHJlYW0KZW5kb2JqCjUgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA3IDAgUiA+PiA+PiAvQ29udGVudHMgNiAwIFIgPj4KZW5kb2JqCjYgMCBvYmoKPDwgL0xlbmd0aCA0MCA+PgpzdHJlYW0KQlQgL0YxIDI0IFRmIDcyIDcwMCBUZCAoTU4gcGFnZSAyKSBUaiBFVAplbmRzdHJlYW0KZW5kb2JqCjcgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iagp4cmVmCjAgOAowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OCAwMDAwMCBuIAowMDAwMDAwMTIxIDAwMDAwIG4gCjAwMDAwMDAyNDcgMDAwMDAgbiAKMDAwMDAwMDMzNyAwMDAwMCBuIAowMDAwMDAwNDYzIDAwMDAwIG4gCjAwMDAwMDA1NTMgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA4IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgo2MjMKJSVFT0YK'),function(c){return c.charCodeAt(0)});var dt=new DataTransfer();dt.items.add(new File([b],'doc.pdf',{type:'application/pdf'}));var f=document.getElementById('file');f.files=dt.files;f.dispatchEvent(new Event('change',{bubbles:true}));})()",
+  "expect": [
+   "عدد الصفحات",
+   "2",
+   "612×792"
+  ]
+ },
+ {
+  "slug": "pcap-analyzer",
+  "name": "محلل ملف pcap",
+  "pre": "(function(){var b=Uint8Array.from(atob('1MOyoQIABAAAAAAAAAAAAP//AAABAAAAAPFTZQAAAAA3AAAANwAAAAARIjNEVWZ3iJmquwgARQAAKQAAAABABgAACgAABV242CIwOQBQAAAAAQAAAABQGCAAAAAAAHgB8VNl6AMAACsAAAArAAAAABEiM0RVZneImaq7CABFAAAdAAAAAEARAAAKAAAFCAgICBTpADUACQAAeA=='),function(c){return c.charCodeAt(0)});var dt=new DataTransfer();dt.items.add(new File([b],'cap.pcap',{type:'application/vnd.tcpdump.pcap'}));var f=document.getElementById('file');f.files=dt.files;f.dispatchEvent(new Event('change',{bubbles:true}));})()",
+  "expect": [
+   "2 حزمة",
+   "TCP",
+   "UDP",
+   "93.184.216.34"
+  ]
+ },
+ {
+  "slug": "json-diff",
+  "name": "مقارنة JSON هيكليًا",
+  "click": "run",
+  "expect": [
+   "تغيير",
+   "$.user.role",
+   "$.user.city",
+   "$.user.tags[1]"
+  ]
+ },
+ {
+  "slug": "json-schema",
+  "name": "توليد JSON Schema من عيّنة",
+  "click": "run",
+  "expect": [
+   "المخطط جاهز",
+   "\"$schema\"",
+   "\"format\": \"email\"",
+   "\"type\": \"array\""
+  ]
+ },
+ {
+  "slug": "csv-filter",
+  "name": "فلترة وترتيب CSV",
+  "fill": {
+   "col": "amount",
+   "op": "gt",
+   "val": "1000"
+  },
+  "click": "run",
+  "expect": [
+   "2 صف مطابق",
+   "Ahmed",
+   "Mohamed"
+  ]
+ },
+ {
+  "slug": "table-compare",
+  "name": "مقارنة جدولين بمفتاح",
+  "click": "run",
+  "expect": [
+   "اتضاف",
+   "اتشال",
+   "قيم اتغيرت",
+   "plan",
+   "basic"
+  ]
+ },
+ {
+  "slug": "sql-formatter",
+  "name": "تنسيق استعلام SQL",
+  "click": "run",
+  "expect": [
+   "SELECT",
+   "FROM",
+   "GROUP BY",
+   "ORDER BY",
+   "عدد الأسطر"
+  ]
+ },
+ {
+  "slug": "robots-sitemap",
+  "name": "فحص robots.txt وsitemap",
+  "click": "run",
+  "expect": [
+   "robots.txt",
+   "Disallow",
+   "/admin",
+   "Sitemap"
+  ]
+ },
+ {
+  "slug": "html-link-extractor",
+  "name": "استخراج روابط من HTML",
+  "click": "run",
+  "expect": [
+   "رابط",
+   "سكربت",
+   "googletagmanager",
+   "target=_blank بدون noopener"
+  ]
+ },
+ {
+  "slug": "http-request-builder",
+  "name": "مولّد طلبات HTTP",
+  "click": "run",
+  "expect": [
+   "curl -X GET",
+   "fetch(",
+   "requests.request",
+   "Bearer"
+  ]
+ },
+ {
+  "slug": "tafqeet",
+  "name": "تفقيط المبالغ بالعربي",
+  "fill": {
+   "num": "1450.75"
+  },
+  "click": "run",
+  "expect": [
+   "ألف و",
+   "جنيه",
+   "قرش",
+   "فقط لا غير"
+  ]
+ },
+ {
+  "slug": "arabic-text-analyzer",
+  "name": "محلل النص العربي",
+  "click": "run",
+  "expect": [
+   "إحصائيات",
+   "الكلمات",
+   "أكثر الكلمات",
+   "ملاحظات"
+  ]
+ },
+ {
+  "slug": "hijri-converter",
+  "name": "تحويل التاريخ الهجري والميلادي",
+  "fill": {
+   "mode": "g2h",
+   "d": "2026-12-31"
+  },
+  "click": "run",
+  "expect": [
+   "هـ",
+   "يوم الأسبوع",
+   "التاريخ الميلادي"
+  ]
+ },
+ {
+  "slug": "arabic-keyboard-fix",
+  "name": "إصلاح لوحة المفاتيح (عربي ↔ إنجليزي)",
+  "fill": {
+   "txt": "اثممخ",
+   "dir": "ar2en"
+  },
+  "click": "run",
+  "expect": [
+   "الناتج",
+   "hello"
+  ]
+ },
+ {
+  "slug": "timer-stopwatch",
+  "name": "مؤقّت وساعة إيقاف",
+  "fill": {
+   "mins": "0",
+   "secs": "2"
+  },
+  "click": "run",
+  "assertJS": "(function(){var c=document.getElementById('clock').innerText;return /^00:0[0-2]\\.\\d$/.test(c) && document.getElementById('state').innerText.indexOf('شغال')>=0;})()"
+ },
+ {
+  "slug": "business-days",
+  "name": "حاسبة أيام العمل",
+  "fill": {
+   "from": "2026-12-31",
+   "to": "2027-01-15",
+   "weekend": "5,6",
+   "add": "10"
+  },
+  "click": "run",
+  "expect": [
+   "يوم عمل",
+   "إجمالي الأيام",
+   "بعد 10 يوم عمل"
+  ]
+ },
+ {
+  "slug": "currency-converter",
+  "name": "محوّل عملات (أسعار ثابتة)",
+  "fill": {
+   "amt": "100",
+   "from": "USD",
+   "to": "EGP"
+  },
+  "click": "run",
+  "expect": [
+   "100 USD",
+   "4,760",
+   "ثابتة",
+   "مش لحظية"
+  ]
+ },
+ {
+  "slug": "unit-converter",
+  "name": "محوّل وحدات",
+  "fill": {
+   "cat": "طول",
+   "amt": "1",
+   "from": "mi",
+   "to": "km"
+  },
+  "click": "run",
+  "expect": [
+   "1.609344",
+   "كيلومتر"
+  ]
+ },
+ {
+  "slug": "markdown-preview",
+  "name": "معاينة Markdown",
+  "fill": {
+   "md": "# عنوان\n\n**عريض** و`كود`\n\n- أ\n- ب"
+  },
+  "click": "run",
+  "expect": [
+   "<h1>عنوان</h1>",
+   "<strong>عريض</strong>",
+   "<ul><li>أ</li>"
+  ]
+ },
+ {
+  "slug": "url-builder",
+  "name": "بانّي الروابط (URL Builder)",
+  "fill": {
+   "mode": "build",
+   "base": "https://example.com/search",
+   "params": "q=network security\npage=2"
+  },
+  "click": "run",
+  "expect": [
+   "https://example.com/search?q=network+security&page=2",
+   "عدد المعاملات: 2"
+  ]
+ },
+ {
+  "slug": "json-to-yaml",
+  "name": "تحويل JSON ↔ YAML",
+  "fill": {
+   "mode": "j2y",
+   "src": "{\"name\":\"mr-network\",\"version\":2,\"tools\":[{\"slug\":\"uuid\"}],\"free\":true}"
+  },
+  "click": "run",
+  "expect": [
+   "name: mr-network",
+   "version: 2",
+   "slug: uuid"
+  ]
+ },
+ {
+  "slug": "xml-formatter",
+  "name": "منسّق XML",
+  "fill": {
+   "mode": "pretty",
+   "src": "<config><server host=\"10.0.0.1\" port=\"443\"/><rules><rule id=\"1\">allow</rule></rules></config>"
+  },
+  "click": "run",
+  "expect": [
+   "<config>",
+   "allow",
+   "متوازنة"
+  ]
+ },
+ {
+  "slug": "cookie-builder",
+  "name": "بانّي وتفكيك الكوكيز",
+  "fill": {
+   "mode": "parse",
+   "raw": "session=abc123; Path=/; Max-Age=3600; SameSite=None"
+  },
+  "click": "run",
+  "expect": [
+   "SameSite",
+   "Secure",
+   "نواقص"
+  ]
+ },
+ {
+  "slug": "file-to-base64",
+  "name": "ملف ← Base64 (والعكس)",
+  "fill": {
+   "mode": "dec",
+   "b64": "aGVsbG8gbXItbmV0d29yaw==",
+   "fname": "hello.txt"
+  },
+  "click": "run",
+  "expect": [
+   "الملف جاهز",
+   "16 بايت",
+   "تنزيل الملف"
+  ]
+ },
+ {
+  "slug": "csv-merge",
+  "name": "دمج ملفات CSV",
+  "fill": {
+   "mode": "union"
+  },
+  "fileInput": "files",
+  "fileExpr": "[new File(['name,role\\nAhmed,engineer'],'a.csv',{type:'text/csv'}), new File(['role,name\\nanalyst,Sara'],'b.csv',{type:'text/csv'})]",
+  "click": "run",
+  "expect": [
+   "2 صف مدموج",
+   "2 عمود"
+  ]
+ },
+ {
+  "slug": "cron-builder",
+  "name": "بانّي وشارح Cron",
+  "fill": {
+   "mode": "explain",
+   "expr": "*/15 9-17 * * 1-5"
+  },
+  "click": "run",
+  "expect": [
+   "كل 15 دقيقة",
+   "يوم الأسبوع",
+   "أقرب 8 مواعيد"
+  ]
+ },
+ {
+  "slug": "color-contrast",
+  "name": "فحص تباين الألوان (WCAG)",
+  "fill": {
+   "fg": "#8a93a6",
+   "bg": "#0b1020"
+  },
+  "click": "run",
+  "expect": [
+   "نسبة التباين",
+   "AA نص عادي",
+   "6.13:1"
+  ]
+ },
+ {
+  "slug": "ssh-key-inspector",
+  "name": "فاحص مفاتيح SSH",
+  "fill": {
+   "key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl ahmed@mr-network"
+  },
+  "click": "run",
+  "expect": [
+   "Ed25519",
+   "256 بت",
+   "SHA256:",
+   "MD5:"
+  ]
+ },
+ {
+  "slug": "image-watermark",
+  "name": "علامة مائية على الصور",
+  "fill": {
+   "txt": "MR NETWORK",
+   "size": "8",
+   "alpha": "0.6"
+  },
+  "fileExpr": "new File([Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEUlEQVR4nGP4z8AARAxg8j8AG/ID/fPnS7EAAAAAElFTkSuQmCC'),function(c){return c.charCodeAt(0)})],'t.png',{type:'image/png'})",
+  "click": "run",
+  "expect": [
+   "النتيجة",
+   "تنزيل PNG",
+   "حجم الخط"
+  ]
+ }
+]

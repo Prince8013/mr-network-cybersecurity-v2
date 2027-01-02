@@ -40,3 +40,19 @@
     nums.forEach(run);
   }
 })();
+
+// Cloudflare Web Analytics - عدّاد زيارات Mr Network (بدون كوكيز وبدون بيانات شخصية)
+(function () {
+  var host = location.hostname;
+  var token = host.indexOf("surge.sh") > -1
+    ? "fd712395fb8f4ad7bb479570820f6742"
+    : host.indexOf("github.io") > -1
+      ? "0d7adfc0475a462a8022cab0434da515"
+      : "";
+  if (!token) return;
+  var s = document.createElement("script");
+  s.type = "module";
+  s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  s.setAttribute("data-cf-beacon", JSON.stringify({ token: token }));
+  document.head.appendChild(s);
+})();
